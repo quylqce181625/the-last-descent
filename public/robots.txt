@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://quylqce181625.github.io/the-last-descent/sitemap.xml
