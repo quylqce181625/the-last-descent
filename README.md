@@ -9,9 +9,9 @@
 
 ---
 
-## 🏢 1. THANG MÁY SỐ 04 (*Lift No. 04*) — v3.5
+## 🏢 1. THANG MÁY SỐ 04 (*Lift No. 04*) — v4.0 (2.5D HD-2D)
 
-Game **kinh dị tâm lý 3D góc nhìn thứ nhất** vận hành thang máy qua **3 bản đồ 3D**, **3 chế độ chơi** và đối đầu **20 thực thể dị thường**:
+Game **kinh dị tâm lý 2.5D (HD-2D Paper-Noir)** với nhân vật & thực thể vẽ tay nhiều lớp trong không gian diorama có ánh sáng động, **3 bản đồ**, **3 chế độ chơi** và **20 thực thể dị thường**:
 
 - **3 Bản đồ 3D & Cơ chế riêng:**
   - **🏢 Tháp Chung Cư #04 (`x1.0`):** Cốt truyện kinh dị cổ điển từ Tầng 50 xuống Tầng Trệt.

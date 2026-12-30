@@ -7,11 +7,11 @@ export const GAMES_CATALOG = [
     playable: true,
     featured: true,
     appendLang: true,
-    version: 'v3.5 • 3 MAPS',
-    engine: 'Three.js WebGL • Web Audio',
+    version: 'v4.0 • 2.5D',
+    engine: 'HD-2D / 2.5D Diorama • Web Audio',
     launchUrl: './play.html',
     category: ['playable', 'horror'],
-    badge: { vi: '● CẬP NHẬT v3.5 • 20 THỰC THỂ', en: '● v3.5 UPDATE • 20 ENTITIES' },
+    badge: { vi: '● MỚI v4.0 • ĐỒ HỌA 2.5D', en: '● NEW v4.0 • 2.5D HD-2D' },
     badgeTone: 'red',
     cover: './art-last-descent.png',
     accent: '#e63946',
@@ -20,29 +20,29 @@ export const GAMES_CATALOG = [
       en: 'LIFT NO. 04'
     },
     subtitle: {
-      vi: '3 Bản đồ 3D • 20 Thực thể • Nhiệm Vụ Ca Trực & Đột Kích Tầng 10 • VI/EN',
-      en: '3 3D Maps • 20 Anomalies • Shift Contracts & Floor 10 Breach • VI/EN'
+      vi: 'Đồ họa 2.5D vẽ tay • 3 Bản đồ • 20 Thực thể • Nhiệm Vụ & Đột Kích Tầng 10',
+      en: '2.5D Hand-Crafted Horror • 3 Maps • 20 Anomalies • Shift Contracts & Boss'
     },
     desc: {
-      vi: 'Vận hành Thang Máy Số 04 qua 3 bản đồ 3D riêng biệt: Tháp #04, Bệnh Viện Khu C (☣ Xả Khí [X]) và Hầm Lò B3 (🌡 Nhiệt FLIR [T]). Đối đầu 20 thực thể dị thường, hoàn thành Nhiệm Vụ Ca Trực & chặn Đột Kích Tầng 10!',
-      en: 'Operate Lift No. 04 across 3 distinct 3D maps: Tower #04, Hospital Ward C (☣ Bio-Purge [X]), and Reactor B3 (🌡 FLIR Thermal [T]). Outsmart 20 anomalies, complete Shift Contracts & survive the Floor 10 Breach!'
+      vi: 'Game kinh dị tâm lý 2.5D (HD-2D) vận hành Thang Máy Số 04 qua 3 bản đồ: Tháp #04, Bệnh Viện Khu C (☣ Xả Khí [X]) và Hầm Lò B3 (🌡 Nhiệt FLIR [T]). Nhân vật vẽ tay sắc nét có bóng gương & mặt sau riêng đối đầu 20 thực thể!',
+      en: '2.5D HD-2D psychological horror operating Lift No. 04 across 3 maps: Tower #04, Hospital Ward C (☣ Bio-Purge [X]), and Reactor B3 (🌡 FLIR Thermal [T]). Layered illustrated sprites with live mirror & rear CCTV clues against 20 anomalies!'
     },
     tags: {
-      vi: ['Kinh dị 3D', '3 Bản đồ', '20 Thực thể', 'Camera Nhiệt'],
-      en: ['3D Horror', '3 Maps', '20 Entities', 'FLIR Thermal']
+      vi: ['Kinh dị 2.5D', '3 Bản đồ', '20 Thực thể', 'Camera Nhiệt'],
+      en: ['2.5D Horror', '3 Maps', '20 Entities', 'FLIR Thermal']
     },
     features: {
       vi: [
-        '3 bản đồ 3D tách biệt hoàn toàn: Tháp Chung Cư #04, Bệnh Viện Cách Ly Khu C (☣ Xả Khí [X]) và Hầm Lò B3 (🌡 Camera Nhiệt FLIR [T]).',
+        'Đồ họa 2.5D (HD-2D Paper-Noir) hoàn toàn mới: nhân vật & 20 thực thể vẽ tay nhiều lớp có viền mực, bóng đổ, mặt sau riêng cho Camera Nhìn Đêm [C] & bóng quỷ riêng cho Gương [G].',
+        '3 bản đồ 2.5D tách biệt: Tháp Chung Cư #04, Bệnh Viện Cách Ly Khu C (☣ Xả Khí [X]) và Hầm Lò B3 (🌡 Camera Nhiệt FLIR [T]).',
         '20 thực thể dị thường gồm ENT-18 Bào Tử Biến Dị & ENT-19 Thực Thể Nhiệt Hạch tàng hình, cùng Sự Kiện Đột Kích Tầng 10!',
-        '3 Nhiệm Vụ Ca Trực mỗi lượt chơi, Pin Dự Phòng [H] (+50% Điện), hơi thở 3D người sống, mắt quái khi mất điện & bấm trực tiếp 4 nút 3D trên vách cabin.',
-        'Đủ 3 chế độ (Cốt Truyện 50T, Kiểm Duyệt An Ninh, Vô Tận 99T), 11 Danh Hiệu, 6 Băng Ghi Âm & 5 Kết thúc.'
+        '3 Nhiệm Vụ Ca Trực mỗi lượt, Pin Dự Phòng [H], hơi thở 2.5D người sống, mắt quái khi mất điện, bấm 4 nút vách thang & 5 Kết thúc.'
       ],
       en: [
-        '3 distinct 3D maps: Tower Block #04, Quarantine Hospital Ward C (☣ Bio-Purge [X]), and Reactor Core B3 (🌡 FLIR Thermal [T]).',
+        'Brand-new 2.5D HD-2D Paper-Noir art style: hand-crafted layered ink-outlined sprites with ground shadows, Rear CCTV back views [C], and Mirror Demon reflections [G].',
+        '3 distinct 2.5D maps: Tower Block #04, Quarantine Hospital Ward C (☣ Bio-Purge [X]), and Reactor Core B3 (🌡 FLIR Thermal [T]).',
         '20 unique anomalies including ENT-18 Spore Carrier & semi-invisible ENT-19 Thermal Phantom, plus the Floor 10 Apex Breach climax!',
-        '3 live Shift Contracts per run, Emergency Reserve Battery [H] (+50% Power), 3D human breath mist, blackout eyes & clickable 3D elevator buttons.',
-        'All 3 modes (50F Story, timer-free Inspection, 99F Endless), 11 Medals, 6 Lore Tapes, and 5 Endings.'
+        '3 live Shift Contracts per run, Reserve Battery [H], living breath mist, blackout eyes, clickable elevator buttons & 5 Endings.'
       ]
     },
     quickModes: [

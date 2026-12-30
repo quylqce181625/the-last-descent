@@ -1,7 +1,7 @@
 export const STRINGS = {
   vi: {
     gameTitle: 'THANG MÁY SỐ 04',
-    gameSubtitle: 'TẦNG 50 → TẦNG TRỆT • K GAMES HORROR',
+    gameSubtitle: 'TẦNG 50 → TẦNG TRỆT • K GAMES 2.5D HORROR',
     tagline: 'Đón người sống sót. Ngăn dị thường. Sống sót xuống tầng trệt.',
     startStory: 'CỐT TRUYỆN — PHẢN XẠ (TẦNG 50)',
     startInspection: 'CHẾ ĐỘ KIỂM DUYỆT AN NINH (XEM XÉT & XÁC MINH)',
@@ -295,7 +295,7 @@ export const STRINGS = {
 
   en: {
     gameTitle: 'LIFT NO. 04',
-    gameSubtitle: 'FLOOR 50 → GROUND • K GAMES HORROR',
+    gameSubtitle: 'FLOOR 50 → GROUND • K GAMES 2.5D HORROR',
     tagline: 'Save real survivors. Keep anomalies out. Survive to Ground Floor.',
     startStory: 'STORY MODE — REFLEX (FLOOR 50)',
     startInspection: 'SECURITY INSPECTION MODE (DELIBERATE & VERIFY)',

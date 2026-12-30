@@ -1,17 +1,31 @@
 import * as THREE from 'three';
-import { createFaceTexture, createUVVeinsTexture, createBackFaceTexture } from './textures.js';
+import {
+  create25DHumanoidTexture,
+  create25DUVOverlayTexture,
+  create25DPuppeteerTexture,
+  create25DStalkerTexture,
+  create25DCrawlerTexture
+} from './spriteFactory25D.js';
 import { LAYER_SHARED, LAYER_MAIN_ONLY, LAYER_MIRROR_ONLY } from './scene.js';
 
-let cachedUVTexture = null;
-function getUVTexture() {
-  if (!cachedUVTexture) cachedUVTexture = createUVVeinsTexture();
-  return cachedUVTexture;
+let cachedUVParasiteTex = null;
+let cachedUVSporeTex = null;
+let cachedPuppeteerTex = null;
+let cachedStalkerTex = null;
+let cachedCrawlerTex = null;
+
+function getUVTex(isSpore) {
+  if (isSpore) {
+    if (!cachedUVSporeTex) cachedUVSporeTex = create25DUVOverlayTexture(true);
+    return cachedUVSporeTex;
+  }
+  if (!cachedUVParasiteTex) cachedUVParasiteTex = create25DUVOverlayTexture(false);
+  return cachedUVParasiteTex;
 }
 
-let cachedBackFaceTexture = null;
-function getBackFaceTexture() {
-  if (!cachedBackFaceTexture) cachedBackFaceTexture = createBackFaceTexture();
-  return cachedBackFaceTexture;
+function getPuppeteerTex() {
+  if (!cachedPuppeteerTex) cachedPuppeteerTex = create25DPuppeteerTexture();
+  return cachedPuppeteerTex;
 }
 
 function setLayerRecursive(obj, layer) {
@@ -21,601 +35,276 @@ function setLayerRecursive(obj, layer) {
   });
 }
 
+function createSoftMistTexture() {
+  const c = document.createElement('canvas');
+  c.width = 64;
+  c.height = 64;
+  const ctx = c.getContext('2d');
+  const g = ctx.createRadialGradient(32, 32, 2, 32, 32, 30);
+  g.addColorStop(0, 'rgba(225, 245, 250, 0.7)');
+  g.addColorStop(0.5, 'rgba(210, 235, 245, 0.25)');
+  g.addColorStop(1, 'rgba(210, 235, 245, 0)');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, 64, 64);
+  return new THREE.CanvasTexture(c);
+}
+
+let cachedMistTex = null;
+function getMistTex() {
+  if (!cachedMistTex) cachedMistTex = createSoftMistTexture();
+  return cachedMistTex;
+}
+
+function createDropShadowDisc(radius = 0.42) {
+  const c = document.createElement('canvas');
+  c.width = 128;
+  c.height = 128;
+  const ctx = c.getContext('2d');
+  const g = ctx.createRadialGradient(64, 64, 8, 64, 64, 60);
+  g.addColorStop(0, 'rgba(0,0,0,0.68)');
+  g.addColorStop(0.6, 'rgba(0,0,0,0.32)');
+  g.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, 128, 128);
+  const tex = new THREE.CanvasTexture(c);
+  const mat = new THREE.MeshBasicMaterial({
+    map: tex,
+    transparent: true,
+    depthWrite: false
+  });
+  const disc = new THREE.Mesh(new THREE.PlaneGeometry(radius * 2.1, radius * 1.35), mat);
+  disc.rotation.x = -Math.PI / 2;
+  disc.position.y = 0.016;
+  return disc;
+}
+
 /**
- * Builds a rich articulated 3D humanoid figure (either a real human survivor or a horror entity)
+ * Builds a rich 2.5D HD-2D Layered Paper-Noir Cutout Humanoid Rig!
+ * Stands cleanly inside the 3D atmospheric corridor with real lighting, ground shadow,
+ * Rear CCTV back-of-head sprite, 3D Mirror Demon alternate layer, UV veins/spores,
+ * living human blinking & breath mist, and FLIR thermal shading support.
  */
 export function createHumanoidRig(archetype, anomalyType = null, options = {}) {
   const root = new THREE.Group();
   const isMonster = Boolean(anomalyType);
   const mirrorVariant = options.mirrorVariant || (Math.random() > 0.4 ? 'demon' : 'invisible');
+  const isTall = anomalyType === 'tall_man';
+  const isPhantom = anomalyType === 'thermal_phantom';
 
-  // Shared materials
-  const coatMat = new THREE.MeshStandardMaterial({
-    color: archetype.coatColor,
-    roughness: 0.82,
-    metalness: 0.05
-  });
-  const pantsMat = new THREE.MeshStandardMaterial({
-    color: archetype.pantsColor,
-    roughness: 0.88
-  });
-  const shoeMat = new THREE.MeshStandardMaterial({
-    color: 0x131315,
-    roughness: 0.7
-  });
-  const skinMat = new THREE.MeshStandardMaterial({
-    color: archetype.skinTone,
-    roughness: 0.65
-  });
-  const hairMat = new THREE.MeshStandardMaterial({
-    color: archetype.hairColor,
-    roughness: 0.9
-  });
-  const accentMat = new THREE.MeshStandardMaterial({
-    color: archetype.accentColor,
-    roughness: 0.6
-  });
+  // Ground drop shadow anchoring the 2.5D cutout into the corridor floor
+  const shadowDisc = createDropShadowDisc(isTall ? 0.48 : 0.42);
+  root.add(shadowDisc);
 
-  // Determine main face texture
-  let mainFaceStyle = 'human';
-  if (anomalyType === 'faceless') mainFaceStyle = 'faceless';
-  else if (anomalyType === 'elongated') mainFaceStyle = 'elongated';
-  else if (anomalyType === 'tall_man' || anomalyType === 'inverted' || anomalyType === 'peeker') mainFaceStyle = 'hollow';
-  else if (anomalyType === 'strobe_stalker' || anomalyType === 'sound_hunter') mainFaceStyle = 'strobe';
-
-  const faceTex = createFaceTexture(mainFaceStyle, archetype.skinTone, archetype.faceSeed);
-  const faceMat = new THREE.MeshStandardMaterial({
-    map: faceTex,
-    roughness: 0.62
-  });
-  let demonFaceTexCache = null;
-
-  // Body hierarchy
   const bodyGroup = new THREE.Group();
   root.add(bodyGroup);
 
-  // Pelvis / hip anchor at y = 0.88
-  const pelvis = new THREE.Group();
-  pelvis.position.y = 0.88;
-  bodyGroup.add(pelvis);
+  const spriteW = isTall ? 1.24 : 1.18;
+  const spriteH = isTall ? 2.48 : anomalyType === 'manager_b1' ? 2.14 : 1.96;
 
-  const hipBlock = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.16, 0.22), pantsMat);
-  hipBlock.castShadow = true;
-  pelvis.add(hipBlock);
+  // Front & Back illustrated 2.5D textures
+  const frontTex = create25DHumanoidTexture(archetype, anomalyType, {
+    ...options,
+    variant: 'front'
+  });
+  const backTex = create25DHumanoidTexture(archetype, anomalyType, {
+    ...options,
+    variant: 'back'
+  });
 
-  // Legs (left / right)
-  function buildLeg(xOffset) {
-    const hip = new THREE.Group();
-    hip.position.set(xOffset, -0.04, 0);
-    pelvis.add(hip);
+  // Main Front Cutout Plane (faces +Z toward elevator player & receives real 3D lighting!)
+  const frontMat = new THREE.MeshStandardMaterial({
+    map: frontTex,
+    transparent: true,
+    alphaTest: isPhantom ? 0.04 : 0.16,
+    opacity: isPhantom ? 0.34 : 1.0,
+    roughness: 0.72,
+    metalness: 0.04,
+    side: THREE.FrontSide
+  });
+  frontMat.userData.is25DSprite = true;
 
-    const thigh = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.068, 0.44, 10), pantsMat);
-    thigh.position.y = -0.22;
-    thigh.castShadow = true;
-    hip.add(thigh);
+  const frontCard = new THREE.Mesh(new THREE.PlaneGeometry(spriteW, spriteH), frontMat);
+  frontCard.position.set(0, spriteH / 2, 0.014);
+  frontCard.castShadow = !isPhantom;
+  bodyGroup.add(frontCard);
 
-    const knee = new THREE.Group();
-    knee.position.y = -0.44;
-    hip.add(knee);
+  // Rear Cutout Plane (faces -Z toward Rear Night-Vision CCTV — shows back hair/backpack OR ENT-17 Back-Face!)
+  const backMat = new THREE.MeshStandardMaterial({
+    map: backTex,
+    transparent: true,
+    alphaTest: isPhantom ? 0.04 : 0.16,
+    opacity: isPhantom ? 0.34 : 1.0,
+    roughness: 0.74,
+    metalness: 0.04,
+    side: THREE.FrontSide
+  });
+  backMat.userData.is25DSprite = true;
 
-    const shin = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.055, 0.40, 10), pantsMat);
-    shin.position.y = -0.20;
-    shin.castShadow = true;
-    knee.add(shin);
+  const backCard = new THREE.Mesh(new THREE.PlaneGeometry(spriteW, spriteH), backMat);
+  backCard.rotation.y = Math.PI;
+  backCard.position.set(0, spriteH / 2, -0.014);
+  bodyGroup.add(backCard);
 
-    const foot = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.08, 0.24), shoeMat);
-    foot.position.set(0, -0.41, 0.05);
-    foot.castShadow = true;
-    knee.add(foot);
-
-    return { hip, knee };
-  }
-  const leftLeg = buildLeg(-0.11);
-  const rightLeg = buildLeg(0.11);
-
-  // Spine / Torso (sculpted shoulders + waist taper + coat lapels so characters look sleek, not blocky!)
-  const torsoGroup = new THREE.Group();
-  torsoGroup.position.y = 0.08;
-  pelvis.add(torsoGroup);
-
-  const chest = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.18, 0.56, 12), coatMat);
-  chest.scale.set(1.06, 1, 0.66);
-  chest.position.y = 0.28;
-  chest.castShadow = true;
-  chest.receiveShadow = true;
-  torsoGroup.add(chest);
-
-  // Rounded Shoulder Caps (seamless silhouette!)
-  const shoulderCapL = new THREE.Mesh(new THREE.SphereGeometry(0.085, 10, 10), coatMat);
-  shoulderCapL.position.set(-0.24, 0.50, 0);
-  const shoulderCapR = new THREE.Mesh(new THREE.SphereGeometry(0.085, 10, 10), coatMat);
-  shoulderCapR.position.set(0.24, 0.50, 0);
-  torsoGroup.add(shoulderCapL, shoulderCapR);
-
-  // Collar / Shirt V-neck detail & Belt
-  const collar = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.14, 0.26), accentMat);
-  collar.position.set(0, 0.49, 0.015);
-  torsoGroup.add(collar);
-
-  const belt = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.19, 0.05, 12), shoeMat);
-  belt.scale.set(1.05, 1, 0.68);
-  belt.position.y = 0.03;
-  torsoGroup.add(belt);
-
-  // Nurse Stethoscope detail!
-  if (archetype.id === 'nurse') {
-    const steth = new THREE.Mesh(
-      new THREE.TorusGeometry(0.09, 0.012, 8, 16, Math.PI * 1.1),
-      new THREE.MeshStandardMaterial({ color: 0x15181c, roughness: 0.4, metalness: 0.6 })
-    );
-    steth.position.set(0, 0.46, 0.11);
-    steth.rotation.x = 0.35;
-    steth.rotation.z = Math.PI;
-    torsoGroup.add(steth);
-  }
-
-  // Coat skirt hem
-  const coatHem = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.22, 0.18, 12), coatMat);
-  coatHem.scale.set(1.06, 1, 0.68);
-  coatHem.position.y = -0.02;
-  torsoGroup.add(coatHem);
-
-  // Special Injured Survivor visual (real human who escaped a monster — false-positive red-herring smudge!)
-  if (options.injured) {
-    const bloodMat = new THREE.MeshStandardMaterial({ color: 0x6b0b12, roughness: 0.45 });
-    const smudge1 = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.22, 0.255), bloodMat);
-    smudge1.position.set(0.10, 0.34, 0.005);
-    torsoGroup.add(smudge1);
-    const bandage = new THREE.Mesh(
-      new THREE.BoxGeometry(0.225, 0.06, 0.232),
-      new THREE.MeshStandardMaterial({ color: 0xe4dfd5, roughness: 0.85 })
-    );
-    bandage.position.set(0, 0.09, 0.0);
-    // Placed slightly tilted across forehead on headGroup after it's built — store flag on torsoGroup
-    torsoGroup.userData.injured = true;
-  }
-
-  // Special VIP Survivor badge (golden lapel pin!)
-  if (options.vip) {
-    const pin = new THREE.Mesh(
-      new THREE.SphereGeometry(0.032, 8, 8),
-      new THREE.MeshBasicMaterial({ color: 0xffd166 })
-    );
-    pin.position.set(-0.11, 0.44, 0.13);
-    torsoGroup.add(pin);
-  }
-
-  // Accessories
-  if (archetype.accessory === 'backpack') {
-    const pack = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.42, 0.18), accentMat);
-    pack.position.set(0, 0.30, -0.19);
-    pack.castShadow = true;
-    torsoGroup.add(pack);
-  }
-
-  // Arms
-  function buildArm(xOffset, side) {
-    const shoulder = new THREE.Group();
-    shoulder.position.set(xOffset, 0.50, 0);
-    torsoGroup.add(shoulder);
-
-    const upperArm = new THREE.Mesh(new THREE.CylinderGeometry(0.062, 0.054, 0.34, 10), coatMat);
-    upperArm.position.y = -0.16;
-    upperArm.castShadow = true;
-    shoulder.add(upperArm);
-
-    const elbow = new THREE.Group();
-    elbow.position.y = -0.33;
-    shoulder.add(elbow);
-
-    const forearm = new THREE.Mesh(new THREE.CylinderGeometry(0.052, 0.044, 0.30, 10), coatMat);
-    forearm.position.y = -0.15;
-    forearm.castShadow = true;
-    elbow.add(forearm);
-
-    const hand = new THREE.Mesh(new THREE.SphereGeometry(0.052, 8, 8), skinMat);
-    hand.position.y = -0.32;
-    elbow.add(hand);
-
-    if (side === 1 && archetype.accessory === 'briefcase') {
-      const bag = new THREE.Mesh(
-        new THREE.BoxGeometry(0.09, 0.28, 0.38),
-        new THREE.MeshStandardMaterial({ color: 0x2a1d14, roughness: 0.7 })
-      );
-      bag.position.set(0.04, -0.46, 0.02);
-      bag.castShadow = true;
-      elbow.add(bag);
-    }
-
-    return { shoulder, elbow, upperArm, forearm };
-  }
-  const leftArm = buildArm(-0.27, -1);
-  const rightArm = buildArm(0.27, 1);
-
-  // Neck & Head
-  const neckGroup = new THREE.Group();
-  neckGroup.position.y = 0.57;
-  torsoGroup.add(neckGroup);
-
-  const neckMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.062, 0.12, 10), skinMat);
-  neckMesh.position.y = 0.05;
-  neckGroup.add(neckMesh);
-
-  const headGroup = new THREE.Group();
-  headGroup.position.y = 0.20;
-  neckGroup.add(headGroup);
-
-  // Sculpted organic rounded cranium + textured face mask (much less blocky than a plain cube!)
-  const headSkull = new THREE.Mesh(new THREE.SphereGeometry(0.125, 16, 14), skinMat);
-  headSkull.scale.set(0.92, 1.12, 0.96);
-  headSkull.castShadow = true;
-  headGroup.add(headSkull);
-
-  // Curved front face plane hugging front of sculpted cranium (+Z)
-  const facePlane = new THREE.Mesh(new THREE.PlaneGeometry(0.19, 0.23), faceMat);
-  facePlane.position.set(0, 0.0, 0.118);
-  headGroup.add(facePlane);
-
-  // Subtle 3D ears for human silhouette
-  const earL = new THREE.Mesh(new THREE.SphereGeometry(0.026, 8, 8), skinMat);
-  earL.scale.set(0.45, 1.1, 0.7);
-  earL.position.set(-0.112, 0.0, 0.0);
-  const earR = earL.clone();
-  earR.position.x = 0.112;
-  headGroup.add(earL, earR);
-
-  // Sculpted hair cap wrapping top & back of cranium
-  const hairTop = new THREE.Mesh(
-    new THREE.SphereGeometry(0.132, 14, 12, 0, Math.PI * 2, 0, Math.PI * 0.58),
-    hairMat
-  );
-  hairTop.scale.set(0.95, 1.12, 1.0);
-  hairTop.position.set(0, 0.012, -0.01);
-  headGroup.add(hairTop);
-
-  // ENT-17 BACK-FACE ANOMALY: Terrifying second grinning face hidden on the BACK of the head (-Z)!
-  // Completely invisible from front/mirror/UV — ONLY visible on the Upper-Left 3D Rear CCTV Monitor!
-  if (anomalyType === 'back_face') {
-    const backFaceMat = new THREE.MeshBasicMaterial({ map: getBackFaceTexture() });
-    const backFaceMesh = new THREE.Mesh(new THREE.PlaneGeometry(0.24, 0.26), backFaceMat);
-    backFaceMesh.position.set(0, 0.01, -0.135);
-    backFaceMesh.rotation.y = Math.PI; // Faces backward (-Z) straight toward Rear CCTV camera!
-    headGroup.add(backFaceMesh);
-
-    // Extra creeping spines protruding from upper back (only visible from behind on CCTV!)
-    const spineMat = new THREE.MeshStandardMaterial({ color: 0x380c12, roughness: 0.6 });
-    for (let s = 0; s < 3; s++) {
-      const spike = new THREE.Mesh(new THREE.ConeGeometry(0.032, 0.24, 6), spineMat);
-      spike.position.set((s - 1) * 0.08, 0.44 - s * 0.04, -0.18);
-      spike.rotation.x = -1.25;
-      torsoGroup.add(spike);
-    }
-  }
-
-  // ENT-16 SHADOW PUPPET (Weeping Child + Towering Dark Puppeteer looming behind them in Mirror/UV/CCTV!)
-  let puppeteerGroup = null;
-  if (anomalyType === 'shadow_puppet') {
-    // Shrink the front bait figure to child-size!
-    bodyGroup.scale.set(0.68, 0.64, 0.68);
-    // Cute tattered teddy bear held in right hand
-    const bear = new THREE.Mesh(
-      new THREE.SphereGeometry(0.085, 8, 8),
-      new THREE.MeshStandardMaterial({ color: 0x6b4b32, roughness: 0.95 })
-    );
-    bear.position.set(0, -0.34, 0.06);
-    rightArm.elbow.add(bear);
-
-    // Towering pitch-black Shadow Puppeteer hovering right behind the child!
-    // Revealed clearly in Mirror Layer + UV + Rear CCTV!
-    puppeteerGroup = new THREE.Group();
-    puppeteerGroup.position.set(0, 0, -0.68);
-    const shadowMat = new THREE.MeshBasicMaterial({
-      color: 0x09050e,
+  // Subtle 2.5D card edge thickness rim (gives authentic tactile diorama cutout depth when panning!)
+  if (!isPhantom) {
+    const rimMat = new THREE.MeshBasicMaterial({
+      color: 0x090b0f,
       transparent: true,
-      opacity: 0.92
+      alphaTest: 0.2,
+      map: frontTex,
+      side: THREE.DoubleSide
     });
-    const pTorso = new THREE.Mesh(new THREE.ConeGeometry(0.38, 2.25, 8), shadowMat);
-    pTorso.position.y = 1.25;
-    puppeteerGroup.add(pTorso);
-
-    const pHead = new THREE.Mesh(new THREE.SphereGeometry(0.20, 12, 10), shadowMat);
-    pHead.position.y = 2.28;
-    puppeteerGroup.add(pHead);
-
-    // Glowing violet-red eyes peering down over the child's head
-    const pEyeMat = new THREE.MeshBasicMaterial({ color: 0xff2266 });
-    const pEyeL = new THREE.Mesh(new THREE.SphereGeometry(0.028, 8, 8), pEyeMat);
-    const pEyeR = new THREE.Mesh(new THREE.SphereGeometry(0.028, 8, 8), pEyeMat);
-    pEyeL.position.set(-0.065, 2.28, 0.18);
-    pEyeR.position.set(0.065, 2.28, 0.18);
-    puppeteerGroup.add(pEyeL, pEyeR);
-
-    // Puppeteer strings connecting to the child's shoulders
-    const stringMat = new THREE.MeshBasicMaterial({ color: 0xd946ef, transparent: true, opacity: 0.7 });
-    [-0.18, 0.18].forEach((sx) => {
-      const str = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.006, 1.4, 5), stringMat);
-      str.position.set(sx, 1.62, 0.34);
-      str.rotation.x = 0.45;
-      puppeteerGroup.add(str);
-    });
-
-    // Puppeteer is hidden from Main Camera until UV hits OR visible in 3D Mirror!
-    setLayerRecursive(puppeteerGroup, LAYER_MIRROR_ONLY);
-    root.add(puppeteerGroup);
-
-    // Also add UV-reactive puppeteer silhouette on Layer 0 so shining UV reveals it directly too!
-    const uvPuppetMat = new THREE.MeshBasicMaterial({
-      color: 0xd946ef,
-      transparent: true,
-      opacity: 0,
-      wireframe: true
-    });
-    const uvPuppetEcho = new THREE.Mesh(new THREE.ConeGeometry(0.40, 2.28, 8), uvPuppetMat);
-    uvPuppetEcho.position.set(0, 1.25, -0.68);
-    root.add(uvPuppetEcho);
-    uvMaterials.push(uvPuppetMat);
+    const rimCard = new THREE.Mesh(new THREE.PlaneGeometry(spriteW * 1.015, spriteH * 1.008), rimMat);
+    rimCard.position.set(0, spriteH / 2, 0.0);
+    bodyGroup.add(rimCard);
   }
 
-  if (archetype.accessory === 'cap') {
-    const capCrown = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.125, 0.09, 12), coatMat);
-    capCrown.position.set(0, 0.14, 0);
-    headGroup.add(capCrown);
-    const brim = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.02, 0.14), coatMat);
-    brim.position.set(0, 0.10, 0.12);
-    headGroup.add(brim);
-  } else if (archetype.accessory === 'hardhat') {
-    const dome = new THREE.Mesh(
-      new THREE.SphereGeometry(0.145, 14, 10, 0, Math.PI * 2, 0, Math.PI * 0.55),
-      accentMat
-    );
-    dome.position.set(0, 0.09, 0);
-    headGroup.add(dome);
-    const rim = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.02, 14), accentMat);
-    rim.position.set(0, 0.09, 0.02);
-    headGroup.add(rim);
-  } else if (archetype.accessory === 'nurse_cap') {
-    const cap = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.08, 0.06), accentMat);
-    cap.position.set(0, 0.15, -0.02);
-    headGroup.add(cap);
-  }
-
-  // ================= SPECIAL LAYER & ANOMALY OVERLAYS =================
+  // ==================== SPECIAL ANOMALY 2.5D LAYERS ====================
+  let mirrorDemonCard = null;
+  let puppeteerMirrorCard = null;
+  let puppeteerUVMat = null;
   const uvMaterials = [];
-  let mirrorDemonHead = null;
 
-  // 1) UV PARASITE: Bioluminescent veins/stitches/eyes revealed ONLY when UV beam shines!
-  if (anomalyType === 'uv_parasite') {
-    const uvTex = getUVTexture();
-    const uvChestMat = new THREE.MeshBasicMaterial({
-      map: uvTex,
-      color: 0xe64dff,
-      transparent: true,
-      opacity: 0,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false
-    });
-    const uvChestOverlay = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.58, 0.26), uvChestMat);
-    uvChestOverlay.position.y = 0.28;
-    torsoGroup.add(uvChestOverlay);
-    uvMaterials.push(uvChestMat);
-
-    const uvFaceMat = new THREE.MeshBasicMaterial({
-      map: uvTex,
-      color: 0xff33aa,
-      transparent: true,
-      opacity: 0,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false
-    });
-    const uvFaceOverlay = new THREE.Mesh(new THREE.PlaneGeometry(0.20, 0.24), uvFaceMat);
-    uvFaceOverlay.position.set(0, 0, 0.123);
-    headGroup.add(uvFaceOverlay);
-    uvMaterials.push(uvFaceMat);
-
-    // Extra glowing UV tendrils sprouting from shoulders when scanned
-    const tendrilMat = new THREE.MeshBasicMaterial({
-      color: 0xd026ff,
-      transparent: true,
-      opacity: 0
-    });
-    for (let i = -1; i <= 1; i += 2) {
-      const tendril = new THREE.Mesh(new THREE.ConeGeometry(0.035, 0.42, 6), tendrilMat);
-      tendril.position.set(i * 0.25, 0.62, 0.04);
-      tendril.rotation.z = -i * 0.55;
-      torsoGroup.add(tendril);
-    }
-    uvMaterials.push(tendrilMat);
-  }
-
-  // 2) MIRROR MIMIC: Uses Three.js Layers!
+  // 1) MIRROR MIMIC: Vanishes OR transforms into crimson-eyed Mirror Demon in the 3D Mirror!
   if (anomalyType === 'mirror_mimic') {
-    if (mirrorVariant === 'invisible') {
-      // Main camera sees the entire human normally; Mirror camera sees NOTHING!
-      setLayerRecursive(bodyGroup, LAYER_MAIN_ONLY);
-    } else {
-      // Main camera sees normal head; Mirror camera sees a terrifying crimson-eyed stretched demon head!
-      setLayerRecursive(headGroup, LAYER_MAIN_ONLY);
-
-      const demonFaceTex = createFaceTexture('mirror_demon', '#a8a8a2', 0);
-      const demonFaceMat = new THREE.MeshBasicMaterial({ map: demonFaceTex });
-      const demonSkinMat = new THREE.MeshBasicMaterial({ color: 0x3b3838 });
-
-      mirrorDemonHead = new THREE.Group();
-      mirrorDemonHead.position.y = 0.24;
-      const dHead = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.36, 0.26), [
-        demonSkinMat, demonSkinMat, demonSkinMat, demonSkinMat, demonFaceMat, demonSkinMat
-      ]);
-      mirrorDemonHead.add(dHead);
-
-      // Glowing red aura eyes in mirror
-      const aura = new THREE.Mesh(
-        new THREE.PlaneGeometry(0.45, 0.55),
-        new THREE.MeshBasicMaterial({
-          color: 0xaa0014,
-          transparent: true,
-          opacity: 0.28,
-          depthWrite: false
-        })
-      );
-      aura.position.z = 0.14;
-      mirrorDemonHead.add(aura);
-
-      setLayerRecursive(mirrorDemonHead, LAYER_MIRROR_ONLY);
-      neckGroup.add(mirrorDemonHead);
+    setLayerRecursive(bodyGroup, LAYER_MAIN_ONLY);
+    setLayerRecursive(shadowDisc, LAYER_MAIN_ONLY);
+    if (mirrorVariant === 'demon') {
+      const demonTex = create25DHumanoidTexture(archetype, 'mirror_mimic', {
+        ...options,
+        variant: 'mirror_demon'
+      });
+      const demonMat = new THREE.MeshStandardMaterial({
+        map: demonTex,
+        emissive: new THREE.Color(0x3a050b),
+        emissiveIntensity: 0.45,
+        transparent: true,
+        alphaTest: 0.16,
+        roughness: 0.65
+      });
+      mirrorDemonCard = new THREE.Mesh(new THREE.PlaneGeometry(spriteW, spriteH), demonMat);
+      mirrorDemonCard.position.set(0, spriteH / 2, 0.02);
+      setLayerRecursive(mirrorDemonCard, LAYER_MIRROR_ONLY);
+      root.add(mirrorDemonCard);
     }
   }
 
-  // 3) TALL MAN: Scale vertically & hunch over
-  if (anomalyType === 'tall_man') {
-    bodyGroup.scale.set(0.84, 1.44, 0.84);
-    torsoGroup.rotation.x = 0.26;
-    headGroup.rotation.x = -0.22;
-  }
-
-  // 4) INVERTED: Body rotated 180° (facing away!) while head is twisted 180° staring right at the player!
-  if (anomalyType === 'inverted') {
-    bodyGroup.rotation.y = Math.PI;
-    headGroup.rotation.y = Math.PI;
-  }
-
-  // 5) STROBE STALKER: Darker shadow silhouette with glitch jitter
-  if (anomalyType === 'strobe_stalker') {
-    coatMat.color.setHex(0x121016);
-    pantsMat.color.setHex(0x0b0a0e);
-    skinMat.color.setHex(0x3a3740);
-  }
-
-  // 5b) ENT-18 SPORE CARRIER: Translucent emerald bio-spore sacs along shoulders & torso (flare bright under UV!)
-  const sporePods = [];
-  if (anomalyType === 'spore_carrier') {
-    const podOffsets = [
-      [-0.22, 0.54, 0.04, 0.075],
-      [0.21, 0.49, 0.06, 0.068],
-      [-0.14, 0.36, 0.14, 0.055],
-      [0.16, 0.57, -0.04, 0.072],
-      [0.0, 0.42, -0.14, 0.08]
-    ];
-    podOffsets.forEach(([px, py, pz, pr]) => {
-      const podMat = new THREE.MeshStandardMaterial({
-        color: 0x265c3a,
-        emissive: 0x26ff78,
-        emissiveIntensity: 0.28,
-        roughness: 0.35
-      });
-      const pod = new THREE.Mesh(new THREE.SphereGeometry(pr, 10, 10), podMat);
-      pod.position.set(px, py, pz);
-      torsoGroup.add(pod);
-      sporePods.push({ mesh: pod, mat: podMat, baseScale: 1 });
-    });
-  }
-
-  // 5c) ENT-19 THERMAL PHANTOM: Semi-transparent scorched ash silhouette + glowing magma chest core!
-  let magmaCore = null;
-  if (anomalyType === 'thermal_phantom') {
-    [coatMat, pantsMat, skinMat, hairMat, accentMat, faceMat].forEach((m) => {
-      m.transparent = true;
-      m.opacity = 0.34;
-    });
-    coatMat.color.setHex(0x281e1c);
-    skinMat.color.setHex(0x3d2a24);
-    magmaCore = new THREE.Mesh(
-      new THREE.SphereGeometry(0.11, 10, 10),
-      new THREE.MeshBasicMaterial({ color: 0xff4a1c, transparent: true, opacity: 0.55 })
-    );
-    magmaCore.position.set(0, 0.34, 0.03);
-    torsoGroup.add(magmaCore);
-    // Visible fiery outline in 3D Mirror!
-    const mirrorCore = new THREE.Mesh(
-      new THREE.SphereGeometry(0.18, 10, 10),
-      new THREE.MeshBasicMaterial({ color: 0xff3b14, transparent: true, opacity: 0.78 })
-    );
-    mirrorCore.position.set(0, 0.34, 0.04);
-    setLayerRecursive(mirrorCore, LAYER_MIRROR_ONLY);
-    torsoGroup.add(mirrorCore);
-  }
-
-  // 6) DIRECTOR OF FLOOR B1 (Secret Entity): Tall tailored black suit + glowing amber eyes
-  if (anomalyType === 'manager_b1') {
-    coatMat.color.setHex(0x0d0e12);
-    pantsMat.color.setHex(0x090a0d);
-    accentMat.color.setHex(0xd49b2a);
-    bodyGroup.scale.set(1.05, 1.16, 1.05);
-    const eyeMat = new THREE.MeshBasicMaterial({ color: 0xffb732 });
-    const eyeL = new THREE.Mesh(new THREE.SphereGeometry(0.018, 8, 8), eyeMat);
-    const eyeR = new THREE.Mesh(new THREE.SphereGeometry(0.018, 8, 8), eyeMat);
-    eyeL.position.set(-0.042, 0.015, 0.116);
-    eyeR.position.set(0.042, 0.015, 0.116);
-    headGroup.add(eyeL, eyeR);
-  }
-
-  // Subtle DOPPELGÄNGER mirror tell: slight red tint flicker in mirror layer
-  let doppelMirrorGlow = null;
+  // 2) DOPPELGÄNGER: Subtle crimson horror aura visible ONLY inside the 3D Mirror!
   if (anomalyType === 'doppelganger') {
-    doppelMirrorGlow = new THREE.Mesh(
-      new THREE.PlaneGeometry(0.32, 0.36),
-      new THREE.MeshBasicMaterial({
-        color: 0xff1e2e,
-        transparent: true,
-        opacity: 0.32,
-        depthWrite: false
-      })
-    );
-    doppelMirrorGlow.position.set(0, 0, 0.13);
-    setLayerRecursive(doppelMirrorGlow, LAYER_MIRROR_ONLY);
-    headGroup.add(doppelMirrorGlow);
+    const glowMat = new THREE.MeshBasicMaterial({
+      color: 0xff1e34,
+      transparent: true,
+      opacity: 0.3,
+      depthWrite: false
+    });
+    const doppelAura = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.48), glowMat);
+    doppelAura.position.set(0, spriteH * 0.78, 0.032);
+    setLayerRecursive(doppelAura, LAYER_MIRROR_ONLY);
+    bodyGroup.add(doppelAura);
   }
 
-  // 3D Resident ID Badge held in left hand (visible during Inspection Mode!)
-  const idCardMesh = new THREE.Mesh(
-    new THREE.BoxGeometry(0.11, 0.075, 0.008),
-    new THREE.MeshStandardMaterial({ color: 0xe9edf0, roughness: 0.4 })
-  );
-  idCardMesh.position.set(0, -0.35, 0.05);
-  idCardMesh.visible = Boolean(options.holdingIdCard);
-  leftArm.elbow.add(idCardMesh);
+  // 3) THERMAL PHANTOM: Fiery glowing silhouette visible in 3D Mirror!
+  if (isPhantom) {
+    const phMirrorMat = new THREE.MeshBasicMaterial({
+      map: frontTex,
+      color: 0xff5a20,
+      transparent: true,
+      opacity: 0.85,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false
+    });
+    const phMirror = new THREE.Mesh(new THREE.PlaneGeometry(spriteW, spriteH), phMirrorMat);
+    phMirror.position.set(0, spriteH / 2, 0.028);
+    setLayerRecursive(phMirror, LAYER_MIRROR_ONLY);
+    bodyGroup.add(phMirror);
+  }
 
-  // Real human subtle blinking eyelids + warm exhaled breath mist (cold anomalies exhale NOTHING!)
+  // 4) SHADOW PUPPET: Towering crimson-eyed puppeteer looms behind child in Mirror & UV!
+  if (anomalyType === 'shadow_puppet') {
+    const pupTex = getPuppeteerTex();
+    const pupMirrorMat = new THREE.MeshBasicMaterial({
+      map: pupTex,
+      transparent: true,
+      alphaTest: 0.08,
+      opacity: 0.96
+    });
+    puppeteerMirrorCard = new THREE.Mesh(new THREE.PlaneGeometry(1.58, 2.52), pupMirrorMat);
+    puppeteerMirrorCard.position.set(0, 1.32, -0.22);
+    setLayerRecursive(puppeteerMirrorCard, LAYER_MIRROR_ONLY);
+    bodyGroup.add(puppeteerMirrorCard);
+
+    puppeteerUVMat = new THREE.MeshBasicMaterial({
+      map: pupTex,
+      transparent: true,
+      opacity: 0,
+      depthWrite: false
+    });
+    const pupUVCard = new THREE.Mesh(new THREE.PlaneGeometry(1.58, 2.52), puppeteerUVMat);
+    pupUVCard.position.set(0, 1.32, -0.24);
+    setLayerRecursive(pupUVCard, LAYER_MAIN_ONLY);
+    bodyGroup.add(pupUVCard);
+    uvMaterials.push(puppeteerUVMat);
+  }
+
+  // 5) UV PARASITE & ENT-18 SPORE CARRIER: Glowing bioluminescent UV overlay layer!
+  if (anomalyType === 'uv_parasite' || anomalyType === 'spore_carrier') {
+    const uvMat = new THREE.MeshBasicMaterial({
+      map: getUVTex(anomalyType === 'spore_carrier'),
+      transparent: true,
+      opacity: 0,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false
+    });
+    const uvCard = new THREE.Mesh(new THREE.PlaneGeometry(spriteW, spriteH), uvMat);
+    uvCard.position.set(0, spriteH / 2, 0.03);
+    bodyGroup.add(uvCard);
+    uvMaterials.push(uvMat);
+  }
+
+  // ==================== LIVING 2.5D MICRO-DETAILS ====================
+  // Real human blinking eyelids + warm exhaled breath mist; monsters get blackout red eyes!
   let blinkLid = null;
   let breathCloud = null;
   let blackoutEyes = null;
+
   if (!isMonster) {
     blinkLid = new THREE.Mesh(
-      new THREE.PlaneGeometry(0.15, 0.032),
-      new THREE.MeshStandardMaterial({ color: archetype.skinTone, roughness: 0.65 })
+      new THREE.PlaneGeometry(0.22, 0.045),
+      new THREE.MeshBasicMaterial({ color: archetype.skinTone })
     );
-    blinkLid.position.set(0, 0.016, 0.121);
+    blinkLid.position.set(0, spriteH * 0.788, 0.028);
     blinkLid.visible = false;
-    headGroup.add(blinkLid);
+    bodyGroup.add(blinkLid);
 
     breathCloud = new THREE.Mesh(
-      new THREE.SphereGeometry(0.055, 8, 8),
+      new THREE.PlaneGeometry(0.18, 0.14),
       new THREE.MeshBasicMaterial({
-        color: 0xdff2f5,
+        map: getMistTex(),
         transparent: true,
         opacity: 0,
         depthWrite: false
       })
     );
-    breathCloud.position.set(0, -0.05, 0.18);
-    headGroup.add(breathCloud);
+    breathCloud.position.set(0.03, spriteH * 0.70, 0.08);
+    bodyGroup.add(breathCloud);
   } else if (anomalyType !== 'faceless' && anomalyType !== 'manager_b1') {
-    // Eerie dim predator eye glints that shimmer faintly in blackouts!
     blackoutEyes = new THREE.Group();
     const glintMat = new THREE.MeshBasicMaterial({
-      color: anomalyType === 'thermal_phantom' ? 0xff5a24 : 0xff2c3c,
+      color: isPhantom ? 0xff5a24 : 0xff2838,
       transparent: true,
       opacity: 0
     });
-    const gL = new THREE.Mesh(new THREE.SphereGeometry(0.012, 6, 6), glintMat);
-    const gR = new THREE.Mesh(new THREE.SphereGeometry(0.012, 6, 6), glintMat);
-    gL.position.set(-0.042, 0.015, 0.124);
-    gR.position.set(0.042, 0.015, 0.124);
+    const gL = new THREE.Mesh(new THREE.CircleGeometry(0.018, 8), glintMat);
+    const gR = new THREE.Mesh(new THREE.CircleGeometry(0.018, 8), glintMat);
+    const eyeY = anomalyType === 'elongated' ? spriteH * 0.87 : isTall ? spriteH * 0.83 : spriteH * 0.786;
+    gL.position.set(-0.055, eyeY, 0.032);
+    gR.position.set(0.055, eyeY, 0.032);
     blackoutEyes.add(gL, gR);
     blackoutEyes.userData.mat = glintMat;
-    headGroup.add(blackoutEyes);
+    bodyGroup.add(blackoutEyes);
   }
 
-  // Eerie dark shadow wisps rising off apex anomalies (or emerald spores for ENT-18!)
+  // Rising atmospheric wisps/spores around high-threat anomalies
   let shadowWisps = null;
   if (
     anomalyType === 'strobe_stalker' ||
@@ -625,12 +314,12 @@ export function createHumanoidRig(archetype, anomalyType = null, options = {}) {
     anomalyType === 'spore_carrier' ||
     anomalyType === 'thermal_phantom'
   ) {
-    const wispCount = 26;
+    const wispCount = 24;
     const wPos = new Float32Array(wispCount * 3);
     for (let i = 0; i < wispCount; i++) {
-      wPos[i * 3] = (Math.random() - 0.5) * 0.6;
-      wPos[i * 3 + 1] = 0.2 + Math.random() * 1.7;
-      wPos[i * 3 + 2] = (Math.random() - 0.5) * 0.45;
+      wPos[i * 3] = (Math.random() - 0.5) * 0.72;
+      wPos[i * 3 + 1] = 0.25 + Math.random() * 1.7;
+      wPos[i * 3 + 2] = (Math.random() - 0.5) * 0.22;
     }
     const wGeo = new THREE.BufferGeometry();
     wGeo.setAttribute('position', new THREE.BufferAttribute(wPos, 3));
@@ -646,70 +335,120 @@ export function createHumanoidRig(archetype, anomalyType = null, options = {}) {
       wGeo,
       new THREE.PointsMaterial({
         color: wispColor,
-        size: anomalyType === 'spore_carrier' ? 0.065 : 0.085,
+        size: anomalyType === 'spore_carrier' ? 0.068 : 0.085,
         transparent: true,
-        opacity: anomalyType === 'spore_carrier' ? 0.65 : 0.58,
+        opacity: 0.62,
         depthWrite: false
       })
     );
     bodyGroup.add(shadowWisps);
   }
 
+  let bustedTexCache = null;
+  const idCardMesh = { visible: Boolean(options.holdingIdCard) };
+
   const rig = {
     root,
     bodyGroup,
-    pelvis,
-    torsoGroup,
-    neckGroup,
-    neckMesh,
-    headGroup,
-    leftLeg,
-    rightLeg,
-    leftArm,
-    rightArm,
+    frontCard,
+    backCard,
     idCardMesh,
-    blinkLid,
-    shadowWisps,
-    uvMaterials,
-    mirrorDemonHead,
     isMonster,
     anomalyType,
     archetype,
     walkPhase: Math.random() * Math.PI * 2,
-    blinkTimer: 1.4 + Math.random() * 2.5,
+    blinkTimer: 1.5 + Math.random() * 2.5,
     enraged: false,
     waitingAtLine: false,
     busted: false,
-    waving: !isMonster || anomalyType === 'mirror_mimic' || anomalyType === 'uv_parasite' || anomalyType === 'doppelganger',
+    inBlackout: false,
 
     triggerBustedForm() {
-      // Impostor drops its human disguise and reveals horrifying demon face as it charges!
       if (this.busted) return;
       this.busted = true;
       this.enraged = true;
       this.waitingAtLine = false;
       this.idCardMesh.visible = false;
-      if (!demonFaceTexCache) demonFaceTexCache = createFaceTexture('mirror_demon', '#a8a8a2', 0);
-      faceMat.map = demonFaceTexCache;
-      faceMat.emissive = new THREE.Color(0x660008);
-      faceMat.emissiveIntensity = 0.85;
-      faceMat.needsUpdate = true;
-      leftArm.shoulder.rotation.x = -1.75;
-      rightArm.shoulder.rotation.x = -1.75;
+      if (!bustedTexCache) {
+        bustedTexCache = create25DHumanoidTexture(archetype, anomalyType || 'mirror_mimic', {
+          ...options,
+          variant: 'busted'
+        });
+      }
+      frontMat.map = bustedTexCache;
+      frontMat.opacity = 1.0;
+      frontMat.emissive = new THREE.Color(0x5a040a);
+      frontMat.emissiveIntensity = 0.68;
+      frontMat.needsUpdate = true;
     },
 
     update(dt, speed, zPos, uvBeamIntensity, elapsed) {
       const isMoving = speed > 0.08;
       if (isMoving) {
-        this.walkPhase += dt * speed * 4.4;
+        this.walkPhase += dt * speed * 4.8;
       }
-      const stride = isMoving ? Math.sin(this.walkPhase) : 0;
-      const bob = isMoving ? Math.abs(Math.cos(this.walkPhase)) * 0.045 : Math.sin(elapsed * 2.2) * 0.012;
 
-      // Subtle living chest breathing heave (human & mimics except flatline feel alive)
-      chest.scale.z = 1 + Math.sin(elapsed * 2.6) * (isMonster ? 0.01 : 0.032);
+      // Classic expressive 2.5D paper-cutout gait: rhythmic hop, lean tilt & breathing squash-stretch!
+      if (this.busted) {
+        bodyGroup.position.y = Math.abs(Math.sin(elapsed * 18)) * 0.09;
+        bodyGroup.rotation.z = Math.sin(elapsed * 24) * 0.11;
+        bodyGroup.scale.set(1.06 + Math.sin(elapsed * 20) * 0.04, 1.04, 1);
+      } else if (isMoving) {
+        if (anomalyType === 'tall_man' || anomalyType === 'manager_b1') {
+          // Eerie gliding hover with zero walk bounce!
+          bodyGroup.position.y = Math.sin(elapsed * 2.4) * 0.025;
+          bodyGroup.rotation.z = Math.sin(elapsed * 1.4) * 0.02;
+        } else {
+          const hop = Math.abs(Math.cos(this.walkPhase)) * 0.068;
+          const sway = Math.sin(this.walkPhase) * 0.055;
+          bodyGroup.position.y = hop;
+          bodyGroup.rotation.z = sway;
+          bodyGroup.scale.set(1 - hop * 0.35, 1 + hop * 0.4, 1);
+        }
+      } else {
+        // Subtle living idle breathing & subtle weight shift
+        const breathe = Math.sin(elapsed * 2.4) * 0.015;
+        bodyGroup.position.y *= 0.85;
+        bodyGroup.scale.set(1 - breathe * 0.4, 1 + breathe, 1);
 
-      // Natural human eye blinking + rhythmic living breath mist cloud!
+        // Uncanny micro-tell on disguised anomalies vs calm human idle sway!
+        if (isMonster) {
+          const twitch = Math.sin(elapsed * 2.9 + 0.8) * Math.sin(elapsed * 8.1);
+          if (twitch > 0.92) {
+            bodyGroup.rotation.z = 0.09;
+          } else {
+            bodyGroup.rotation.z *= 0.82;
+          }
+        } else {
+          bodyGroup.rotation.z = Math.sin(elapsed * 1.6) * 0.014;
+        }
+      }
+
+      // Elongated anomaly stretches taller as it gets closer!
+      if (anomalyType === 'elongated') {
+        const stretch = THREE.MathUtils.clamp((zPos + 10.5) / 6.5, 0, 1);
+        bodyGroup.scale.y = 1 + stretch * 0.34;
+        bodyGroup.scale.x = 1 - stretch * 0.14;
+      }
+
+      // Strobe stalker jagged glitch teleport jitter
+      if (anomalyType === 'strobe_stalker') {
+        const jitterAmt = this.enraged ? 0.18 : 0.08;
+        bodyGroup.position.x = (Math.random() - 0.5) * jitterAmt;
+      } else {
+        bodyGroup.position.x *= 0.8;
+      }
+
+      // Mirror Demon & Puppeteer hover motion
+      if (mirrorDemonCard) {
+        mirrorDemonCard.position.y = spriteH / 2 + Math.sin(elapsed * 4.2) * 0.035;
+        mirrorDemonCard.rotation.z = Math.sin(elapsed * 5.2) * 0.06;
+      }
+      if (puppeteerMirrorCard) {
+        puppeteerMirrorCard.position.y = 1.32 + Math.sin(elapsed * 2.8) * 0.05;
+      }
+
+      // Human blink + breath mist cloud
       if (blinkLid) {
         this.blinkTimer -= dt;
         if (this.blinkTimer <= 0) {
@@ -721,155 +460,40 @@ export function createHumanoidRig(archetype, anomalyType = null, options = {}) {
         }
       }
       if (breathCloud) {
-        const bCycle = (elapsed * 0.48) % 1;
-        if (bCycle < 0.42 && zPos > -7.5) {
-          const prog = bCycle / 0.42;
-          breathCloud.material.opacity = Math.sin(prog * Math.PI) * 0.26;
-          breathCloud.position.set(0, -0.05 + prog * 0.07, 0.16 + prog * 0.22);
-          breathCloud.scale.setScalar(0.65 + prog * 1.35);
+        const bCycle = (elapsed * 0.46) % 1;
+        if (bCycle < 0.45 && zPos > -7.5) {
+          const prog = bCycle / 0.45;
+          breathCloud.material.opacity = Math.sin(prog * Math.PI) * 0.34;
+          breathCloud.position.set(0.03 + prog * 0.08, spriteH * 0.69 + prog * 0.09, 0.09 + prog * 0.22);
+          breathCloud.scale.setScalar(0.55 + prog * 1.15);
         } else {
           breathCloud.material.opacity = 0;
         }
       }
       if (blackoutEyes) {
-        const darkGlow = this.inBlackout ? 0.78 + Math.sin(elapsed * 9) * 0.18 : 0;
-        blackoutEyes.userData.mat.opacity = darkGlow;
-      }
-      if (sporePods.length > 0) {
-        sporePods.forEach((p, idx) => {
-          const pulse = 1 + Math.sin(elapsed * 4.5 + idx) * 0.14;
-          p.mesh.scale.setScalar(pulse);
-          p.mat.emissiveIntensity = 0.25 + uvBeamIntensity * 2.1;
-        });
-      }
-      if (magmaCore) {
-        magmaCore.scale.setScalar(1 + Math.sin(elapsed * 7) * 0.16);
+        blackoutEyes.userData.mat.opacity = this.inBlackout ? 0.8 + Math.sin(elapsed * 9) * 0.18 : 0;
       }
 
-      // Drift dark shadow wisps upward around high-threat anomalies
+      // Rising wisps / emerald bio-spores
       if (shadowWisps) {
         const arr = shadowWisps.geometry.attributes.position.array;
         for (let i = 0; i < arr.length; i += 3) {
           arr[i + 1] += dt * 0.45;
           arr[i] += Math.sin(elapsed * 3 + i) * dt * 0.08;
           if (arr[i + 1] > 2.15) {
-            arr[i + 1] = 0.2;
-            arr[i] = (Math.random() - 0.5) * 0.55;
+            arr[i + 1] = 0.25;
+            arr[i] = (Math.random() - 0.5) * 0.65;
           }
         }
         shadowWisps.geometry.attributes.position.needsUpdate = true;
       }
 
-      // Leg stride (Tall Man glides eerily! Standing idle returns legs to neutral)
-      if (!isMoving) {
-        pelvis.position.y = 0.88 + bob;
-        leftLeg.hip.rotation.x *= 0.85;
-        rightLeg.hip.rotation.x *= 0.85;
-        leftLeg.knee.rotation.x *= 0.85;
-        rightLeg.knee.rotation.x *= 0.85;
-      } else if (anomalyType === 'tall_man' || anomalyType === 'manager_b1') {
-        pelvis.position.y = 0.88 + Math.sin(elapsed * 2.5) * 0.015;
-        leftLeg.hip.rotation.x = stride * 0.12;
-        rightLeg.hip.rotation.x = -stride * 0.12;
-      } else {
-        const dirSign = anomalyType === 'inverted' ? -1 : 1;
-        pelvis.position.y = 0.88 + bob;
-        leftLeg.hip.rotation.x = stride * 0.45 * dirSign;
-        rightLeg.hip.rotation.x = -stride * 0.45 * dirSign;
-        leftLeg.knee.rotation.x = Math.max(0, -stride * 0.55);
-        rightLeg.knee.rotation.x = Math.max(0, stride * 0.55);
-      }
-
-      // Arm poses: Busted lunge / Holding ID card / Waving / Normal swing
-      if (this.busted) {
-        leftArm.shoulder.rotation.x = -1.75 + Math.sin(elapsed * 22) * 0.25;
-        rightArm.shoulder.rotation.x = -1.75 - Math.sin(elapsed * 22) * 0.25;
-        leftArm.elbow.rotation.x = -0.35;
-        rightArm.elbow.rotation.x = -0.35;
-        headGroup.rotation.z = Math.sin(elapsed * 28) * 0.28;
-      } else if (this.waitingAtLine && idCardMesh.visible) {
-        leftArm.shoulder.rotation.x = -1.25;
-        leftArm.elbow.rotation.x = -0.65;
-        rightArm.shoulder.rotation.x = Math.sin(elapsed * 1.5) * 0.05;
-        rightArm.shoulder.rotation.z = 0;
-        rightArm.elbow.rotation.x = -0.2;
-      } else if (this.waving && zPos > -9.5 && zPos < -2.2 && isMoving) {
-        rightArm.shoulder.rotation.x = -2.35;
-        rightArm.shoulder.rotation.z = -0.35 + Math.sin(elapsed * 9) * 0.22;
-        rightArm.elbow.rotation.x = -0.45;
-        leftArm.shoulder.rotation.x = stride * 0.38;
-        leftArm.elbow.rotation.x = -0.15;
-      } else {
-        rightArm.shoulder.rotation.x = -stride * 0.38;
-        rightArm.shoulder.rotation.z = 0;
-        rightArm.elbow.rotation.x = -0.15;
-        leftArm.shoulder.rotation.x = stride * 0.38;
-        leftArm.elbow.rotation.x = -0.15;
-      }
-
-      // Anomaly-specific live morphing & creepy animations!
-      if (anomalyType === 'elongated') {
-        // Starts transforming as it crosses z = -10.5 toward z = -3.0
-        const progress = THREE.MathUtils.clamp((zPos + 10.5) / 6.5, 0, 1);
-        neckMesh.scale.y = 1 + progress * 4.4;
-        neckMesh.position.y = 0.05 + progress * 0.25;
-        headGroup.position.y = 0.20 + progress * 0.48;
-        headGroup.rotation.z = progress * 1.32 + Math.sin(elapsed * 16) * 0.06 * progress;
-        leftArm.upperArm.scale.y = 1 + progress * 0.9;
-        rightArm.upperArm.scale.y = 1 + progress * 0.9;
-        leftArm.shoulder.rotation.x = -progress * 0.35;
-        rightArm.shoulder.rotation.x = -progress * 0.35;
-      } else if (anomalyType === 'faceless') {
-        headGroup.rotation.z = Math.sin(elapsed * 1.8) * 0.28;
-      } else if (anomalyType === 'echo_mimic') {
-        // Occasional unnatural robotic micro-twitch
-        if (Math.sin(elapsed * 13.7) > 0.93) {
-          headGroup.rotation.z = (Math.random() - 0.5) * 0.45;
-          headGroup.rotation.y = (Math.random() - 0.5) * 0.25;
-        } else {
-          headGroup.rotation.z *= 0.85;
-          headGroup.rotation.y *= 0.85;
-        }
-      } else if (anomalyType === 'strobe_stalker') {
-        // Jagged horror twitching
-        const jitterAmt = this.enraged ? 0.22 : 0.10;
-        bodyGroup.position.x = (Math.random() - 0.5) * jitterAmt;
-        headGroup.rotation.z = (Math.random() - 0.5) * (this.enraged ? 0.9 : 0.45);
-        torsoGroup.rotation.x = this.enraged ? 0.45 : 0.18;
-        if (this.enraged) {
-          leftArm.shoulder.rotation.x = -1.6;
-          rightArm.shoulder.rotation.x = -1.6;
-        }
-      } else if (anomalyType === 'inverted') {
-        headGroup.rotation.z = Math.sin(elapsed * 4.5) * 0.18;
-      } else if (isMonster) {
-        // Subtle uncanny valley micro-tell on disguised monsters: dead-still stare punctuated by a sharp neck snap!
-        const twitchWave = Math.sin(elapsed * 2.7 + 1.1) * Math.sin(elapsed * 7.3);
-        if (twitchWave > 0.92) {
-          headGroup.rotation.z = 0.21;
-          headGroup.rotation.y = -0.08;
-        } else {
-          headGroup.rotation.z *= 0.82;
-          headGroup.rotation.y *= 0.85;
-        }
-      } else {
-        // Natural human head look-around / calm breathing shift
-        headGroup.rotation.y = Math.sin(elapsed * 2.1) * 0.14;
-        headGroup.rotation.x = Math.sin(elapsed * 1.4) * 0.04;
-      }
-
-      // Mirror demon grins and tilts toward camera
-      if (mirrorDemonHead) {
-        mirrorDemonHead.rotation.z = Math.sin(elapsed * 5.2) * 0.15;
-        mirrorDemonHead.scale.setScalar(1 + Math.sin(elapsed * 8) * 0.04);
-      }
-
-      // UV Parasite glowing reveal when hit by UV beam!
+      // UV beam reveal intensity
       if (uvMaterials.length > 0) {
         const distFactor = THREE.MathUtils.clamp((zPos + 15) / 10, 0.25, 1);
-        const targetOpacity = uvBeamIntensity * distFactor * 0.95;
+        const targetOp = uvBeamIntensity * distFactor * 0.96;
         for (const m of uvMaterials) {
-          m.opacity += (targetOpacity - m.opacity) * Math.min(1, dt * 10);
+          m.opacity += (targetOp - m.opacity) * Math.min(1, dt * 10);
         }
       }
     }
@@ -879,156 +503,74 @@ export function createHumanoidRig(archetype, anomalyType = null, options = {}) {
 }
 
 /**
- * Builds the terrifying 4-armed, 4-eyed Shadow Stalker that chases survivors in the Pursuer event!
+ * 2.5D Illustrated 4-armed, 4-eyed Shadow Stalker (Pursuer Event!)
  */
 export function createShadowStalkerRig() {
   const root = new THREE.Group();
-  const bodyMat = new THREE.MeshStandardMaterial({
-    color: 0x09080c,
-    roughness: 0.92,
-    metalness: 0.1
+  root.add(createDropShadowDisc(0.6));
+
+  if (!cachedStalkerTex) cachedStalkerTex = create25DStalkerTexture();
+  const mat = new THREE.MeshStandardMaterial({
+    map: cachedStalkerTex,
+    emissive: new THREE.Color(0x160a1e),
+    emissiveIntensity: 0.45,
+    transparent: true,
+    alphaTest: 0.14,
+    roughness: 0.85,
+    side: THREE.DoubleSide
   });
-  const faceMat = new THREE.MeshBasicMaterial({
-    map: createFaceTexture('stalker', '#09080c', 0)
-  });
+  mat.userData.is25DSprite = true;
 
-  const body = new THREE.Group();
-  body.position.y = 1.05;
-  root.add(body);
-
-  // Hunched gaunt torso
-  const torso = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.65, 0.34), bodyMat);
-  torso.rotation.x = 0.52;
-  torso.castShadow = true;
-  body.add(torso);
-
-  // Head with 4 glowing amber eyes
-  const head = new THREE.Mesh(new THREE.BoxGeometry(0.30, 0.32, 0.30), [
-    bodyMat, bodyMat, bodyMat, bodyMat, faceMat, bodyMat
-  ]);
-  head.position.set(0, 0.36, 0.28);
-  body.add(head);
-
-  // 4 Spindly claw-arms reaching forward
-  const arms = [];
-  const armOffsets = [
-    [-0.32, 0.26, 0.05],
-    [0.32, 0.26, 0.05],
-    [-0.36, 0.02, -0.05],
-    [0.36, 0.02, -0.05]
-  ];
-  armOffsets.forEach(([x, y, z], i) => {
-    const pivot = new THREE.Group();
-    pivot.position.set(x, y, z);
-    const limb = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.022, 1.05, 8), bodyMat);
-    limb.position.y = -0.48;
-    limb.rotation.x = -0.95;
-    limb.castShadow = true;
-    pivot.add(limb);
-    body.add(pivot);
-    arms.push({ pivot, phaseOffset: i * 1.4 });
-  });
-
-  // 2 Powerful runner legs
-  const legs = [];
-  [-0.18, 0.18].forEach((x, idx) => {
-    const lp = new THREE.Group();
-    lp.position.set(x, -0.25, -0.15);
-    const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.04, 0.92, 8), bodyMat);
-    leg.position.y = -0.42;
-    lp.add(leg);
-    body.add(lp);
-    legs.push({ pivot: lp, sign: idx === 0 ? 1 : -1 });
-  });
+  const card = new THREE.Mesh(new THREE.PlaneGeometry(1.72, 2.08), mat);
+  card.position.set(0, 1.04, 0);
+  root.add(card);
 
   let phase = 0;
   return {
     root,
-    body,
-    head,
+    card,
     update(dt, speed, _zPos, _uv, elapsed) {
-      phase += dt * speed * 5.2;
-      body.position.y = 0.96 + Math.abs(Math.sin(phase)) * 0.18;
-      head.rotation.z = Math.sin(elapsed * 18) * 0.16;
-
-      arms.forEach((a) => {
-        a.pivot.rotation.x = Math.sin(phase + a.phaseOffset) * 0.65 - 0.35;
-        a.pivot.rotation.z = Math.cos(phase + a.phaseOffset) * 0.25;
-      });
-      legs.forEach((l) => {
-        l.pivot.rotation.x = Math.sin(phase) * 0.85 * l.sign;
-      });
+      phase += dt * speed * 5.6;
+      card.position.y = 1.02 + Math.abs(Math.sin(phase)) * 0.18;
+      card.rotation.z = Math.sin(phase) * 0.12;
+      card.scale.set(1 + Math.sin(elapsed * 18) * 0.04, 1 - Math.abs(Math.sin(phase)) * 0.06, 1);
     }
   };
 }
 
 /**
- * ENT-13: CEILING CRAWLER — Crawls upside-down along the 3D hallway ceiling in darkness!
- * Sweep your mouse flashlight UP toward the ceiling to spot it before it drops!
+ * ENT-13: 2.5D Illustrated Upside-Down Ceiling Crawler!
  */
 export function createCeilingCrawlerRig() {
   const root = new THREE.Group();
-  const skinMat = new THREE.MeshStandardMaterial({
-    color: 0x2a262c,
-    roughness: 0.78
+  if (!cachedCrawlerTex) cachedCrawlerTex = create25DCrawlerTexture();
+  const mat = new THREE.MeshStandardMaterial({
+    map: cachedCrawlerTex,
+    transparent: true,
+    alphaTest: 0.14,
+    roughness: 0.78,
+    side: THREE.DoubleSide
   });
-  const faceMat = new THREE.MeshBasicMaterial({
-    map: createFaceTexture('hollow', '#9c9690', 0)
-  });
+  mat.userData.is25DSprite = true;
 
-  const body = new THREE.Group();
-  // Clings right under the 2.75m hallway ceiling, upside-down!
-  body.position.y = 2.42;
-  root.add(body);
-
-  const spine = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.22, 0.86), skinMat);
-  spine.castShadow = true;
-  body.add(spine);
-
-  const head = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.24, 0.24), [
-    skinMat, skinMat, skinMat, skinMat, faceMat, skinMat
-  ]);
-  head.position.set(0, -0.14, 0.44);
-  head.rotation.z = Math.PI; // Upside-down staring face!
-  body.add(head);
-
-  // 4 Spider-like bent human limbs clinging to ceiling tiles
-  const limbs = [];
-  const anchors = [
-    [-0.22, 0.08, 0.28],
-    [0.22, 0.08, 0.28],
-    [-0.22, 0.08, -0.32],
-    [0.22, 0.08, -0.32]
-  ];
-  anchors.forEach(([x, y, z], i) => {
-    const piv = new THREE.Group();
-    piv.position.set(x, y, z);
-    const seg1 = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.024, 0.62, 7), skinMat);
-    seg1.rotation.z = (x < 0 ? 1 : -1) * 0.95;
-    seg1.position.set(x < 0 ? -0.22 : 0.22, 0.14, 0);
-    piv.add(seg1);
-    body.add(piv);
-    limbs.push({ piv, idx: i });
-  });
+  const card = new THREE.Mesh(new THREE.PlaneGeometry(1.58, 1.24), mat);
+  card.position.set(0, 2.15, 0);
+  root.add(card);
 
   let phase = 0;
   return {
     root,
-    body,
-    head,
+    card,
     idCardMesh: { visible: false },
     waitingAtLine: false,
     enraged: false,
+    inBlackout: false,
     triggerBustedForm() {},
     update(dt, speed, zPos, _uv, elapsed) {
-      phase += dt * speed * 6.2;
-      // Drops down sharply toward eye level right before doorway!
+      phase += dt * speed * 6.5;
       const dropProgress = THREE.MathUtils.clamp((zPos + 3.4) / 2.2, 0, 1);
-      body.position.y = THREE.MathUtils.lerp(2.42, 1.56, dropProgress);
-      head.rotation.z = Math.PI + Math.sin(elapsed * 14) * 0.18;
-      limbs.forEach((l) => {
-        l.piv.rotation.y = Math.sin(phase + l.idx * 1.5) * 0.55;
-      });
+      card.position.y = THREE.MathUtils.lerp(2.18, 1.48, dropProgress) + Math.sin(phase) * 0.05;
+      card.rotation.z = Math.sin(elapsed * 14) * 0.11;
     }
   };
 }
