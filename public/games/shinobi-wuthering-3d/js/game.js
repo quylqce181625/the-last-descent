@@ -2259,7 +2259,7 @@ class ShinobiGame {
     }
     window.SFX.playChakraOrb();
     const names = {
-      tps: '🎮 Góc Nhìn Thứ 3 (Sau Lưng — Wuthering 3D)',
+      tps: '🎮 Góc Nhìn Thứ 3 (Sau Lưng — 3D Action)',
       action: '⚔️ Ngang Gần (Side 3D)',
       tactical: '📐 Chiến Thuật Trên Cao',
       wide: '🏔️ Toàn Cảnh Điện Ảnh 3D'
@@ -2849,7 +2849,7 @@ class ShinobiGame {
 
     const ch = window.GAME_DATA.characters[this.selectedCharId] || window.GAME_DATA.characters.kaito;
     if (titleEl) titleEl.textContent = (ch.title || '').toUpperCase();
-    nameEl.textContent = (ch.name || 'SHINOBI').toUpperCase();
+    nameEl.textContent = (ch.name || 'PROJECT A').toUpperCase();
     nameEl.style.setProperty('--hero-accent', ch.primaryColor || '#38bdf8');
 
     if (wpnEl) {

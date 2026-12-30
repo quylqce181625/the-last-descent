@@ -34,8 +34,8 @@ const PORTAL_STRINGS = {
     statsTitle: 'HỒ SƠ THÀNH TÍCH',
     shareBtn: '🔗 Chia sẻ cổng game',
     shareGameBtn: '🔗 Sao chép link game',
-    statProgressDescent: 'Tiến độ sưu tập Chuyến Thang Cuối (Kết thúc + Thực thể + Danh hiệu + Băng ghi)',
-    statProgressShinobi: 'Tiến độ Chiến Dịch SHINOBI WUTHERING 3D',
+    statProgressDescent: 'Tiến độ sưu tập Thang Máy Số 04 (Kết thúc + Thực thể + Danh hiệu + Băng ghi)',
+    statProgressProjectA: 'Tiến độ Chiến Dịch PROJECT A',
     statEndings: 'KẾT THÚC ĐÃ MỞ',
     statDossier: 'HỒ SƠ THỰC THỂ',
     statRank: 'HẠNG KIỂM DUYỆT',
@@ -52,11 +52,11 @@ const PORTAL_STRINGS = {
     detailProgress: 'Tiến độ dự kiến',
     guideEyebrow: 'CẨM NANG & PHÍM TẮT',
     guideTitle: 'HƯỚNG DẪN CHƠI NHANH',
-    guideTabDescent: '🏢 Chuyến Thang Cuối',
-    guideTabShinobi: '⚔ Shinobi Wuthering 3D',
+    guideTabDescent: '🏢 Thang Máy Số 04',
+    guideTabProjectA: '⚔ Project A',
     footerNote: 'Cổng game web 3D chạy trực tiếp trên trình duyệt (Three.js + Web Audio API).',
-    footerDescent: 'Chuyến Thang Cuối',
-    footerShinobi: 'Shinobi Wuthering 3D',
+    footerDescent: 'Thang Máy Số 04',
+    footerProjectA: 'Project A',
     backToHub: 'Về Menu Game',
     btnControls: 'Phím tắt',
     btnReload: 'Tải lại',
@@ -66,7 +66,7 @@ const PORTAL_STRINGS = {
     loadingGame: 'Đang khởi động engine 3D...',
     toastCopied: 'Đã sao chép link vào clipboard!',
     guides: {
-      'the-last-descent': [
+      'lift-04': [
         {
           icon: '◈',
           key: 'G',
@@ -104,7 +104,7 @@ const PORTAL_STRINGS = {
           desc: 'Nhìn xuyên hơi nóng dày đặc: Người thật 36.8°C vàng ấm, Quái lạnh băng tím xanh 13.9°C hoặc sốt đỏ rực 44.6°C!'
         }
       ],
-      'shinobi-wuthering-3d': [
+      'project-a': [
         {
           icon: '⚔',
           key: 'LMB / J',
@@ -120,7 +120,7 @@ const PORTAL_STRINGS = {
         {
           icon: '⚡',
           key: 'Q / E / R',
-          title: 'Bộ 3 Kỹ Năng Nhẫn Giả & Tuyệt Kỹ Vũ Khí',
+          title: 'Bộ 3 Kỹ Năng Cộng Hưởng & Tuyệt Kỹ Vũ Khí',
           desc: 'Q thi triển Kỹ năng Nhân vật, E dùng Kỹ năng Vũ khí, R bùng nổ Tuyệt kỹ Vũ khí (KN3) dọn chiến trường.'
         },
         {
@@ -132,14 +132,14 @@ const PORTAL_STRINGS = {
         {
           icon: '🎥',
           key: 'C / V',
-          title: 'Camera 3D Wuthering & Khóa Góc Nhìn',
-          desc: 'Đổi chế độ Camera góc nhìn thứ 3 mượt mà, xoay chuột 360° linh hoạt trong mọi chương chiến dịch.'
+          title: 'Camera 3D Góc Nhìn Thứ 3 & Xoay Chuột',
+          desc: 'Đổi chế độ Camera 3D mượt mà, xoay chuột 360° linh hoạt trong mọi chương chiến dịch.'
         },
         {
           icon: '🏯',
           key: 'TAB',
-          title: '6 Nhẫn Giả, 7 Chương & Phòng Tập Dojo',
-          desc: 'Tự do chuyển đổi giữa 6 Nhẫn Giả khác biệt lối đánh, tùy biến Build và thử nghiệm combo tại Dojo!'
+          title: '6 Chiến Binh, 7 Chương & Phòng Tập',
+          desc: 'Tự do chuyển đổi giữa 6 Chiến Binh nguyên tố khác biệt lối đánh, tùy biến Build và thử combo tại Phòng Tập!'
         }
       ]
     }
@@ -172,8 +172,8 @@ const PORTAL_STRINGS = {
     statsTitle: 'PLAYER PROFILE',
     shareBtn: '🔗 Share Portal',
     shareGameBtn: '🔗 Copy Game Link',
-    statProgressDescent: 'The Last Descent Collection Completion (Endings + Dossier + Medals + Tapes)',
-    statProgressShinobi: 'SHINOBI WUTHERING 3D Campaign Progress',
+    statProgressDescent: 'Lift No. 04 Collection Completion (Endings + Dossier + Medals + Tapes)',
+    statProgressProjectA: 'PROJECT A Campaign Progress',
     statEndings: 'ENDINGS UNLOCKED',
     statDossier: 'ENTITY DOSSIER',
     statRank: 'INSPECTION RANK',
@@ -190,11 +190,11 @@ const PORTAL_STRINGS = {
     detailProgress: 'Estimated Progress',
     guideEyebrow: 'BRIEFING & CONTROLS',
     guideTitle: 'QUICK PLAY GUIDE',
-    guideTabDescent: '🏢 The Last Descent',
-    guideTabShinobi: '⚔ Shinobi Wuthering 3D',
+    guideTabDescent: '🏢 Lift No. 04',
+    guideTabProjectA: '⚔ Project A',
     footerNote: 'Browser-native 3D web game hub powered by Three.js & Web Audio API.',
-    footerDescent: 'The Last Descent',
-    footerShinobi: 'Shinobi Wuthering 3D',
+    footerDescent: 'Lift No. 04',
+    footerProjectA: 'Project A',
     backToHub: 'Back to Game Menu',
     btnControls: 'Controls',
     btnReload: 'Restart',
@@ -204,7 +204,7 @@ const PORTAL_STRINGS = {
     loadingGame: 'Initializing 3D engine...',
     toastCopied: 'Link copied to clipboard!',
     guides: {
-      'the-last-descent': [
+      'lift-04': [
         {
           icon: '◈',
           key: 'G',
@@ -242,7 +242,7 @@ const PORTAL_STRINGS = {
           desc: 'Pierces thick reactor steam: Real humans glow 36.8°C amber, anomalies read ice-cold 13.9°C violet or 44.6°C crimson!'
         }
       ],
-      'shinobi-wuthering-3d': [
+      'project-a': [
         {
           icon: '⚔',
           key: 'LMB / J',
@@ -258,7 +258,7 @@ const PORTAL_STRINGS = {
         {
           icon: '⚡',
           key: 'Q / E / R',
-          title: 'Shinobi Skills & Weapon Ultimate',
+          title: 'Resonance Skills & Weapon Ultimate',
           desc: 'Trigger Character Skill [Q], Weapon Skill [E], and unleash your Weapon Ultimate [R] to clear waves.'
         },
         {
@@ -276,8 +276,8 @@ const PORTAL_STRINGS = {
         {
           icon: '🏯',
           key: 'TAB',
-          title: '6 Shinobi Heroes, 7 Chapters & Dojo',
-          desc: 'Master 6 distinct Shinobi fighters, customize builds, and practice combos in the Dojo sandbox!'
+          title: '6 Elemental Fighters, 7 Chapters & Arena',
+          desc: 'Master 6 distinct elemental fighters, customize builds, and practice combos in the Training Arena!'
         }
       ]
     }
@@ -286,8 +286,8 @@ const PORTAL_STRINGS = {
 
 let lang = 'vi';
 let activeCat = 'all';
-let activeStatsGame = 'the-last-descent';
-let activeGuide = 'the-last-descent';
+let activeStatsGame = 'lift-04';
+let activeGuide = 'lift-04';
 let searchQuery = '';
 let currentGame = null;
 let currentLaunchUrl = './play.html';
@@ -391,14 +391,17 @@ function renderRecentBar() {
     recentBar.classList.add('hidden');
     return;
   }
-  const g = GAMES_CATALOG.find((x) => x.id === rec.gameId && x.playable);
+  const g = GAMES_CATALOG.find(
+    (x) => x.playable && (x.id === rec.gameId || (Array.isArray(x.aliases) && x.aliases.includes(rec.gameId)))
+  );
   if (!g) {
     recentBar.classList.add('hidden');
     return;
   }
-  recentTitle.textContent = rec.displayLabel || pick(g.title);
+  const label = rec.gameId === g.id && rec.displayLabel ? rec.displayLabel : pick(g.title);
+  recentTitle.textContent = label;
   recentBar.classList.remove('hidden');
-  recentResumeBtn.onclick = () => openArcadePlayer(g, rec.overrideUrl, rec.displayLabel);
+  recentResumeBtn.onclick = () => openArcadePlayer(g, rec.overrideUrl, label);
 }
 
 // ==================== DUAL-GAME LIVE SYNCED STATS ====================
@@ -407,7 +410,7 @@ function renderSyncedStats() {
   let pct = 0;
   let fillColor = 'var(--cyan)';
 
-  if (activeStatsGame === 'shinobi-wuthering-3d') {
+  if (activeStatsGame === 'project-a') {
     const best = readJsonStorage(SHINOBI_BEST_KEY, {});
     const meta = readJsonStorage(SHINOBI_META_KEY, {});
     const career = meta.careerStats || {};
@@ -422,7 +425,7 @@ function renderSyncedStats() {
 
     pct = Math.round(((wins > 0 ? chap : Math.max(0, chap - 1)) / 7) * 100);
     fillColor = 'var(--gold)';
-    progressLabel.textContent = t('statProgressShinobi');
+    progressLabel.textContent = t('statProgressProjectA');
     cards = [
       { label: t('statShinobiChap'), val: `${chap} / 7`, cls: 'accent-gold' },
       { label: t('statShinobiRank'), val: `${rp} RP`, cls: '' },
@@ -467,7 +470,7 @@ function renderSyncedStats() {
 
 // ==================== TOOLKIT / QUICK GUIDE ====================
 function renderToolkit() {
-  const list = PORTAL_STRINGS[lang].guides[activeGuide] || PORTAL_STRINGS[lang].guides['the-last-descent'];
+  const list = PORTAL_STRINGS[lang].guides[activeGuide] || PORTAL_STRINGS[lang].guides['lift-04'];
   toolkitGrid.innerHTML = '';
   list.forEach((item) => {
     const card = document.createElement('div');

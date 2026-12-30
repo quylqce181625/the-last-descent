@@ -83,16 +83,19 @@ body.player-open {
 }
 
 .brand-icon {
-  background: linear-gradient(135deg, #1b1116, #111824);
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #241017, #0e1d27);
   border: 1.5px solid var(--red);
   color: #ff626e;
-  font-family: var(--font-mono);
+  font-family: var(--font-ui);
   font-weight: 900;
-  font-size: 0.84rem;
-  letter-spacing: 0.06em;
-  padding: 6px 9px;
-  border-radius: 7px;
-  box-shadow: 0 0 14px rgba(230, 57, 70, 0.35);
+  font-size: 1.12rem;
+  border-radius: 9px;
+  box-shadow: 0 0 16px rgba(230, 57, 70, 0.4);
 }
 
 .brand-text {

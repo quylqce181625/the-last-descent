@@ -1,8 +1,8 @@
 {
-  "name": "SHINOBI WUTHERING 3D — Anime Action Roguelite",
-  "short_name": "ShinobiWuthering3D",
+  "name": "PROJECT A — 3D Action Roguelite (K Games)",
+  "short_name": "ProjectA",
   "version": "1.9.0",
-  "description": "Game hành động Anime 3D WebGL (Three.js) thực thụ với Model 3D toàn bộ nhân vật & Boss, Camera 3D Wuthering Waves, Ánh Sáng & Đổ Bóng 3D, Delta Ops Rank, 5 Bộ Trang Bị và Theo Dõi FPS.",
+  "description": "Game hành động 3D WebGL (Three.js) thực thụ với Model 3D toàn bộ nhân vật & Boss, Camera 3D góc nhìn thứ 3, Đàn Đao Parry, Rèn Vũ Khí +5, Delta Ops Rank và Chiến Dịch 7 Chương.",
   "start_url": "./index.html",
   "display": "fullscreen",
   "orientation": "landscape",

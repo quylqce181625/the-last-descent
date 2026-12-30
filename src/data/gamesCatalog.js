@@ -1,9 +1,9 @@
-// Clean, non-duplicated Game Portal Catalog — 1 entry per distinct game!
+// K Games Catalog — 1 entry per distinct game!
 
 export const GAMES_CATALOG = [
   {
-    id: 'the-last-descent',
-    aliases: ['last-descent-full', 'last-descent-inspection', 'last-descent-story', 'last-descent-endless'],
+    id: 'lift-04',
+    aliases: ['the-last-descent', 'last-descent-full', 'last-descent-inspection', 'last-descent-story', 'last-descent-endless'],
     playable: true,
     featured: true,
     appendLang: true,
@@ -16,16 +16,16 @@ export const GAMES_CATALOG = [
     cover: './art-last-descent.png',
     accent: '#e63946',
     title: {
-      vi: 'CHUYẾN THANG CUỐI',
-      en: 'THE LAST DESCENT'
+      vi: 'THANG MÁY SỐ 04',
+      en: 'LIFT NO. 04'
     },
     subtitle: {
       vi: '3 Bản đồ 3D • 20 Thực thể • Nhiệm Vụ Ca Trực & Đột Kích Tầng 10 • VI/EN',
       en: '3 3D Maps • 20 Anomalies • Shift Contracts & Floor 10 Breach • VI/EN'
     },
     desc: {
-      vi: 'Vận hành thang máy sinh tồn qua 3 bản đồ 3D riêng biệt: Tháp #04, Bệnh Viện Khu C (☣ Xả Khí [X]) và Hầm Lò B3 (🌡 Nhiệt FLIR [T]). Đối đầu 20 thực thể dị thường, hoàn thành Nhiệm Vụ Ca Trực & chặn Đột Kích Tầng 10!',
-      en: 'Survive 3 distinct 3D maps: Tower #04, Hospital Ward C (☣ Bio-Purge [X]), and Reactor B3 (🌡 FLIR Thermal [T]). Outsmart 20 anomalies, complete Shift Contracts & survive the Floor 10 Apex Breach!'
+      vi: 'Vận hành Thang Máy Số 04 qua 3 bản đồ 3D riêng biệt: Tháp #04, Bệnh Viện Khu C (☣ Xả Khí [X]) và Hầm Lò B3 (🌡 Nhiệt FLIR [T]). Đối đầu 20 thực thể dị thường, hoàn thành Nhiệm Vụ Ca Trực & chặn Đột Kích Tầng 10!',
+      en: 'Operate Lift No. 04 across 3 distinct 3D maps: Tower #04, Hospital Ward C (☣ Bio-Purge [X]), and Reactor B3 (🌡 FLIR Thermal [T]). Outsmart 20 anomalies, complete Shift Contracts & survive the Floor 10 Breach!'
     },
     tags: {
       vi: ['Kinh dị 3D', '3 Bản đồ', '20 Thực thể', 'Camera Nhiệt'],
@@ -105,8 +105,8 @@ export const GAMES_CATALOG = [
     }
   },
   {
-    id: 'shinobi-wuthering-3d',
-    aliases: [],
+    id: 'project-a',
+    aliases: ['shinobi-wuthering-3d'],
     playable: true,
     featured: true,
     appendLang: false,
@@ -119,38 +119,38 @@ export const GAMES_CATALOG = [
     cover: './shinobi-cover.png',
     accent: '#eab308',
     title: {
-      vi: 'SHINOBI WUTHERING 3D',
-      en: 'SHINOBI WUTHERING 3D'
+      vi: 'PROJECT A',
+      en: 'PROJECT A'
     },
     subtitle: {
-      vi: 'Chiến Dịch 7 Chương • Góc nhìn thứ 3 • Đàn Đao, Rèn Vũ Khí & Rút Quân',
-      en: '7-Chapter Campaign • Third-Person 3D • Parry, Weapon Forge & Extraction'
+      vi: 'Chiến Dịch 7 Chương • Hành Động 3D • Đàn Đao, Rèn Vũ Khí & Rút Quân',
+      en: '7-Chapter Campaign • Third-Person 3D Action • Parry, Forge & Extraction'
     },
     desc: {
-      vi: 'Game hành động Roguelite Anime 3D góc nhìn thứ 3 phong cách Wuthering Waves: chọn 6 Nhẫn Giả, Đàn Đao Vòng Vàng (Parry), Né Hoàn Hảo, Rèn Vũ Khí +5 và chinh phục 7 Chương Chiến Dịch + Phòng Tập Dojo!',
-      en: 'Third-person 3D anime action roguelite inspired by Wuthering Waves: choose from 6 Shinobi heroes, execute Golden Parries & Perfect Dodges, forge weapons up to +5, and conquer a 7-Chapter Extraction Campaign + Dojo!'
+      vi: 'Game hành động Roguelite 3D góc nhìn thứ 3 tốc độ cao: chọn 6 Chiến Binh nguyên tố, tung Đàn Đao Vòng Vàng (Parry), Né Hoàn Hảo, kích hoạt Mạch Forte & Echo, Rèn Vũ Khí +5 và chinh phục 7 Chương Chiến Dịch + Phòng Tập!',
+      en: 'High-speed third-person 3D action roguelite: choose from 6 elemental fighters, execute Golden Parries & Perfect Dodges, unleash Forte & Echo skills, forge weapons to +5, and conquer a 7-Chapter Extraction Campaign!'
     },
     tags: {
-      vi: ['Hành động 3D', 'Anime Roguelite', '6 Nhẫn Giả', '7 Chương'],
-      en: ['3D Action', 'Anime Roguelite', '6 Heroes', '7 Chapters']
+      vi: ['Hành động 3D', 'Roguelite', '6 Chiến Binh', '7 Chương'],
+      en: ['3D Action', 'Roguelite', '6 Fighters', '7 Chapters']
     },
     features: {
       vi: [
-        '6 Nhẫn Giả Anime 3D với bộ kỹ năng Q/E/R, Mạch Forte Trọng Kích và lối chơi hoàn toàn khác biệt.',
+        '6 Chiến Binh 3D với bộ kỹ năng Cộng Hưởng Q/E/R, Mạch Forte Trọng Kích và lối đánh hoàn toàn khác biệt.',
         'Cơ chế Đàn Đao Vòng Vàng (Golden Parry) phá giáp Boss, Né Hoàn Hảo làm chậm thời gian và phản kích tức thì.',
-        'Hệ thống Rèn Vũ Khí +5, 5 Bộ Trang Bị, Echo triệu hồi và kho Chiến lợi phẩm Rút Quân (Extraction).',
-        'Chiến Dịch 7 Chương kèm Boss đa pha, Bảng Xếp Hạng Delta Ops Rank và Phòng Tập Dojo thử combo.'
+        'Hệ thống Rèn Vũ Khí +5, 5 Bộ Trang Bị, Tinh Thể Dư Âm (Echo) và kho Chiến lợi phẩm Rút Quân (Extraction).',
+        'Chiến Dịch 7 Chương kèm Boss đa pha, Bảng Xếp Hạng Delta Ops Rank và Phòng Tập thử combo.'
       ],
       en: [
-        '6 distinct 3D Anime Shinobi fighters featuring Q/E/R skill kits and charged Forte Heavy Attacks.',
+        '6 distinct 3D elemental fighters featuring Q/E/R Resonance skill kits and charged Forte Heavy Attacks.',
         'Golden Ring Parry boss stagger mechanics, Perfect Dodge slow-mo counters, and fluid 360° melee combos.',
         '+5 Weapon Forging, 5 Gear Sets, summonable Echoes, and high-stakes Extraction Loot Stash progression.',
-        '7-Chapter Campaign with multi-phase bosses, Delta Ops Rank ladder, and free-play Dojo Sandbox.'
+        '7-Chapter Campaign with multi-phase bosses, Delta Ops Rank ladder, and free-play Training Arena.'
       ]
     },
     highlights: {
-      vi: ['⚔ Đàn Đao Parry', '🔥 Rèn Vũ Khí +5', '🏯 7 Chương & Dojo'],
-      en: ['⚔ Golden Parry', '🔥 Weapon Forge +5', '🏯 7 Chapters & Dojo']
+      vi: ['⚔ Đàn Đao Parry', '🔥 Rèn Vũ Khí +5', '🏯 7 Chương Chiến Dịch'],
+      en: ['⚔ Golden Parry', '🔥 Weapon Forge +5', '🏯 7-Chapter Campaign']
     },
     controls: {
       vi: [
@@ -198,12 +198,12 @@ export const GAMES_CATALOG = [
       en: 'Sub-Basement B1'
     },
     subtitle: {
-      vi: 'Kinh dị tìm dị thường 3D • Ngoại truyện Chuyến Thang Cuối',
-      en: '3D Anomaly Corridor Horror • The Last Descent Spin-Off'
+      vi: 'Kinh dị tìm dị thường 3D • Ngoại truyện Thang Máy Số 04',
+      en: '3D Anomaly Corridor Horror • Lift No. 04 Spin-Off'
     },
     desc: {
-      vi: 'Lấy bối cảnh ngay sau Kết thúc Bí mật Tầng B1 — bước ra khỏi Thang #04 và tìm lối thoát khỏi dãy hành lang hầm ngầm lặp vô tận.',
-      en: 'Set directly after the Secret Floor B1 Ending — step out of Lift #04 and escape an endless looping subterranean containment corridor.'
+      vi: 'Lấy bối cảnh ngay sau Kết thúc Bí mật Tầng B1 — bước ra khỏi Thang Máy Số 04 và tìm lối thoát khỏi dãy hành lang hầm ngầm lặp vô tận.',
+      en: 'Set directly after the Secret Floor B1 Ending — step out of Lift No. 04 and escape an endless looping subterranean containment corridor.'
     },
     tags: {
       vi: ['Kinh dị 3D', 'Dị thường', 'Ngoại truyện'],
@@ -215,12 +215,12 @@ export const GAMES_CATALOG = [
         vi: [
           'Thiết kế hành lang hầm ngầm B1 dạng vòng lặp kiểu Exit 8 với đèn natri & cửa thép phong tỏa.',
           'Hơn 30 dị thường môi trường & thực thể theo dõi tương tác trực tiếp bằng đèn pin UV.',
-          'Kết nối cốt truyện trực tiếp với hồ sơ Băng Ghi Âm TAPE-06 từ Chuyến Thang Cuối.'
+          'Kết nối cốt truyện trực tiếp với hồ sơ Băng Ghi Âm TAPE-06 từ Thang Máy Số 04.'
         ],
         en: [
           'Exit-8 inspired subterranean B1 containment corridor loop with sodium-vapor lighting.',
           '30+ subtle environmental anomalies and stalking entities reactive to your UV beam.',
-          'Direct narrative sequel tied to Incident Tape TAPE-06 from The Last Descent.'
+          'Direct narrative sequel tied to Incident Tape TAPE-06 from Lift No. 04.'
         ]
       }
     }
