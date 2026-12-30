@@ -147,17 +147,24 @@
             <span class="tiny-label" data-i18n="moraleLabel">TINH THẦN</span>
             <div class="mini-bar"><div id="hud-morale-fill" class="mini-bar-fill"></div></div>
           </div>
+          <div id="hud-dist-item" class="tel-item dist-item hidden">
+            <span class="tiny-label" data-i18n="distLabel">KHOẢNG CÁCH</span>
+            <strong id="hud-dist-val" class="dist-val">-- m</strong>
+          </div>
         </div>
       </div>
 
       <!-- Top-Right Slim Utility Strip (kept compact so 3D Mirror stays unobstructed) -->
       <div class="hud-utility">
-        <button id="hud-mute-btn" class="util-btn" title="Toggle Audio">🔊</button>
+        <button id="hud-mute-btn" class="util-btn" title="Mute / Unmute [M]">🔊 <kbd>M</kbd></button>
         <button id="hud-lang-btn" class="util-btn">VI / EN</button>
         <button id="hud-dossier-btn" class="util-btn"><span data-i18n="btnDossier">SỔ TAY</span> <kbd>B</kbd></button>
         <button id="hud-pause-btn" class="util-btn"><span data-i18n="btnPause">TẠM DỪNG</span> <kbd>ESC</kbd></button>
       </div>
     </div>
+
+    <!-- Active Rescued Crew Perks Strip (shows live buffs from passengers aboard!) -->
+    <div id="crew-perks-strip" class="crew-perks-strip hidden"></div>
 
     <!-- Center-Top Malfunction / Status Alert Banner -->
     <div id="alert-banner" class="alert-banner hidden">
@@ -181,17 +188,25 @@
       </div>
 
       <div class="insp-codeword-strip">
-        <span data-i18n="inspCodewordLabel">MẬT KHẨU HÔM NAY</span>:
-        <strong id="insp-codeword-val">BÌNH MINH 04</strong>
+        <div class="insp-meta-pair">
+          <span data-i18n="inspCodewordShort">MẬT KHẨU</span>:
+          <strong id="insp-codeword-val">BÌNH MINH 04</strong>
+        </div>
+        <div class="insp-meta-date">
+          <strong>12/2026</strong>
+        </div>
       </div>
 
       <div id="insp-cabin-strip" class="insp-cabin-strip hidden"></div>
 
       <div class="insp-card">
-        <div class="insp-card-title" data-i18n="inspRegistryTitle">SỔ ĐĂNG KÝ TÒA NHÀ</div>
-        <div class="insp-row"><span data-i18n="inspFieldName">Họ tên</span><strong id="reg-name">-</strong></div>
-        <div class="insp-row"><span data-i18n="inspFieldRoom">Phòng</span><strong id="reg-room">-</strong></div>
-        <div class="insp-row"><span data-i18n="inspFieldRole">Trang phục / Vai trò</span><strong id="reg-role">-</strong></div>
+        <div class="insp-card-title">
+          <span data-i18n="inspRegistryTitle">SỔ ĐĂNG KÝ TÒA NHÀ</span>
+          <span class="insp-hint-mark" data-i18n="inspMarkHint">Bấm dòng để đánh dấu [!]</span>
+        </div>
+        <div class="insp-row insp-markable" data-mark-key="reg-name"><span data-i18n="inspFieldName">Họ tên</span><strong id="reg-name">-</strong></div>
+        <div class="insp-row insp-markable" data-mark-key="reg-room"><span data-i18n="inspFieldRoom">Phòng</span><strong id="reg-room">-</strong></div>
+        <div class="insp-row insp-markable" data-mark-key="reg-role"><span data-i18n="inspFieldRole">Trang phục / Vai trò</span><strong id="reg-role">-</strong></div>
       </div>
 
       <div class="insp-card insp-id-card">
@@ -200,13 +215,13 @@
         <div class="insp-id-layout">
           <canvas id="id-photo-canvas" class="id-photo-canvas" width="52" height="62"></canvas>
           <div class="insp-id-fields">
-            <div class="insp-row"><span data-i18n="inspFieldName">Họ tên</span><strong id="id-name">-</strong></div>
-            <div class="insp-row"><span data-i18n="inspFieldRoom">Phòng</span><strong id="id-room">-</strong></div>
-            <div class="insp-row"><span data-i18n="inspFieldCode">Mã cư dân</span><strong id="id-code">-</strong></div>
-            <div class="insp-row"><span data-i18n="inspFieldExpiry">Hạn thẻ</span><strong id="id-expiry">-</strong></div>
+            <div class="insp-row insp-markable" data-mark-key="id-name"><span data-i18n="inspFieldName">Họ tên</span><strong id="id-name">-</strong></div>
+            <div class="insp-row insp-markable" data-mark-key="id-room"><span data-i18n="inspFieldRoom">Phòng</span><strong id="id-room">-</strong></div>
+            <div class="insp-row insp-markable" data-mark-key="id-code"><span data-i18n="inspFieldCode">Mã cư dân</span><strong id="id-code">-</strong></div>
+            <div class="insp-row insp-markable" data-mark-key="id-expiry"><span data-i18n="inspFieldExpiry">Hạn thẻ</span><strong id="id-expiry">-</strong></div>
           </div>
         </div>
-        <div class="insp-row insp-seal-row">
+        <div class="insp-row insp-seal-row insp-markable" data-mark-key="id-seal">
           <span data-i18n="inspFieldSeal">Dấu chìm UV</span>
           <strong id="id-seal" class="seal-hidden">Bật Đèn UV [F] để soi</strong>
         </div>
@@ -458,8 +473,12 @@
           <strong id="end-abandoned">0</strong>
         </div>
         <div class="e-stat">
-          <span data-i18n="summaryFloorReached">Tầng sâu nhất đạt tới</span>
-          <strong id="end-floor">1</strong>
+          <span data-i18n="summaryAccuracy">Độ chính xác</span>
+          <strong id="end-accuracy">100%</strong>
+        </div>
+        <div class="e-stat">
+          <span data-i18n="summaryBestStreak">Chuỗi chuẩn dài nhất</span>
+          <strong id="end-best-streak">0🔥</strong>
         </div>
         <div class="e-stat">
           <span data-i18n="summaryFinalScore">Tổng điểm</span>

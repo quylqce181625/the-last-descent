@@ -106,6 +106,7 @@ export class GameController {
     this.score = 0;
     this.morale = 100;
     this.streak = 0;
+    this.bestStreak = 0;
     this.stressLevel = 0;
 
     // Inspection tools tracking (for Secret Ending B1!)
@@ -287,6 +288,7 @@ export class GameController {
     this.score = 0;
     this.morale = 100;
     this.streak = 0;
+    this.bestStreak = 0;
     this.stressLevel = 0;
     this.scene3D.syncCabinPassengers([]);
     this.audio.setStressDrone(0);
@@ -492,27 +494,44 @@ export class GameController {
     const isGlitch = p.spokenGlitch || Boolean(this.encounter.anomalyType === 'echo_mimic');
 
     if (which === 'id') {
-      if (!this._spendPower(8)) return;
-      this.inspAskedId = true;
-      this.audio.playIntercomVoice(isGlitch);
       const lang = this.i18n.getLang();
       const line =
         lang === 'vi'
           ? `Tôi là ${p.spokenName}, cư dân phòng ${p.spokenRoom} tầng này. Thẻ tôi đang giơ lên đây!`
           : `I am ${p.spokenName}, resident of room ${p.spokenRoom} on this floor. Here is my ID!`;
+      if (this.inspAskedId) {
+        this.audio.playButtonClick(540);
+        this.cb.onIntercom(line, isGlitch);
+        this.cb.onToast(this.i18n.t('inspAlreadyChecked'), 'info');
+        return;
+      }
+      if (!this._spendPower(8)) return;
+      this.inspAskedId = true;
+      this.audio.playIntercomVoice(isGlitch);
       this.cb.onIntercom(line, isGlitch);
     } else if (which === 'code') {
-      if (!this._spendPower(10)) return;
-      this.inspAskedCode = true;
-      this.audio.playIntercomVoice(isGlitch);
       const lang = this.i18n.getLang();
       const spokenCw = this.i18n.pick(p.spokenCodeword);
       const line =
         lang === 'vi'
           ? `Mật khẩu sơ tán hôm nay hả? Là "${spokenCw}"! Mở cửa cho tôi vào đi!`
           : `Today's evacuation codeword? It is "${spokenCw}"! Let me aboard!`;
+      if (this.inspAskedCode) {
+        this.audio.playButtonClick(540);
+        this.cb.onIntercom(line, isGlitch || p.wrongCodeword);
+        this.cb.onToast(this.i18n.t('inspAlreadyChecked'), 'info');
+        return;
+      }
+      if (!this._spendPower(10)) return;
+      this.inspAskedCode = true;
+      this.audio.playIntercomVoice(isGlitch);
       this.cb.onIntercom(line, isGlitch || p.wrongCodeword);
     } else if (which === 'bio') {
+      if (this.inspBioScanned) {
+        this.audio.playButtonClick(540);
+        this.cb.onToast(this.i18n.t('inspAlreadyChecked'), 'info');
+        return;
+      }
       if (!this._spendPower(20)) return;
       this.inspBioScanned = true;
       this.audio.playBioScan(p.bioAbnormal);
@@ -522,6 +541,11 @@ export class GameController {
         this.inspBustedDelay = 0.55;
       }
     } else if (which === 'phone') {
+      if (this.inspCalledRoom) {
+        this.audio.playButtonClick(540);
+        this.cb.onToast(this.i18n.t('inspAlreadyChecked'), 'info');
+        return;
+      }
       if (!this._spendPower(20)) return;
       this.inspCalledRoom = true;
       if (this.encounter.anomalyType === 'sound_hunter') {
@@ -1558,6 +1582,8 @@ export class GameController {
     if (this.mode === 'inspection' && rank === 'S') this.unlockMedal('rank_s_inspect');
 
     const customReasonKey = this.encounter?.catchReasonKey || null;
+    const totalDecisions = this.rescuedTotal + this.blockedTotal + this.abandonedTotal + (killedByAnomalyId ? 1 : 0);
+    const accuracyPct = totalDecisions > 0 ? Math.round(((this.rescuedTotal + this.blockedTotal) / totalDecisions) * 100) : 100;
     this.cb.onEnding({
       endingId,
       killedByAnomalyId,
@@ -1566,6 +1592,8 @@ export class GameController {
       rescuedTotal: this.rescuedTotal,
       blockedTotal: this.blockedTotal,
       abandonedTotal: this.abandonedTotal,
+      accuracyPct,
+      bestStreak: this.bestStreak,
       floorReached: this.floor,
       score: this.score,
       mode: this.mode
@@ -1990,6 +2018,7 @@ export class GameController {
 
   _incrementStreak() {
     this.streak += 1;
+    if (this.streak > this.bestStreak) this.bestStreak = this.streak;
     if (this.streak >= 5) this.unlockMedal('hawk_eye');
   }
 
@@ -2113,6 +2142,11 @@ export class GameController {
 
   emitHUD() {
     const totalWeight = this.cabinPassengers.reduce((sum, p) => sum + p.weightKg, 0);
+    let distanceMeters = null;
+    if ((this.state === 'ENCOUNTER' || this.state === 'DOOR_OPENING' || this.state === 'DOOR_CLOSING') && this.encounter) {
+      const activeZ = this.encounter.stalkerRig && this.encounter.victimSafe ? this.encounter.stalkerZ : this.encounter.z;
+      distanceMeters = Math.max(0, Number((-activeZ - 1.15).toFixed(1)));
+    }
     this.cb.onHUDUpdate({
       state: this.state,
       mode: this.mode,
@@ -2126,6 +2160,8 @@ export class GameController {
       streakMult: this._getStreakMultiplier(),
       stressLevel: this.stressLevel,
       morale: this.morale,
+      distanceMeters,
+      guardSaveUsed: this.guardSaveUsed,
       cabinPassengers: this.cabinPassengers,
       cabinWeight: totalWeight,
       uvBattery: this.uvBattery,

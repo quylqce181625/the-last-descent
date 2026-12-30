@@ -7,6 +7,8 @@ export const GAMES_CATALOG = [
     playable: true,
     featured: true,
     appendLang: true,
+    version: 'v2.2',
+    engine: 'Three.js WebGL • Web Audio',
     launchUrl: './play.html',
     category: ['playable', 'horror'],
     badge: { vi: '● CHƠI NGAY • KINH DỊ 3D', en: '● PLAYABLE • 3D HORROR' },
@@ -28,6 +30,20 @@ export const GAMES_CATALOG = [
     tags: {
       vi: ['Kinh dị 3D', 'Thang máy', 'Kiểm duyệt', 'Three.js'],
       en: ['3D Horror', 'Elevator', 'Inspection', 'Three.js']
+    },
+    features: {
+      vi: [
+        '3 chế độ chơi trọn vẹn: Cốt Truyện 50 Tầng, Kiểm Duyệt An Ninh (không đếm giờ) và Vô Tận 99 Tầng.',
+        '18 thực thể dị thường riêng biệt kèm Sổ Tay, 8 Danh Hiệu và 6 Băng Ghi Âm cốt truyện.',
+        'Hệ thống soi 3D thời gian thực: Gương cabin [G], Camera nhìn đêm phía sau [C], Đèn UV [F], Soi gần [V] và Xung Điện [Q].',
+        'Kỹ năng đồng hành người sống sót (Crew Perks), đánh dấu hồ sơ nghi vấn [!] và 5 Kết thúc (gồm Tầng hầm B1 bí mật).'
+      ],
+      en: [
+        '3 complete game modes: 50-Floor Story Reflex, timer-free Security Inspection, and 99-Floor Endless Abyss.',
+        '18 unique anomalies tracked in a persistent Entity Dossier, 8 Medals, and 6 Incident Lore Tapes.',
+        'Real-time 3D tools: Live Cabin Mirror [G], Rear Night-Vision CCTV [C], UV Lamp [F], Zoom [V], and Door EMP [Q].',
+        'Rescued Survivor Crew Perks, clickable clipboard suspicion markers [!], and 5 Endings including Secret Floor B1.'
+      ]
     },
     quickModes: [
       {
@@ -60,7 +76,7 @@ export const GAMES_CATALOG = [
         ['Q', 'Xung Điện Cửa (EMP)'],
         ['1 - 4', 'Thẩm vấn / ECG / Gọi phòng'],
         ['R', 'Sửa cầu dao điện'],
-        ['B', 'Mở Sổ Tay 18 Thực Thể']
+        ['B / M', 'Sổ Tay / Tắt-Bật tiếng']
       ],
       en: [
         ['SPACE / D', 'Close / Deny / Brake'],
@@ -72,7 +88,7 @@ export const GAMES_CATALOG = [
         ['Q', 'Door EMP Shock'],
         ['1 - 4', 'Ask / ECG / Call Room'],
         ['R', 'Reset Breaker'],
-        ['B', 'Entity Dossier']
+        ['B / M', 'Dossier / Mute Audio']
       ]
     }
   },
@@ -82,6 +98,8 @@ export const GAMES_CATALOG = [
     playable: true,
     featured: true,
     appendLang: false,
+    version: 'v1.9',
+    engine: 'Three.js WebGL • Delta Ops',
     launchUrl: './games/shinobi-wuthering-3d/index.html',
     category: ['playable', 'action'],
     badge: { vi: '● MỚI • HÀNH ĐỘNG 3D', en: '● NEW • 3D ACTION' },
@@ -103,6 +121,20 @@ export const GAMES_CATALOG = [
     tags: {
       vi: ['Hành động 3D', 'Anime Roguelite', '6 Nhẫn Giả', '7 Chương'],
       en: ['3D Action', 'Anime Roguelite', '6 Heroes', '7 Chapters']
+    },
+    features: {
+      vi: [
+        '6 Nhẫn Giả Anime 3D với bộ kỹ năng Q/E/R, Mạch Forte Trọng Kích và lối chơi hoàn toàn khác biệt.',
+        'Cơ chế Đàn Đao Vòng Vàng (Golden Parry) phá giáp Boss, Né Hoàn Hảo làm chậm thời gian và phản kích tức thì.',
+        'Hệ thống Rèn Vũ Khí +5, 5 Bộ Trang Bị, Echo triệu hồi và kho Chiến lợi phẩm Rút Quân (Extraction).',
+        'Chiến Dịch 7 Chương kèm Boss đa pha, Bảng Xếp Hạng Delta Ops Rank và Phòng Tập Dojo thử combo.'
+      ],
+      en: [
+        '6 distinct 3D Anime Shinobi fighters featuring Q/E/R skill kits and charged Forte Heavy Attacks.',
+        'Golden Ring Parry boss stagger mechanics, Perfect Dodge slow-mo counters, and fluid 360° melee combos.',
+        '+5 Weapon Forging, 5 Gear Sets, summonable Echoes, and high-stakes Extraction Loot Stash progression.',
+        '7-Chapter Campaign with multi-phase bosses, Delta Ops Rank ladder, and free-play Dojo Sandbox.'
+      ]
     },
     highlights: {
       vi: ['⚔ Đàn Đao Parry', '🔥 Rèn Vũ Khí +5', '🏯 7 Chương & Dojo'],
@@ -141,6 +173,8 @@ export const GAMES_CATALOG = [
     playable: false,
     featured: false,
     appendLang: true,
+    version: 'Concept • 35%',
+    engine: 'Three.js First-Person',
     launchUrl: '',
     category: ['upcoming', 'horror'],
     badge: { vi: 'SẮP RA MẮT', en: 'COMING SOON' },
@@ -162,6 +196,21 @@ export const GAMES_CATALOG = [
     tags: {
       vi: ['Kinh dị 3D', 'Dị thường', 'Ngoại truyện'],
       en: ['3D Horror', 'Anomaly', 'Spin-Off']
+    },
+    roadmap: {
+      progress: 35,
+      milestones: {
+        vi: [
+          'Thiết kế hành lang hầm ngầm B1 dạng vòng lặp kiểu Exit 8 với đèn natri & cửa thép phong tỏa.',
+          'Hơn 30 dị thường môi trường & thực thể theo dõi tương tác trực tiếp bằng đèn pin UV.',
+          'Kết nối cốt truyện trực tiếp với hồ sơ Băng Ghi Âm TAPE-06 từ Chuyến Thang Cuối.'
+        ],
+        en: [
+          'Exit-8 inspired subterranean B1 containment corridor loop with sodium-vapor lighting.',
+          '30+ subtle environmental anomalies and stalking entities reactive to your UV beam.',
+          'Direct narrative sequel tied to Incident Tape TAPE-06 from The Last Descent.'
+        ]
+      }
     }
   },
   {
@@ -170,6 +219,8 @@ export const GAMES_CATALOG = [
     playable: false,
     featured: false,
     appendLang: true,
+    version: 'Prototype • 20%',
+    engine: 'Three.js Multi-Feed CCTV',
     launchUrl: '',
     category: ['upcoming', 'horror'],
     badge: { vi: 'SẮP RA MẮT', en: 'COMING SOON' },
@@ -191,6 +242,21 @@ export const GAMES_CATALOG = [
     tags: {
       vi: ['CCTV', 'Quan sát', 'Trinh thám'],
       en: ['CCTV', 'Observation', 'Detective']
+    },
+    roadmap: {
+      progress: 20,
+      milestones: {
+        vi: [
+          'Hệ thống 6 phòng camera trực tiếp (Sảnh, Cầu thang, Trục thang #04, Hành lang Tầng 13...).',
+          'Cơ chế phân loại và gửi báo cáo dị thường (Xê dịch đồ vật, Xâm nhập, Mất tín hiệu, Bóng người).',
+          'Chế độ Ca Trực từ 00:00 → 06:00 với mức áp lực và nhiễu tín hiệu tăng dần.'
+        ],
+        en: [
+          '6 live surveillance camera rooms (Lobby, North Stairwell, Lift Shaft #04, Floor 13 Hall...).',
+          'Anomaly classification & incident reporting (Object Displacement, Intruder, Distortion, Shadow).',
+          '00:00 → 06:00 Night Shift mode with escalating signal interference and multi-room pressure.'
+        ]
+      }
     }
   }
 ];

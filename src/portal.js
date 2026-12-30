@@ -1,6 +1,9 @@
 import { GAMES_CATALOG } from './data/gamesCatalog.js';
 
-const SAVE_KEY = 'chuyen_thang_cuoi_save_v1';
+const DESCENT_SAVE_KEY = 'chuyen_thang_cuoi_save_v1';
+const SHINOBI_BEST_KEY = 'shinobi_wuwa_best';
+const SHINOBI_META_KEY = 'shinobi_wuwa_meta_v2';
+const RECENT_KEY = 'project_t_recent_v1';
 
 const PORTAL_STRINGS = {
   vi: {
@@ -16,21 +19,37 @@ const PORTAL_STRINGS = {
     catHorror: 'Kinh dị 3D',
     catAction: 'Hành động 3D',
     catUpcoming: 'Sắp ra mắt (2)',
+    recentLabel: 'CHƠI GẦN ĐÂY:',
+    recentResume: '▶ Tiếp tục ngay',
     upcomingHead: 'DỰ ÁN SẮP RA MẮT',
     playNow: '▶ CHƠI NGAY',
     openTab: '↗ Tab mới',
+    detailsBtn: 'ℹ Chi tiết',
+    roadmapBtn: '📋 Lộ trình',
     quickModeLabel: 'VÀO NHANH:',
     highlightLabel: 'ĐIỂM NỔI BẬT:',
     comingSoonBtn: '🔒 ĐANG PHÁT TRIỂN',
     noGamesFound: 'Không tìm thấy game phù hợp với từ khóa của bạn.',
     statsEyebrow: 'ĐỒNG BỘ TỰ ĐỘNG TỪ TRÌNH DUYỆT',
-    statsTitle: 'HỒ SƠ THÀNH TÍCH — CHUYẾN THANG CUỐI',
-    shareBtn: '🔗 SAO CHÉP LINK CHIA SẺ',
+    statsTitle: 'HỒ SƠ THÀNH TÍCH',
+    shareBtn: '🔗 Chia sẻ cổng game',
+    shareGameBtn: '🔗 Sao chép link game',
+    statProgressDescent: 'Tiến độ sưu tập Chuyến Thang Cuối (Kết thúc + Thực thể + Danh hiệu + Băng ghi)',
+    statProgressShinobi: 'Tiến độ Chiến Dịch SHINOBI WUTHERING 3D',
     statEndings: 'KẾT THÚC ĐÃ MỞ',
     statDossier: 'HỒ SƠ THỰC THỂ',
     statRank: 'HẠNG KIỂM DUYỆT',
     statEndless: 'KỶ LỤC VÔ TẬN',
     statMedals: 'DANH HIỆU & BĂNG GHI',
+    statShinobiChap: 'CHƯƠNG CHIẾN DỊCH',
+    statShinobiRank: 'ĐIỂM RANK (RP)',
+    statShinobiWins: 'CHIẾN THẮNG / TRẬN',
+    statShinobiCombat: 'ĐÀN ĐAO • TIÊU DIỆT',
+    statShinobiLoot: 'VŨ KHÍ • MAX COMBO',
+    detailFeaturesHead: 'TÍNH NĂNG CHÍNH',
+    detailControlsHead: 'PHÍM ĐIỀU KHIỂN NHANH',
+    detailRoadmapHead: 'LỘ TRÌNH PHÁT TRIỂN',
+    detailProgress: 'Tiến độ dự kiến',
     guideEyebrow: 'CẨM NANG & PHÍM TẮT',
     guideTitle: 'HƯỚNG DẪN CHƠI NHANH',
     guideTabDescent: '🏢 Chuyến Thang Cuối',
@@ -44,7 +63,8 @@ const PORTAL_STRINGS = {
     btnShareShort: 'Chia sẻ',
     btnOpenTab: 'Tab mới',
     btnFullscreen: 'Toàn màn hình',
-    toastCopied: 'Đã sao chép link chơi game vào clipboard!',
+    loadingGame: 'Đang khởi động engine 3D...',
+    toastCopied: 'Đã sao chép link vào clipboard!',
     guides: {
       'the-last-descent': [
         {
@@ -74,8 +94,8 @@ const PORTAL_STRINGS = {
         {
           icon: '💓',
           key: '1 - 4',
-          title: 'Thẩm Vấn, Sóng ECG & Gọi Phòng',
-          desc: 'Trong Chế Độ Kiểm Duyệt (không đếm giờ): hỏi tên/mật khẩu, đo sóng tim ECG và gọi về căn hộ [4].'
+          title: 'Thẩm Vấn, Sóng ECG & Đánh Dấu Hồ Sơ',
+          desc: 'Trong Chế Độ Kiểm Duyệt (không đếm giờ): bấm dòng thẻ để đánh dấu [!], soi Hạn thẻ (12/2026), đo ECG & gọi phòng [4].'
         },
         {
           icon: '🛡️',
@@ -137,21 +157,37 @@ const PORTAL_STRINGS = {
     catHorror: '3D Horror',
     catAction: '3D Action',
     catUpcoming: 'Coming Soon (2)',
+    recentLabel: 'RECENTLY PLAYED:',
+    recentResume: '▶ Resume Now',
     upcomingHead: 'UPCOMING PROJECTS',
     playNow: '▶ PLAY NOW',
     openTab: '↗ New Tab',
+    detailsBtn: 'ℹ Details',
+    roadmapBtn: '📋 Roadmap',
     quickModeLabel: 'QUICK MODES:',
     highlightLabel: 'HIGHLIGHTS:',
     comingSoonBtn: '🔒 IN DEVELOPMENT',
     noGamesFound: 'No games match your search filter.',
     statsEyebrow: 'LIVE SYNCED FROM BROWSER SAVE',
-    statsTitle: 'OPERATOR PROFILE — THE LAST DESCENT',
-    shareBtn: '🔗 COPY SHARE LINK',
+    statsTitle: 'PLAYER PROFILE',
+    shareBtn: '🔗 Share Portal',
+    shareGameBtn: '🔗 Copy Game Link',
+    statProgressDescent: 'The Last Descent Collection Completion (Endings + Dossier + Medals + Tapes)',
+    statProgressShinobi: 'SHINOBI WUTHERING 3D Campaign Progress',
     statEndings: 'ENDINGS UNLOCKED',
     statDossier: 'ENTITY DOSSIER',
     statRank: 'INSPECTION RANK',
     statEndless: 'ENDLESS HIGH SCORE',
     statMedals: 'MEDALS & TAPES',
+    statShinobiChap: 'CAMPAIGN CHAPTER',
+    statShinobiRank: 'RANK POINTS (RP)',
+    statShinobiWins: 'VICTORIES / RUNS',
+    statShinobiCombat: 'PARRIES • KILLS',
+    statShinobiLoot: 'WEAPONS • MAX COMBO',
+    detailFeaturesHead: 'KEY FEATURES',
+    detailControlsHead: 'QUICK CONTROLS',
+    detailRoadmapHead: 'DEVELOPMENT ROADMAP',
+    detailProgress: 'Estimated Progress',
     guideEyebrow: 'BRIEFING & CONTROLS',
     guideTitle: 'QUICK PLAY GUIDE',
     guideTabDescent: '🏢 The Last Descent',
@@ -165,7 +201,8 @@ const PORTAL_STRINGS = {
     btnShareShort: 'Share',
     btnOpenTab: 'New Tab',
     btnFullscreen: 'Fullscreen',
-    toastCopied: 'Game link copied to clipboard!',
+    loadingGame: 'Initializing 3D engine...',
+    toastCopied: 'Link copied to clipboard!',
     guides: {
       'the-last-descent': [
         {
@@ -195,8 +232,8 @@ const PORTAL_STRINGS = {
         {
           icon: '💓',
           key: '1 - 4',
-          title: 'Interrogation, Live ECG & Call Room',
-          desc: 'In timer-free Inspection Mode: verify Name/Codeword, scan live ECG heartbeat, and phone apartments [4].'
+          title: 'Interrogation, ECG & Suspicion Flags',
+          desc: 'In timer-free Inspection Mode: click rows to flag [!], verify expiry (12/2026), scan ECG & phone rooms [4].'
         },
         {
           icon: '🛡️',
@@ -249,41 +286,68 @@ const PORTAL_STRINGS = {
 
 let lang = 'vi';
 let activeCat = 'all';
+let activeStatsGame = 'the-last-descent';
 let activeGuide = 'the-last-descent';
 let searchQuery = '';
 let currentGame = null;
 let currentLaunchUrl = './play.html';
 let playerOpen = false;
+let detailOpenGame = null;
+let sessionSeconds = 0;
+let sessionInterval = null;
 
-function loadGameSave() {
+function readJsonStorage(key, fallback = {}) {
   try {
-    const raw = localStorage.getItem(SAVE_KEY);
+    const raw = localStorage.getItem(key);
     if (raw) return JSON.parse(raw);
   } catch {
     // ignore storage errors
   }
-  return {};
+  return fallback;
 }
 
-const initSave = loadGameSave();
+const initSave = readJsonStorage(DESCENT_SAVE_KEY, {});
 if (initSave.lang === 'en' || initSave.lang === 'vi') {
   lang = initSave.lang;
 }
 
+// DOM References
 const playableGroup = document.getElementById('playable-group');
 const playableGrid = document.getElementById('playable-grid');
 const upcomingGroup = document.getElementById('upcoming-group');
 const upcomingGrid = document.getElementById('upcoming-grid');
 const gamesEmpty = document.getElementById('games-empty');
+const recentBar = document.getElementById('recent-bar');
+const recentTitle = document.getElementById('recent-title');
+const recentResumeBtn = document.getElementById('recent-resume-btn');
+const statsStrip = document.getElementById('stats-strip');
+const progressLabel = document.getElementById('profile-progress-label');
+const progressPct = document.getElementById('profile-progress-pct');
+const progressFill = document.getElementById('profile-progress-fill');
 const toolkitGrid = document.getElementById('toolkit-grid');
 const searchInput = document.getElementById('game-search');
 const langBtn = document.getElementById('portal-lang-btn');
 const toastEl = document.getElementById('portal-toast');
 
+const detailModal = document.getElementById('detail-modal');
+const detailBackdrop = document.getElementById('detail-backdrop');
+const detailCloseBtn = document.getElementById('detail-close-btn');
+const detailCover = document.getElementById('detail-cover');
+const detailBadges = document.getElementById('detail-badges');
+const detailTitle = document.getElementById('detail-title');
+const detailSub = document.getElementById('detail-sub');
+const detailDesc = document.getElementById('detail-desc');
+const detailSectionBox = document.getElementById('detail-section-box');
+const detailControlsBox = document.getElementById('detail-controls-box');
+const detailActions = document.getElementById('detail-actions');
+
 const arcadeStage = document.getElementById('arcade-stage');
 const arcadeTitle = document.getElementById('arcade-game-title');
+const arcadeTimer = document.getElementById('arcade-timer');
+const arcadeSwitcher = document.getElementById('arcade-game-switch');
 const arcadeDrawer = document.getElementById('arcade-controls-drawer');
 const arcadeDirectLink = document.getElementById('arcade-direct-link');
+const arcadeLoader = document.getElementById('arcade-loader');
 const gameIframe = document.getElementById('game-iframe');
 
 function pick(obj) {
@@ -303,20 +367,105 @@ function showPortalToast(msg) {
   toastTimeout = setTimeout(() => toastEl.classList.add('hidden'), 2400);
 }
 
-function refreshSyncedStats() {
-  const save = loadGameSave();
-  const endings = (save.endings || []).filter((e) => ['true', 'survivor', 'cold', 'secret', 'bad'].includes(e)).length;
-  const dossierCount = Object.keys(save.dossier || {}).length;
-  const medalsCount = (save.medals || []).length;
-  const logsCount = (save.loreLogs || []).length;
-
-  document.getElementById('p-stat-endings').textContent = `${endings} / 5`;
-  document.getElementById('p-stat-dossier').textContent = `${dossierCount} / 18`;
-  document.getElementById('p-stat-rank').textContent = save.bestInspectionRank || '-';
-  document.getElementById('p-stat-endless').textContent = String(save.bestEndlessScore || 0);
-  document.getElementById('p-stat-medals').textContent = `${medalsCount}/8 • ${logsCount}/6`;
+// ==================== RECENTLY PLAYED BAR ====================
+function saveRecentPlay(gameObj, overrideUrl, displayLabel) {
+  try {
+    localStorage.setItem(
+      RECENT_KEY,
+      JSON.stringify({
+        gameId: gameObj.id,
+        overrideUrl: overrideUrl || '',
+        displayLabel: displayLabel || '',
+        ts: Date.now()
+      })
+    );
+  } catch {
+    // ignore
+  }
+  renderRecentBar();
 }
 
+function renderRecentBar() {
+  const rec = readJsonStorage(RECENT_KEY, null);
+  if (!rec || !rec.gameId) {
+    recentBar.classList.add('hidden');
+    return;
+  }
+  const g = GAMES_CATALOG.find((x) => x.id === rec.gameId && x.playable);
+  if (!g) {
+    recentBar.classList.add('hidden');
+    return;
+  }
+  recentTitle.textContent = rec.displayLabel || pick(g.title);
+  recentBar.classList.remove('hidden');
+  recentResumeBtn.onclick = () => openArcadePlayer(g, rec.overrideUrl, rec.displayLabel);
+}
+
+// ==================== DUAL-GAME LIVE SYNCED STATS ====================
+function renderSyncedStats() {
+  let cards = [];
+  let pct = 0;
+  let fillColor = 'var(--cyan)';
+
+  if (activeStatsGame === 'shinobi-wuthering-3d') {
+    const best = readJsonStorage(SHINOBI_BEST_KEY, {});
+    const meta = readJsonStorage(SHINOBI_META_KEY, {});
+    const career = meta.careerStats || {};
+    const chap = Math.max(1, Math.min(7, Number(meta.campaignUnlockedChapter) || Number(meta.opsStats?.deepestSector) || 1));
+    const rp = Number(meta.rankPoints) || 0;
+    const wins = Number(career.victories) || 0;
+    const runs = Number(career.totalRuns) || 0;
+    const parries = Number(career.totalParries) || 0;
+    const kills = Number(career.totalKills) || 0;
+    const weapons = Array.isArray(meta.unlockedWeapons) ? meta.unlockedWeapons.length : 1;
+    const maxCombo = Number(best.maxCombo) || 0;
+
+    pct = Math.round(((wins > 0 ? chap : Math.max(0, chap - 1)) / 7) * 100);
+    fillColor = 'var(--gold)';
+    progressLabel.textContent = t('statProgressShinobi');
+    cards = [
+      { label: t('statShinobiChap'), val: `${chap} / 7`, cls: 'accent-gold' },
+      { label: t('statShinobiRank'), val: `${rp} RP`, cls: '' },
+      { label: t('statShinobiWins'), val: `${wins} / ${runs}`, cls: 'accent-green' },
+      { label: t('statShinobiCombat'), val: `${parries} • ${kills}`, cls: 'accent-amber' },
+      { label: t('statShinobiLoot'), val: `${weapons} • ${maxCombo}x`, cls: '' }
+    ];
+  } else {
+    const save = readJsonStorage(DESCENT_SAVE_KEY, {});
+    const endings = (save.endings || []).filter((e) => ['true', 'survivor', 'cold', 'secret', 'bad'].includes(e)).length;
+    const dossierCount = Object.keys(save.dossier || {}).length;
+    const medalsCount = (save.medals || []).length;
+    const logsCount = (save.loreLogs || []).length;
+    const totalCollected = endings + dossierCount + medalsCount + logsCount;
+    const totalPossible = 5 + 18 + 8 + 6;
+    pct = Math.min(100, Math.round((totalCollected / totalPossible) * 100));
+    fillColor = 'var(--red)';
+    progressLabel.textContent = t('statProgressDescent');
+    cards = [
+      { label: t('statEndings'), val: `${endings} / 5`, cls: '' },
+      { label: t('statDossier'), val: `${dossierCount} / 18`, cls: '' },
+      { label: t('statRank'), val: save.bestInspectionRank || '-', cls: 'accent-amber' },
+      { label: t('statEndless'), val: String(save.bestEndlessScore || 0), cls: '' },
+      { label: t('statMedals'), val: `${medalsCount}/8 • ${logsCount}/6`, cls: 'accent-green' }
+    ];
+  }
+
+  progressPct.textContent = `${pct}%`;
+  progressFill.style.width = `${pct}%`;
+  progressFill.style.background = `linear-gradient(90deg, ${fillColor}, var(--cyan))`;
+
+  statsStrip.innerHTML = cards
+    .map(
+      (c) => `
+      <div class="p-stat-card">
+        <span class="p-stat-label">${c.label}</span>
+        <strong class="p-stat-val ${c.cls}">${c.val}</strong>
+      </div>`
+    )
+    .join('');
+}
+
+// ==================== TOOLKIT / QUICK GUIDE ====================
 function renderToolkit() {
   const list = PORTAL_STRINGS[lang].guides[activeGuide] || PORTAL_STRINGS[lang].guides['the-last-descent'];
   toolkitGrid.innerHTML = '';
@@ -347,6 +496,110 @@ function renderArcadeControls(gameObj) {
   arcadeDrawer.innerHTML = list
     .map(([k, desc]) => `<span><kbd>${k}</kbd> <em>${desc}</em></span>`)
     .join('');
+}
+
+function populateArcadeSwitcher() {
+  if (!arcadeSwitcher) return;
+  const options = [];
+  GAMES_CATALOG.filter((g) => g.playable).forEach((g) => {
+    options.push({
+      val: `${g.id}::`,
+      label: pick(g.title)
+    });
+    if (Array.isArray(g.quickModes)) {
+      g.quickModes.forEach((m) => {
+        options.push({
+          val: `${g.id}::${m.url}`,
+          label: `↳ ${pick(m.label)}`
+        });
+      });
+    }
+  });
+  arcadeSwitcher.innerHTML = options.map((o) => `<option value="${o.val}">${o.label}</option>`).join('');
+}
+
+// ==================== GAME DETAIL & ROADMAP MODAL ====================
+function openDetailModal(g) {
+  detailOpenGame = g;
+  detailCover.style.backgroundImage = `url('${g.cover}')`;
+  detailBadges.innerHTML = `
+    <span class="card-badge badge-${g.badgeTone}">${pick(g.badge)}</span>
+    ${g.version ? `<span class="meta-pill">${g.version}</span>` : ''}
+    ${g.engine ? `<span class="meta-pill">${g.engine}</span>` : ''}
+  `;
+  detailTitle.textContent = pick(g.title);
+  detailSub.textContent = pick(g.subtitle);
+  detailDesc.textContent = pick(g.desc);
+
+  if (g.playable && g.features) {
+    const items = (pick(g.features) || []).map((f) => `<li>${f}</li>`).join('');
+    detailSectionBox.innerHTML = `
+      <h3 class="detail-box-head">${t('detailFeaturesHead')}</h3>
+      <ul class="detail-list">${items}</ul>
+    `;
+  } else if (g.roadmap) {
+    const items = (pick(g.roadmap.milestones) || []).map((m) => `<li>${m}</li>`).join('');
+    detailSectionBox.innerHTML = `
+      <div class="roadmap-head">
+        <h3 class="detail-box-head">${t('detailRoadmapHead')}</h3>
+        <span class="roadmap-pct">${t('detailProgress')}: ${g.roadmap.progress}%</span>
+      </div>
+      <div class="progress-track roadmap-track">
+        <div class="progress-fill" style="width:${g.roadmap.progress}%; background:${g.accent}"></div>
+      </div>
+      <ul class="detail-list">${items}</ul>
+    `;
+  } else {
+    detailSectionBox.innerHTML = '';
+  }
+
+  if (g.playable && g.controls) {
+    const list = g.controls[lang] || g.controls.vi || [];
+    detailControlsBox.classList.remove('hidden');
+    detailControlsBox.innerHTML = `
+      <h3 class="detail-box-head">${t('detailControlsHead')}</h3>
+      <div class="detail-controls-grid">
+        ${list.map(([k, d]) => `<div><kbd>${k}</kbd> <span>${d}</span></div>`).join('')}
+      </div>
+    `;
+  } else {
+    detailControlsBox.classList.add('hidden');
+    detailControlsBox.innerHTML = '';
+  }
+
+  if (g.playable) {
+    const directHref = buildLaunchSrc(g);
+    detailActions.innerHTML = `
+      <button id="detail-play-btn" class="p-btn p-btn-play" style="--card-accent:${g.accent}">${t('playNow')}</button>
+      <a href="${directHref}" target="_blank" rel="noopener" class="p-btn p-btn-ghost">${t('openTab')}</a>
+      <button id="detail-share-btn" class="p-btn p-btn-ghost">${t('shareGameBtn')}</button>
+    `;
+    detailActions.querySelector('#detail-play-btn').addEventListener('click', () => {
+      closeDetailModal();
+      openArcadePlayer(g);
+    });
+    detailActions.querySelector('#detail-share-btn').addEventListener('click', () => copyShareLink(g.id));
+  } else {
+    detailActions.innerHTML = `<span class="upcoming-lock">${t('comingSoonBtn')}</span>`;
+  }
+
+  detailModal.classList.remove('hidden');
+  detailModal.setAttribute('aria-hidden', 'false');
+}
+
+function closeDetailModal() {
+  detailOpenGame = null;
+  detailModal.classList.add('hidden');
+  detailModal.setAttribute('aria-hidden', 'true');
+}
+
+// ==================== GAME MENU RENDERER ====================
+function attachCardSpotlight(cardEl) {
+  cardEl.addEventListener('mousemove', (e) => {
+    const rect = cardEl.getBoundingClientRect();
+    cardEl.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+    cardEl.style.setProperty('--my', `${e.clientY - rect.top}px`);
+  });
 }
 
 function renderGamesMenu() {
@@ -403,6 +656,7 @@ function renderGamesMenu() {
     card.innerHTML = `
       <div class="flagship-thumb" style="background-image:url('${g.cover}')">
         <span class="card-badge badge-${g.badgeTone}">${pick(g.badge)}</span>
+        <span class="version-chip">${g.version || ''}</span>
         <div class="thumb-play-circle" aria-label="Play">▶</div>
       </div>
       <div class="flagship-body">
@@ -413,13 +667,16 @@ function renderGamesMenu() {
         ${subRowHtml}
         <div class="flagship-actions">
           <button class="p-btn p-btn-play" data-play-main="1">${t('playNow')}</button>
+          <button class="p-btn p-btn-ghost" data-open-detail="1">${t('detailsBtn')}</button>
           <a href="${directHref}" target="_blank" rel="noopener" class="p-btn p-btn-ghost">${t('openTab')}</a>
         </div>
       </div>
     `;
 
+    attachCardSpotlight(card);
     card.querySelector('.flagship-thumb').addEventListener('click', () => openArcadePlayer(g));
     card.querySelector('[data-play-main]').addEventListener('click', () => openArcadePlayer(g));
+    card.querySelector('[data-open-detail]').addEventListener('click', () => openDetailModal(g));
     card.querySelectorAll('.mode-chip').forEach((btn) => {
       btn.addEventListener('click', () => {
         const m = g.quickModes[Number(btn.getAttribute('data-mode-idx'))];
@@ -447,10 +704,11 @@ function renderGamesMenu() {
         <p class="upcoming-desc">${pick(g.desc)}</p>
         <div class="upcoming-foot">
           <div class="card-tags">${tagsHtml}</div>
-          <span class="upcoming-lock">${t('comingSoonBtn')}</span>
+          <button class="roadmap-chip" data-open-detail="1">${t('roadmapBtn')}</button>
         </div>
       </div>
     `;
+    card.addEventListener('click', () => openDetailModal(g));
     upcomingGrid.appendChild(card);
   });
 }
@@ -465,32 +723,59 @@ function applyPortalLocalization() {
     el.setAttribute('placeholder', t(el.getAttribute('data-p-placeholder')));
   });
   langBtn.textContent = lang === 'vi' ? 'VI ▸ EN' : 'EN ▸ VI';
+  populateArcadeSwitcher();
+  renderRecentBar();
   renderGamesMenu();
   renderToolkit();
-  refreshSyncedStats();
+  renderSyncedStats();
+  if (detailOpenGame) openDetailModal(detailOpenGame);
   if (playerOpen && currentGame) {
     renderArcadeControls(currentGame);
   }
 }
 
 // ==================== EMBEDDED ARCADE PLAYER ====================
+function startSessionTimer() {
+  clearInterval(sessionInterval);
+  sessionSeconds = 0;
+  arcadeTimer.textContent = '00:00';
+  sessionInterval = setInterval(() => {
+    sessionSeconds += 1;
+    const m = String(Math.floor(sessionSeconds / 60)).padStart(2, '0');
+    const s = String(sessionSeconds % 60).padStart(2, '0');
+    arcadeTimer.textContent = `${m}:${s}`;
+  }, 1000);
+}
+
+function stopSessionTimer() {
+  clearInterval(sessionInterval);
+  sessionInterval = null;
+}
+
 function openArcadePlayer(gameObj, overrideUrl = '', overrideTitle = '') {
   currentGame = gameObj;
   currentLaunchUrl = buildLaunchSrc(gameObj, overrideUrl);
   const titleText = overrideTitle || pick(gameObj.title);
   arcadeTitle.textContent = titleText;
   if (arcadeDirectLink) arcadeDirectLink.href = currentLaunchUrl;
+  if (arcadeSwitcher) {
+    arcadeSwitcher.value = `${gameObj.id}::${overrideUrl || ''}`;
+  }
   renderArcadeControls(gameObj);
   arcadeDrawer.classList.add('hidden');
+  saveRecentPlay(gameObj, overrideUrl, titleText);
 
   arcadeStage.classList.remove('hidden');
   arcadeStage.setAttribute('aria-hidden', 'false');
   document.body.classList.add('player-open');
   playerOpen = true;
+  startSessionTimer();
 
+  arcadeLoader.classList.remove('hidden');
   gameIframe.title = titleText;
   gameIframe.src = currentLaunchUrl;
   gameIframe.onload = () => {
+    arcadeLoader.classList.add('hidden');
     try {
       gameIframe.focus();
       gameIframe.contentWindow?.focus();
@@ -504,18 +789,21 @@ function closeArcadePlayer() {
   if (document.fullscreenElement) {
     document.exitFullscreen().catch(() => {});
   }
+  stopSessionTimer();
   arcadeStage.classList.add('hidden');
   arcadeStage.setAttribute('aria-hidden', 'true');
   document.body.classList.remove('player-open');
   playerOpen = false;
   currentGame = null;
+  arcadeLoader.classList.add('hidden');
   gameIframe.src = 'about:blank';
-  refreshSyncedStats();
+  renderSyncedStats();
 }
 
-async function copyShareLink() {
+async function copyShareLink(forcedGameId = '') {
   const baseUrl = window.location.href.split('#')[0].split('?')[0];
-  const url = playerOpen && currentGame?.id ? `${baseUrl}?game=${encodeURIComponent(currentGame.id)}` : baseUrl;
+  const gid = forcedGameId || (playerOpen && currentGame?.id ? currentGame.id : '');
+  const url = gid ? `${baseUrl}?game=${encodeURIComponent(gid)}` : baseUrl;
   try {
     await navigator.clipboard.writeText(url);
     showPortalToast(t('toastCopied'));
@@ -528,9 +816,9 @@ async function copyShareLink() {
 langBtn.addEventListener('click', () => {
   lang = lang === 'vi' ? 'en' : 'vi';
   try {
-    const save = loadGameSave();
+    const save = readJsonStorage(DESCENT_SAVE_KEY, {});
     save.lang = lang;
-    localStorage.setItem(SAVE_KEY, JSON.stringify(save));
+    localStorage.setItem(DESCENT_SAVE_KEY, JSON.stringify(save));
   } catch {
     // ignore
   }
@@ -542,6 +830,14 @@ document.querySelectorAll('#filter-bar .filter-pill').forEach((btn) => {
     activeCat = btn.getAttribute('data-cat');
     document.querySelectorAll('#filter-bar .filter-pill').forEach((b) => b.classList.toggle('active', b === btn));
     renderGamesMenu();
+  });
+});
+
+document.querySelectorAll('#stats-tabs .filter-pill').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    activeStatsGame = btn.getAttribute('data-stat-game');
+    document.querySelectorAll('#stats-tabs .filter-pill').forEach((b) => b.classList.toggle('active', b === btn));
+    renderSyncedStats();
   });
 });
 
@@ -558,15 +854,31 @@ searchInput.addEventListener('input', (e) => {
   renderGamesMenu();
 });
 
-document.getElementById('share-portal-btn').addEventListener('click', copyShareLink);
-document.getElementById('arcade-share-btn').addEventListener('click', copyShareLink);
+detailBackdrop.addEventListener('click', closeDetailModal);
+detailCloseBtn.addEventListener('click', closeDetailModal);
+
+document.getElementById('share-portal-btn').addEventListener('click', () => copyShareLink());
+document.getElementById('arcade-share-btn').addEventListener('click', () => copyShareLink());
 document.getElementById('arcade-back-btn').addEventListener('click', closeArcadePlayer);
+
+arcadeSwitcher.addEventListener('change', (e) => {
+  const [gid, modeUrl] = e.target.value.split('::');
+  const g = GAMES_CATALOG.find((x) => x.id === gid && x.playable);
+  if (!g) return;
+  let label = pick(g.title);
+  if (modeUrl && Array.isArray(g.quickModes)) {
+    const m = g.quickModes.find((qm) => qm.url === modeUrl);
+    if (m) label = `${pick(g.title)} — ${pick(m.label)}`;
+  }
+  openArcadePlayer(g, modeUrl || '', label);
+});
 
 document.getElementById('arcade-controls-btn').addEventListener('click', () => {
   arcadeDrawer.classList.toggle('hidden');
 });
 
 document.getElementById('arcade-reload-btn').addEventListener('click', () => {
+  arcadeLoader.classList.remove('hidden');
   gameIframe.src = currentLaunchUrl;
 });
 
@@ -579,12 +891,21 @@ document.getElementById('arcade-fs-btn').addEventListener('click', () => {
 });
 
 window.addEventListener('keydown', (e) => {
+  if (e.code === 'Escape' && detailOpenGame) {
+    closeDetailModal();
+    return;
+  }
+  if (!playerOpen && !detailOpenGame && e.key === '/' && document.activeElement !== searchInput) {
+    e.preventDefault();
+    searchInput.focus();
+    return;
+  }
   if (playerOpen && e.code === 'Space') {
     e.preventDefault();
   }
 });
 
-window.addEventListener('focus', refreshSyncedStats);
+window.addEventListener('focus', renderSyncedStats);
 
 // Initial render
 applyPortalLocalization();

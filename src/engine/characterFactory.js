@@ -729,9 +729,20 @@ export function createHumanoidRig(archetype, anomalyType = null, options = {}) {
         }
       } else if (anomalyType === 'inverted') {
         headGroup.rotation.z = Math.sin(elapsed * 4.5) * 0.18;
-      } else if (!isMonster) {
-        // Natural human head look-around / nervous glance behind
+      } else if (isMonster) {
+        // Subtle uncanny valley micro-tell on disguised monsters: dead-still stare punctuated by a sharp neck snap!
+        const twitchWave = Math.sin(elapsed * 2.7 + 1.1) * Math.sin(elapsed * 7.3);
+        if (twitchWave > 0.92) {
+          headGroup.rotation.z = 0.21;
+          headGroup.rotation.y = -0.08;
+        } else {
+          headGroup.rotation.z *= 0.82;
+          headGroup.rotation.y *= 0.85;
+        }
+      } else {
+        // Natural human head look-around / calm breathing shift
         headGroup.rotation.y = Math.sin(elapsed * 2.1) * 0.14;
+        headGroup.rotation.x = Math.sin(elapsed * 1.4) * 0.04;
       }
 
       // Mirror demon grins and tilts toward camera

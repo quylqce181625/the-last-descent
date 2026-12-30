@@ -261,7 +261,17 @@ export const STRINGS = {
     summaryBlocked: 'Thực thể đã chặn',
     summaryAbandoned: 'Người thật bị bỏ rơi',
     summaryFloorReached: 'Tầng sâu nhất đạt tới',
-    summaryFinalScore: 'Tổng điểm'
+    summaryAccuracy: 'Độ chính xác',
+    summaryBestStreak: 'Chuỗi chuẩn nhất',
+    summaryFinalScore: 'Tổng điểm',
+    distLabel: 'CẢM BIẾN',
+    inspTodayLabel: 'HÔM NAY',
+    inspCodewordShort: 'MẬT KHẨU',
+    inspMarkHint: 'Bấm để đánh dấu [!]',
+    inspAlreadyChecked: 'Đã kiểm tra mục này — không tốn thêm điện!',
+    crewGuardUsed: 'Khiên đã dùng',
+    toastMuted: '🔇 Đã tắt âm thanh [M]',
+    toastUnmuted: '🔊 Đã bật lại âm thanh [M]'
   },
 
   en: {
@@ -517,7 +527,17 @@ export const STRINGS = {
     summaryBlocked: 'Anomalies Blocked',
     summaryAbandoned: 'Humans Abandoned',
     summaryFloorReached: 'Deepest Floor Reached',
-    summaryFinalScore: 'Final Score'
+    summaryAccuracy: 'Accuracy',
+    summaryBestStreak: 'Best Streak',
+    summaryFinalScore: 'Final Score',
+    distLabel: 'RADAR',
+    inspTodayLabel: 'TODAY',
+    inspCodewordShort: 'CODE',
+    inspMarkHint: 'Click row to flag [!]',
+    inspAlreadyChecked: 'Already checked — zero power spent!',
+    crewGuardUsed: 'Flare Used',
+    toastMuted: '🔇 Audio Muted [M]',
+    toastUnmuted: '🔊 Audio Unmuted [M]'
   }
 };
 

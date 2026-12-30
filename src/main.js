@@ -26,6 +26,9 @@ const hudCabinWeight = document.getElementById('hud-cabin-weight');
 const hudScore = document.getElementById('hud-score');
 const hudStreak = document.getElementById('hud-streak');
 const hudMoraleFill = document.getElementById('hud-morale-fill');
+const hudDistItem = document.getElementById('hud-dist-item');
+const hudDistVal = document.getElementById('hud-dist-val');
+const crewPerksStrip = document.getElementById('crew-perks-strip');
 const hudMuteBtn = document.getElementById('hud-mute-btn');
 
 const alertBanner = document.getElementById('alert-banner');
@@ -80,6 +83,7 @@ const ecgCanvas = document.getElementById('ecg-canvas');
 const ecgCtx = ecgCanvas.getContext('2d');
 
 let lastManifestKey = '';
+let lastCrewKey = '';
 let lastPhotoKey = '';
 let lastModePlayed = 'story';
 let activeEcgState = { scanned: false, bpm: 88, abnormal: false };
@@ -283,6 +287,23 @@ const game = new GameController(scene3D, audio, i18n, {
     hudMoraleFill.style.background =
       hud.morale > 60 ? '#38e58c' : hud.morale > 30 ? '#f4a261' : '#e63946';
 
+    // Live Hallway Proximity Radar (meters to doorway)
+    if (hud.distanceMeters !== null && hud.distanceMeters !== undefined && hud.state !== 'DESCENDING') {
+      hudDistItem.classList.remove('hidden');
+      const d = hud.distanceMeters;
+      hudDistVal.textContent = d <= 0.2 ? '0.0m!' : `${d.toFixed(1)}m`;
+      hudDistVal.className = 'dist-val' + (d <= 2.6 ? ' danger' : d <= 5.5 ? ' warn' : '');
+    } else {
+      hudDistItem.classList.add('hidden');
+    }
+
+    // Active Crew Perks Strip (shows rescued survivors' live buffs!)
+    const crewKey = `${i18n.getLang()}:${hud.guardSaveUsed ? 1 : 0}:${hud.cabinPassengers.map((p) => p.id).join(',')}`;
+    if (crewKey !== lastCrewKey) {
+      lastCrewKey = crewKey;
+      renderCrewPerks(hud.cabinPassengers, hud.guardSaveUsed);
+    }
+
     // UV / Grid Power bar & EMP charges & active states
     const pwrRounded = Math.round(hud.uvBattery);
     uvBarFill.style.width = `${pwrRounded}%`;
@@ -362,6 +383,8 @@ const game = new GameController(scene3D, audio, i18n, {
       if (photoKey && photoKey !== lastPhotoKey) {
         lastPhotoKey = photoKey;
         drawIdPhotoPortrait(p.photoArchetype);
+        // Reset user suspicion markers when a fresh resident steps up to the checkpoint!
+        document.querySelectorAll('.insp-markable.marked').forEach((el) => el.classList.remove('marked'));
       }
 
       if (!insp.uvSealScanned) {
@@ -396,6 +419,10 @@ const game = new GameController(scene3D, audio, i18n, {
       inspAskCodeBtn.classList.toggle('done', insp.askedCode);
       inspBioScanBtn.classList.toggle('done', insp.bioScanned);
       inspCallRoomBtn.classList.toggle('done', Boolean(insp.calledRoom));
+      inspAskIdBtn.querySelector('.pwr-cost').textContent = insp.askedId ? '✓' : '-8%';
+      inspAskCodeBtn.querySelector('.pwr-cost').textContent = insp.askedCode ? '✓' : '-10%';
+      inspBioScanBtn.querySelector('.pwr-cost').textContent = insp.bioScanned ? '✓' : '-20%';
+      inspCallRoomBtn.querySelector('.pwr-cost').textContent = insp.calledRoom ? '✓' : '-20%';
 
       if (hud.cabinPassengers.length > 0) {
         inspCabinStrip.classList.remove('hidden');
@@ -623,6 +650,26 @@ function refreshMenuStats() {
   document.getElementById('menu-stat-endless').textContent = String(game.save.bestEndlessScore);
 }
 
+function renderCrewPerks(passengers, guardSaveUsed) {
+  if (!crewPerksStrip) return;
+  if (!passengers || passengers.length === 0) {
+    crewPerksStrip.classList.add('hidden');
+    crewPerksStrip.innerHTML = '';
+    return;
+  }
+  const seen = new Set();
+  const chips = [];
+  passengers.forEach((p) => {
+    if (seen.has(p.id) || !p.perkLabel) return;
+    seen.add(p.id);
+    const usedGuard = p.id === 'guard' && guardSaveUsed;
+    const label = usedGuard ? i18n.t('crewGuardUsed') : i18n.pick(p.perkLabel);
+    chips.push(`<span class="crew-perk-chip ${usedGuard ? 'spent' : ''}">${p.perkIcon || '★'} ${label}</span>`);
+  });
+  crewPerksStrip.innerHTML = chips.join('');
+  crewPerksStrip.classList.toggle('hidden', chips.length === 0);
+}
+
 function renderManifest(passengers) {
   manifestList.innerHTML = '';
   if (!passengers || passengers.length === 0) {
@@ -739,7 +786,8 @@ function renderEndingScreen(data) {
   document.getElementById('end-rescued').textContent = String(data.rescuedTotal);
   document.getElementById('end-blocked').textContent = String(data.blockedTotal);
   document.getElementById('end-abandoned').textContent = String(data.abandonedTotal);
-  document.getElementById('end-floor').textContent = data.endingId === 'secret' ? 'B1' : String(data.floorReached);
+  document.getElementById('end-accuracy').textContent = `${data.accuracyPct ?? 100}%`;
+  document.getElementById('end-best-streak').textContent = `${data.bestStreak ?? 0}🔥`;
   document.getElementById('end-score').textContent = String(data.score);
 }
 
@@ -756,9 +804,20 @@ document.getElementById('menu-lang-btn').addEventListener('click', toggleLanguag
 document.getElementById('hud-lang-btn').addEventListener('click', toggleLanguage);
 document.getElementById('setting-lang-btn').addEventListener('click', toggleLanguage);
 
-hudMuteBtn.addEventListener('click', () => {
+function toggleMuteAudio() {
   audio.setMuted(!audio.muted);
-  hudMuteBtn.textContent = audio.muted ? '🔇' : '🔊';
+  hudMuteBtn.innerHTML = `${audio.muted ? '🔇' : '🔊'} <kbd>M</kbd>`;
+  showToast(i18n.t(audio.muted ? 'toastMuted' : 'toastUnmuted'), 'info');
+}
+
+hudMuteBtn.addEventListener('click', toggleMuteAudio);
+
+// Clickable Suspicion Highlighter on Inspection Clipboard rows
+document.querySelectorAll('.insp-markable').forEach((row) => {
+  row.addEventListener('click', () => {
+    row.classList.toggle('marked');
+    audio.playButtonClick(row.classList.contains('marked') ? 740 : 480);
+  });
 });
 
 // Dossier / Medals / Incident Logs Modal Tabs
@@ -975,6 +1034,8 @@ window.addEventListener('keydown', (e) => {
     if (!e.repeat) game.toggleMirror();
   } else if (e.code === 'KeyC') {
     if (!e.repeat) game.toggleCctv();
+  } else if (e.code === 'KeyM') {
+    if (!e.repeat) toggleMuteAudio();
   } else if (e.code === 'KeyR') {
     game.setHoldingBreaker(true);
   } else if (e.code === 'KeyB') {

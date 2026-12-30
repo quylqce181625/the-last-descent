@@ -52,6 +52,7 @@
       <div class="search-wrap">
         <span class="search-icon">⌕</span>
         <input id="game-search" type="search" placeholder="Tìm game..." data-p-placeholder="searchPlaceholder" />
+        <kbd class="search-kbd">/</kbd>
       </div>
 
       <div class="nav-right">
@@ -83,12 +84,22 @@
         </div>
       </div>
 
+      <!-- Recently Played Quick-Resume Strip (auto-appears once you've launched a game) -->
+      <div id="recent-bar" class="recent-bar hidden">
+        <div class="recent-info">
+          <span class="recent-dot"></span>
+          <span class="recent-label" data-p="recentLabel">CHƠI GẦN ĐÂY:</span>
+          <strong id="recent-title">-</strong>
+        </div>
+        <button id="recent-resume-btn" class="recent-btn" data-p="recentResume">▶ Tiếp tục ngay</button>
+      </div>
+
       <!-- Playable Flagship Games Grid (2 equal side-by-side 3D games) -->
       <div id="playable-group" class="menu-group">
         <div id="playable-grid" class="playable-grid"></div>
       </div>
 
-      <!-- Upcoming Teaser Games Grid (compact distinct horizontal cards) -->
+      <!-- Upcoming Teaser Games Grid (clickable roadmap cards) -->
       <div id="upcoming-group" class="menu-group">
         <div class="sub-section-head">
           <span class="sub-dot"></span>
@@ -100,38 +111,35 @@
       <div id="games-empty" class="games-empty hidden" data-p="noGamesFound">Không tìm thấy game phù hợp với từ khóa của bạn.</div>
     </section>
 
-    <!-- ==================== LIVE PLAYER STATS SYNCED FROM GAME ==================== -->
+    <!-- ==================== DUAL-GAME LIVE PLAYER STATS ==================== -->
     <section id="progress" class="portal-section">
       <div class="section-head">
         <div>
           <span class="section-eyebrow" data-p="statsEyebrow">ĐỒNG BỘ TỰ ĐỘNG TỪ TRÌNH DUYỆT</span>
-          <h2 class="section-title" data-p="statsTitle">HỒ SƠ THÀNH TÍCH — CHUYẾN THANG CUỐI</h2>
+          <h2 class="section-title" data-p="statsTitle">HỒ SƠ THÀNH TÍCH</h2>
         </div>
-        <button id="share-portal-btn" class="p-btn p-btn-ghost" data-p="shareBtn">🔗 SAO CHÉP LINK CHIA SẺ</button>
+
+        <div class="stats-controls">
+          <div class="filter-bar" id="stats-tabs">
+            <button class="filter-pill active" data-stat-game="the-last-descent" data-p="guideTabDescent">🏢 Chuyến Thang Cuối</button>
+            <button class="filter-pill" data-stat-game="shinobi-wuthering-3d" data-p="guideTabShinobi">⚔ Shinobi Wuthering 3D</button>
+          </div>
+          <button id="share-portal-btn" class="p-btn p-btn-ghost p-btn-sm" data-p="shareBtn">🔗 Chia sẻ cổng game</button>
+        </div>
       </div>
 
-      <div class="stats-strip">
-        <div class="p-stat-card">
-          <span class="p-stat-label" data-p="statEndings">KẾT THÚC ĐÃ MỞ</span>
-          <strong id="p-stat-endings" class="p-stat-val">0 / 5</strong>
+      <!-- Dynamic Completion / Progress Bar for Selected Game -->
+      <div class="profile-progress-card">
+        <div class="progress-meta">
+          <span id="profile-progress-label">Tiến độ hoàn thành</span>
+          <strong id="profile-progress-pct">0%</strong>
         </div>
-        <div class="p-stat-card">
-          <span class="p-stat-label" data-p="statDossier">HỒ SƠ THỰC THỂ</span>
-          <strong id="p-stat-dossier" class="p-stat-val">0 / 18</strong>
-        </div>
-        <div class="p-stat-card">
-          <span class="p-stat-label" data-p="statRank">HẠNG KIỂM DUYỆT</span>
-          <strong id="p-stat-rank" class="p-stat-val accent-amber">-</strong>
-        </div>
-        <div class="p-stat-card">
-          <span class="p-stat-label" data-p="statEndless">KỶ LỤC VÔ TẬN</span>
-          <strong id="p-stat-endless" class="p-stat-val">0</strong>
-        </div>
-        <div class="p-stat-card">
-          <span class="p-stat-label" data-p="statMedals">DANH HIỆU &amp; BĂNG GHI</span>
-          <strong id="p-stat-medals" class="p-stat-val accent-green">0/8 • 0/6</strong>
+        <div class="progress-track">
+          <div id="profile-progress-fill" class="progress-fill"></div>
         </div>
       </div>
+
+      <div id="stats-strip" class="stats-strip"></div>
     </section>
 
     <!-- ==================== GUIDE & CONTROLS SHOWCASE (DUAL-GAME TABS) ==================== -->
@@ -165,6 +173,27 @@
     </div>
   </footer>
 
+  <!-- ==================== GAME DETAIL & ROADMAP MODAL ==================== -->
+  <div id="detail-modal" class="detail-modal hidden" aria-hidden="true">
+    <div class="detail-backdrop" id="detail-backdrop"></div>
+    <div class="detail-sheet" role="dialog" aria-modal="true">
+      <button id="detail-close-btn" class="detail-close" aria-label="Close">✕</button>
+      <div id="detail-cover" class="detail-cover">
+        <div class="detail-cover-badges" id="detail-badges"></div>
+      </div>
+      <div class="detail-content">
+        <h2 id="detail-title" class="detail-title">...</h2>
+        <div id="detail-sub" class="detail-sub">...</div>
+        <p id="detail-desc" class="detail-desc">...</p>
+
+        <div id="detail-section-box" class="detail-section-box"></div>
+        <div id="detail-controls-box" class="detail-controls-box hidden"></div>
+
+        <div id="detail-actions" class="detail-actions"></div>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== EMBEDDED ARCADE GAME PLAYER STAGE ==================== -->
   <div id="arcade-stage" class="arcade-stage hidden" aria-hidden="true">
     <div class="arcade-topbar">
@@ -173,10 +202,12 @@
         <div class="arcade-title-wrap">
           <span class="rec-dot"></span>
           <strong id="arcade-game-title">PROJECT T ARCADE</strong>
+          <span id="arcade-timer" class="arcade-timer">00:00</span>
         </div>
       </div>
 
       <div class="arcade-right">
+        <select id="arcade-game-switch" class="arc-select" aria-label="Switch game"></select>
         <button id="arcade-controls-btn" class="arc-btn">⌨ <span data-p="btnControls">Phím tắt</span></button>
         <button id="arcade-reload-btn" class="arc-btn">↻ <span data-p="btnReload">Tải lại</span></button>
         <button id="arcade-share-btn" class="arc-btn">🔗 <span data-p="btnShareShort">Chia sẻ</span></button>
@@ -188,6 +219,10 @@
     <div id="arcade-controls-drawer" class="arcade-controls-drawer hidden"></div>
 
     <div class="arcade-frame-wrap" id="arcade-frame-wrap">
+      <div id="arcade-loader" class="arcade-loader hidden">
+        <div class="loader-spinner"></div>
+        <span data-p="loadingGame">Đang khởi động engine 3D...</span>
+      </div>
       <iframe
         id="game-iframe"
         title="PROJECT T ARCADE — 3D WEB GAME PLAYER"
