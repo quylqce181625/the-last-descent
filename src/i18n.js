@@ -282,7 +282,15 @@ export const STRINGS = {
     thermalWarm: '36.8°C • THÂN NHIỆT ỔN ĐỊNH',
     thermalCold: '13.9°C • LẠNH BẤT THƯỜNG!',
     thermalOverheat: '44.6°C • QUÁ NHIỆT DỊ THƯỜNG!',
-    thermalNoTarget: 'CHỜ MỤC TIÊU...'
+    thermalMolten: '49.8°C • NHIỆT HẠCH CỰC HẠN!!',
+    thermalNoTarget: 'CHỜ MỤC TIÊU...',
+    btnBattery: 'PIN DỰ PHÒNG',
+    toastBatteryBoost: '🔋 ĐÃ KÍCH PIN DỰ PHÒNG KHẨN CẤP! (+50% ĐIỆN LƯỚI)',
+    toastBatterySpent: 'Pin dự phòng đã dùng — sẽ sạc lại ở Tầng Trung Chuyển An Toàn!',
+    objectivesHeader: 'NHIỆM VỤ CA TRỰC',
+    toastObjectiveDone: '🏆 HOÀN THÀNH NHIỆM VỤ: {label} (+{reward} ĐIỂM)!',
+    statusApexBreach: '🚨 BÁO ĐỘNG ĐỎ TẦNG 10: THỰC THỂ CẤP CAO ĐỘT KÍCH CỬA THANG!!',
+    toastApexCleared: '⚔ CHẶN ĐỨNG ĐỘT KÍCH TẦNG 10! (+1,000 ĐIỂM THƯỞNG)'
   },
 
   en: {
@@ -559,7 +567,15 @@ export const STRINGS = {
     thermalWarm: '36.8°C • NORMAL HUMAN HEAT',
     thermalCold: '13.9°C • DEAD-COLD ANOMALY!',
     thermalOverheat: '44.6°C • FEVER SPIKE ANOMALY!',
-    thermalNoTarget: 'SCANNING CORRIDOR...'
+    thermalMolten: '49.8°C • MOLTEN PHANTOM CORE!!',
+    thermalNoTarget: 'SCANNING CORRIDOR...',
+    btnBattery: 'RESERVE CELL',
+    toastBatteryBoost: '🔋 EMERGENCY RESERVE BATTERY INJECTED! (+50% POWER)',
+    toastBatterySpent: 'Reserve Cell spent — recharges at the next Safe Floor!',
+    objectivesHeader: 'SHIFT CONTRACTS',
+    toastObjectiveDone: '🏆 CONTRACT COMPLETE: {label} (+{reward} PTS)!',
+    statusApexBreach: '🚨 FLOOR 10 RED ALERT: APEX ANOMALY BREACHING LIFT DOORS!!',
+    toastApexCleared: '⚔ FLOOR 10 APEX BREACH REPELLED! (+1,000 BONUS)'
   }
 };
 

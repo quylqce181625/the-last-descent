@@ -322,9 +322,11 @@ export class ElevatorScene {
     panelBox.position.set(-0.88, 1.25, -0.88);
     cabinGroup.add(panelBox);
 
-    // Glowing tactile buttons on left 3D panel
+    // Glowing tactile buttons on left 3D panel (CLICKABLE IN 3D!)
     const btnColors = [0xd62828, 0x9b5de5, 0x2ec4b6, 0xf4a261];
+    const btnActions = ['panel_close', 'panel_uv', 'panel_mirror', 'panel_emp'];
     this.panelButtons = [];
+    this.panelButtonMeshes = [];
     btnColors.forEach((col, i) => {
       const mat = new THREE.MeshStandardMaterial({
         color: col,
@@ -332,11 +334,15 @@ export class ElevatorScene {
         emissiveIntensity: 0.45,
         roughness: 0.3
       });
-      const btn = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.032, 0.025, 16), mat);
+      const btn = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.036, 0.028, 16), mat);
       btn.rotation.x = Math.PI / 2;
       btn.position.set(-0.88, 1.44 - i * 0.125, -0.85);
+      btn.userData.panelAction = btnActions[i];
+      btn.userData.baseZ = -0.85;
+      btn.userData.pressTimer = 0;
       cabinGroup.add(btn);
       this.panelButtons.push(mat);
+      this.panelButtonMeshes.push(btn);
     });
 
     const placardMesh = new THREE.Mesh(
@@ -990,31 +996,45 @@ export class ElevatorScene {
 
   _applyEntityThermalMaterials() {
     const sigColor =
-      this.thermalSig === 'overheat'
+      this.thermalSig === 'molten'
+        ? 0xff5a1f
+        : this.thermalSig === 'overheat'
         ? 0xff2842
         : this.thermalSig === 'cold'
         ? 0x1d35a8
         : 0xffa622;
     const sigEmissive =
-      this.thermalSig === 'overheat'
+      this.thermalSig === 'molten'
+        ? 0xffdd78
+        : this.thermalSig === 'overheat'
         ? 0xff5a4a
         : this.thermalSig === 'cold'
         ? 0x101d66
         : 0xff8c1a;
-    const emissiveStr = this.thermalSig === 'cold' ? 0.55 : this.thermalSig === 'overheat' ? 1.45 : 1.05;
+    const emissiveStr =
+      this.thermalSig === 'molten'
+        ? 2.0
+        : this.thermalSig === 'cold'
+        ? 0.55
+        : this.thermalSig === 'overheat'
+        ? 1.45
+        : 1.05;
 
     this.entityGroup.traverse((obj) => {
       if (!obj.isMesh || !obj.material) return;
       const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
       mats.forEach((m) => {
-        if (!m || m.transparent) return;
+        if (!m) return;
+        if (m.transparent && this.thermalSig !== 'molten') return;
         if (!this._thermalBackup.has(m)) {
           this._thermalBackup.set(m, {
             color: m.color ? m.color.getHex() : null,
             emissive: m.emissive ? m.emissive.getHex() : null,
-            emissiveIntensity: m.emissiveIntensity ?? null
+            emissiveIntensity: m.emissiveIntensity ?? null,
+            opacity: m.opacity ?? null
           });
         }
+        if (this.thermalSig === 'molten' && m.transparent) m.opacity = 0.95;
         if (m.color) m.color.setHex(sigColor);
         if (m.emissive) {
           m.emissive.setHex(sigEmissive);
@@ -1030,6 +1050,9 @@ export class ElevatorScene {
       if (saved.emissive !== null && m.emissive) m.emissive.setHex(saved.emissive);
       if (saved.emissiveIntensity !== null && m.emissiveIntensity !== undefined) {
         m.emissiveIntensity = saved.emissiveIntensity;
+      }
+      if (saved.opacity !== null && m.opacity !== undefined) {
+        m.opacity = saved.opacity;
       }
     });
     this._thermalBackup.clear();
@@ -1129,6 +1152,16 @@ export class ElevatorScene {
         const hitCctv = this.raycaster.intersectObject(this.cctvClickMesh, false);
         if (hitCctv.length > 0) {
           this.onWorldClick('cctv');
+          return;
+        }
+      }
+      // 1c) Check direct click on 4 Tactile 3D Elevator Panel Buttons!
+      if (this.panelButtonMeshes?.length) {
+        const hitBtn = this.raycaster.intersectObjects(this.panelButtonMeshes, false);
+        if (hitBtn.length > 0) {
+          const b = hitBtn[0].object;
+          b.userData.pressTimer = 0.22;
+          this.onWorldClick(b.userData.panelAction);
           return;
         }
       }
@@ -1391,6 +1424,16 @@ export class ElevatorScene {
     }
     if (this.hangingWires) {
       this.hangingWires.rotation.z = Math.sin(this.elapsed * 1.4) * 0.09;
+    }
+    if (this.panelButtonMeshes) {
+      this.panelButtonMeshes.forEach((b) => {
+        if (b.userData.pressTimer > 0) {
+          b.userData.pressTimer = Math.max(0, b.userData.pressTimer - dt);
+          b.position.z = b.userData.baseZ - 0.015;
+        } else {
+          b.position.z = b.userData.baseZ;
+        }
+      });
     }
     if (this.doorLedMat) {
       if (this.empFlashTimer > 0) this.doorLedMat.color.setHex(0x2ad4ff);

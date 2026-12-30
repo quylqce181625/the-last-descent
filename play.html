@@ -134,7 +134,7 @@
         </div>
         <div class="stat-chip">
           <span class="stat-label" data-i18n="dossierUnlocked">HỒ SƠ ĐÃ GHI</span>
-          <strong id="menu-stat-dossier">0 / 18</strong>
+          <strong id="menu-stat-dossier">0 / 20</strong>
         </div>
         <div class="stat-chip">
           <span class="stat-label" data-i18n="bestInspection">HẠNG KIỂM DUYỆT</span>
@@ -195,6 +195,7 @@
 
       <!-- Top-Right Slim Utility Strip (kept compact so 3D Mirror stays unobstructed) -->
       <div class="hud-utility">
+        <button id="hud-battery-btn" class="util-btn util-battery" title="Emergency Reserve Cell (+50% Power) [H]">🔋 <span data-i18n="btnBattery">PIN DỰ PHÒNG</span> <kbd>H</kbd></button>
         <button id="hud-mute-btn" class="util-btn" title="Mute / Unmute [M]">🔊 <kbd>M</kbd></button>
         <button id="hud-lang-btn" class="util-btn">VI / EN</button>
         <button id="hud-dossier-btn" class="util-btn"><span data-i18n="btnDossier">SỔ TAY</span> <kbd>B</kbd></button>
@@ -204,6 +205,15 @@
 
     <!-- Active Rescued Crew Perks Strip (shows live buffs from passengers aboard!) -->
     <div id="crew-perks-strip" class="crew-perks-strip hidden"></div>
+
+    <!-- Compact Shift Contracts Panel (bottom-right above control deck, collapsible) -->
+    <aside id="objectives-panel" class="objectives-panel hidden">
+      <button id="objectives-toggle" class="obj-head">
+        <span>🎯 <span data-i18n="objectivesHeader">NHIỆM VỤ CA TRỰC</span></span>
+        <span id="obj-count" class="obj-count">0/3</span>
+      </button>
+      <div id="objectives-list" class="obj-list"></div>
+    </aside>
 
     <!-- Center-Top Malfunction / Status Alert Banner -->
     <div id="alert-banner" class="alert-banner hidden">

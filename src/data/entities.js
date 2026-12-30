@@ -706,6 +706,50 @@ export const ANOMALY_TYPES = {
       vi: ['Tôi ở tầng {floor}, giấy tờ đầy đủ lắm — đừng xoay lưng tôi lại nhé...', 'Nhìn thẳng vào mắt tôi đi, tôi hoàn toàn bình thường mà!'],
       en: ['I am from floor {floor}, my papers are spotless — no need to look behind me...', 'Look straight into my eyes, I am completely normal!']
     }
+  },
+  spore_carrier: {
+    id: 'spore_carrier',
+    code: 'ENT-18',
+    name: { vi: 'Bào Tử Biến Dị', en: 'Spore Carrier' },
+    threat: 4,
+    detectMethod: { vi: 'Đèn UV [F] / Soi Gần [V] + Tụt O₂ cực nhanh', en: 'UV Lamp [F] / Zoom [V] + Rapid O₂ Drain' },
+    summary: {
+      vi: 'Vật chủ nhiễm bào tử sinh học từ Bệnh Viện Khu C: nhìn từ xa như cư dân bình thường, nhưng các bọc bào tử xanh đang phồng rộp trên vai và phát sáng rực rỡ dưới Đèn UV [F], đồng thời thải khí độc rút cạn O₂ cực nhanh!',
+      en: 'A bio-infected host from Hospital Ward C: looks nearly human at range, but pulsing emerald spore sacs sprout along its shoulders — flaring bright green under UV [F] while draining O₂ at triple speed!'
+    },
+    tip: {
+      vi: 'Chiếu Đèn UV [F] hoặc Soi Gần [V] để thấy làn bào tử xanh bốc lên từ vai nó — đóng cửa ngay và bấm Xả Khí [X] nếu đang ở Bệnh Viện C!',
+      en: 'Sweep UV [F] or Zoom [V] to spot emerald spores rising off its shoulders — slam shut and hit Bio-Purge [X] in Ward C!'
+    },
+    minFloor: 42,
+    speed: 1.56,
+    footstepStyle: 'heavy',
+    intercom: {
+      vi: ['Khụ... khụ... không khí tầng {floor} khó thở quá... mở cửa cho tôi hít thở với...', 'Tôi chỉ bị cảm nhẹ thôi... đừng bật quạt xả khí nhé...'],
+      en: ['*Cough*... the air on floor {floor} is thick... let me breathe inside...', 'It is just a mild cold... please do not vent the cabin...']
+    }
+  },
+  thermal_phantom: {
+    id: 'thermal_phantom',
+    code: 'ENT-19',
+    name: { vi: 'Thực Thể Nhiệt Hạch', en: 'Thermal Phantom' },
+    threat: 5,
+    detectMethod: { vi: 'Camera Nhiệt FLIR [T] (49.8°C) / Gương 3D [G] / Đèn UV [F]', en: 'FLIR Thermal [T] (49.8°C) / 3D Mirror [G] / UV [F]' },
+    summary: {
+      vi: 'Thực thể bán tàng hình sinh ra từ lõi Hầm Lò B3: thân thể mờ đục như khói tro gần như biến mất trong bóng tối và hơi nước, nhưng lại cháy rực ở ngưỡng 49.8°C dưới Camera Nhiệt FLIR [T] và lộ rõ vết nứt dung nham trong Gương 3D!',
+      en: 'A semi-transparent ash phantom born in Reactor B3: nearly invisible in darkness and steam, yet blazes at a scorching 49.8°C under FLIR Thermal [T] and reveals molten cracks in the 3D Mirror!'
+    },
+    tip: {
+      vi: 'Thấy bóng mờ chập chờn hoặc nghe tiếng bước chân mà hành lang trống? Bật ngay Camera Nhiệt [T] hoặc soi Gương [G] rồi đóng cửa trước khi nó chạm ngưỡng!',
+      en: 'Spot a faint shimmer or hear footsteps in an empty hall? Toggle FLIR Thermal [T] or check the Mirror [G] and slam the doors!'
+    },
+    minFloor: 36,
+    speed: 1.72,
+    footstepStyle: 'desync',
+    intercom: {
+      vi: ['Nóng quá... bên trong thang mát lắm phải không... tầng {floor} đang tan chảy rồi...', '...tiếng lửa cháy lách tách...'],
+      en: ['So hot... it feels cool inside your lift... floor {floor} is melting...', '...crackling ember static...']
+    }
   }
 };
 
@@ -727,6 +771,8 @@ export const ALL_DOSSIER_IDS = [
   'sound_hunter',
   'shadow_puppet',
   'back_face',
+  'spore_carrier',
+  'thermal_phantom',
   'manager_b1'
 ];
 
@@ -854,7 +900,7 @@ export const MEDALS = [
     id: 'master_archivist',
     icon: '📖',
     name: { vi: 'Thợ Săn Dị Thường', en: 'Master Archivist' },
-    desc: { vi: 'Thu thập đủ toàn bộ 18 hồ sơ trong Sổ Tay Thực Thể.', en: 'Log all 18 anomaly profiles in the Entity Dossier.' }
+    desc: { vi: 'Thu thập đủ toàn bộ 20 hồ sơ trong Sổ Tay Thực Thể.', en: 'Log all 20 anomaly profiles in the Entity Dossier.' }
   },
   {
     id: 'hospital_clear',
@@ -867,6 +913,57 @@ export const MEDALS = [
     icon: '☢',
     name: { vi: 'Kỹ Sư Lõi Phản Ứng', en: 'Core B3 Engineer' },
     desc: { vi: 'Vượt qua Hầm Lò Phản Ứng B3 với Camera Nhiệt FLIR.', en: 'Survive Sub-Basement Reactor B3 using the FLIR Thermal Visor.' }
+  },
+  {
+    id: 'apex_breaker',
+    icon: '⚔',
+    name: { vi: 'Sống Sót Tầng 10', en: 'Floor 10 Survivor' },
+    desc: { vi: 'Chặn đứng Sự Kiện Đột Kích Tầng 10 (Apex Breach) mà không bị hạ gục.', en: 'Survive the Floor 10 Apex Breach lockdown climax alive.' }
+  }
+];
+
+export const SHIFT_OBJECTIVES_POOL = [
+  {
+    id: 'rescue_5',
+    mapOnly: null,
+    target: 5,
+    reward: 500,
+    label: { vi: 'Cứu ít nhất 5 cư dân thật', en: 'Rescue at least 5 real survivors' }
+  },
+  {
+    id: 'block_4',
+    mapOnly: null,
+    target: 4,
+    reward: 450,
+    label: { vi: 'Chặn thành công 4 thực thể', en: 'Block 4 anomalies cleanly' }
+  },
+  {
+    id: 'streak_4',
+    mapOnly: null,
+    target: 4,
+    reward: 400,
+    label: { vi: 'Đạt chuỗi 4 lần xử lý chuẩn liên tiếp', en: 'Reach a 4x accurate decision streak' }
+  },
+  {
+    id: 'use_tools_3',
+    mapOnly: null,
+    target: 3,
+    reward: 350,
+    label: { vi: 'Dùng đủ Gương [G], Cam Sau [C] & UV [F]', en: 'Use Mirror [G], Rear Cam [C] & UV [F]' }
+  },
+  {
+    id: 'hospital_vent_2',
+    mapOnly: 'hospital',
+    target: 2,
+    reward: 550,
+    label: { vi: 'Bệnh Viện C: Xả Khí Lọc [X] 2 lần', en: 'Ward C: Trigger Bio-Purge [X] twice' }
+  },
+  {
+    id: 'reactor_flir_2',
+    mapOnly: 'reactor',
+    target: 2,
+    reward: 600,
+    label: { vi: 'Hầm Lò B3: Soi Nhiệt FLIR [T] phát hiện 2 quái', en: 'Reactor B3: Spot 2 anomalies via FLIR [T]' }
   }
 ];
 

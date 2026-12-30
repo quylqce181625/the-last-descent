@@ -485,6 +485,55 @@ export function createHumanoidRig(archetype, anomalyType = null, options = {}) {
     skinMat.color.setHex(0x3a3740);
   }
 
+  // 5b) ENT-18 SPORE CARRIER: Translucent emerald bio-spore sacs along shoulders & torso (flare bright under UV!)
+  const sporePods = [];
+  if (anomalyType === 'spore_carrier') {
+    const podOffsets = [
+      [-0.22, 0.54, 0.04, 0.075],
+      [0.21, 0.49, 0.06, 0.068],
+      [-0.14, 0.36, 0.14, 0.055],
+      [0.16, 0.57, -0.04, 0.072],
+      [0.0, 0.42, -0.14, 0.08]
+    ];
+    podOffsets.forEach(([px, py, pz, pr]) => {
+      const podMat = new THREE.MeshStandardMaterial({
+        color: 0x265c3a,
+        emissive: 0x26ff78,
+        emissiveIntensity: 0.28,
+        roughness: 0.35
+      });
+      const pod = new THREE.Mesh(new THREE.SphereGeometry(pr, 10, 10), podMat);
+      pod.position.set(px, py, pz);
+      torsoGroup.add(pod);
+      sporePods.push({ mesh: pod, mat: podMat, baseScale: 1 });
+    });
+  }
+
+  // 5c) ENT-19 THERMAL PHANTOM: Semi-transparent scorched ash silhouette + glowing magma chest core!
+  let magmaCore = null;
+  if (anomalyType === 'thermal_phantom') {
+    [coatMat, pantsMat, skinMat, hairMat, accentMat, faceMat].forEach((m) => {
+      m.transparent = true;
+      m.opacity = 0.34;
+    });
+    coatMat.color.setHex(0x281e1c);
+    skinMat.color.setHex(0x3d2a24);
+    magmaCore = new THREE.Mesh(
+      new THREE.SphereGeometry(0.11, 10, 10),
+      new THREE.MeshBasicMaterial({ color: 0xff4a1c, transparent: true, opacity: 0.55 })
+    );
+    magmaCore.position.set(0, 0.34, 0.03);
+    torsoGroup.add(magmaCore);
+    // Visible fiery outline in 3D Mirror!
+    const mirrorCore = new THREE.Mesh(
+      new THREE.SphereGeometry(0.18, 10, 10),
+      new THREE.MeshBasicMaterial({ color: 0xff3b14, transparent: true, opacity: 0.78 })
+    );
+    mirrorCore.position.set(0, 0.34, 0.04);
+    setLayerRecursive(mirrorCore, LAYER_MIRROR_ONLY);
+    torsoGroup.add(mirrorCore);
+  }
+
   // 6) DIRECTOR OF FLOOR B1 (Secret Entity): Tall tailored black suit + glowing amber eyes
   if (anomalyType === 'manager_b1') {
     coatMat.color.setHex(0x0d0e12);
@@ -525,8 +574,10 @@ export function createHumanoidRig(archetype, anomalyType = null, options = {}) {
   idCardMesh.visible = Boolean(options.holdingIdCard);
   leftArm.elbow.add(idCardMesh);
 
-  // Real human subtle blinking eyelids (monsters NEVER blink — subtle close-up tell!)
+  // Real human subtle blinking eyelids + warm exhaled breath mist (cold anomalies exhale NOTHING!)
   let blinkLid = null;
+  let breathCloud = null;
+  let blackoutEyes = null;
   if (!isMonster) {
     blinkLid = new THREE.Mesh(
       new THREE.PlaneGeometry(0.15, 0.032),
@@ -535,15 +586,44 @@ export function createHumanoidRig(archetype, anomalyType = null, options = {}) {
     blinkLid.position.set(0, 0.016, 0.121);
     blinkLid.visible = false;
     headGroup.add(blinkLid);
+
+    breathCloud = new THREE.Mesh(
+      new THREE.SphereGeometry(0.055, 8, 8),
+      new THREE.MeshBasicMaterial({
+        color: 0xdff2f5,
+        transparent: true,
+        opacity: 0,
+        depthWrite: false
+      })
+    );
+    breathCloud.position.set(0, -0.05, 0.18);
+    headGroup.add(breathCloud);
+  } else if (anomalyType !== 'faceless' && anomalyType !== 'manager_b1') {
+    // Eerie dim predator eye glints that shimmer faintly in blackouts!
+    blackoutEyes = new THREE.Group();
+    const glintMat = new THREE.MeshBasicMaterial({
+      color: anomalyType === 'thermal_phantom' ? 0xff5a24 : 0xff2c3c,
+      transparent: true,
+      opacity: 0
+    });
+    const gL = new THREE.Mesh(new THREE.SphereGeometry(0.012, 6, 6), glintMat);
+    const gR = new THREE.Mesh(new THREE.SphereGeometry(0.012, 6, 6), glintMat);
+    gL.position.set(-0.042, 0.015, 0.124);
+    gR.position.set(0.042, 0.015, 0.124);
+    blackoutEyes.add(gL, gR);
+    blackoutEyes.userData.mat = glintMat;
+    headGroup.add(blackoutEyes);
   }
 
-  // Eerie dark shadow wisps rising off apex anomalies
+  // Eerie dark shadow wisps rising off apex anomalies (or emerald spores for ENT-18!)
   let shadowWisps = null;
   if (
     anomalyType === 'strobe_stalker' ||
     anomalyType === 'tall_man' ||
     anomalyType === 'manager_b1' ||
-    anomalyType === 'elongated'
+    anomalyType === 'elongated' ||
+    anomalyType === 'spore_carrier' ||
+    anomalyType === 'thermal_phantom'
   ) {
     const wispCount = 26;
     const wPos = new Float32Array(wispCount * 3);
@@ -554,13 +634,21 @@ export function createHumanoidRig(archetype, anomalyType = null, options = {}) {
     }
     const wGeo = new THREE.BufferGeometry();
     wGeo.setAttribute('position', new THREE.BufferAttribute(wPos, 3));
+    const wispColor =
+      anomalyType === 'manager_b1'
+        ? 0xd99b26
+        : anomalyType === 'spore_carrier'
+        ? 0x38ff8c
+        : anomalyType === 'thermal_phantom'
+        ? 0xff5a22
+        : 0x15111a;
     shadowWisps = new THREE.Points(
       wGeo,
       new THREE.PointsMaterial({
-        color: anomalyType === 'manager_b1' ? 0xd99b26 : 0x15111a,
-        size: 0.085,
+        color: wispColor,
+        size: anomalyType === 'spore_carrier' ? 0.065 : 0.085,
         transparent: true,
-        opacity: 0.58,
+        opacity: anomalyType === 'spore_carrier' ? 0.65 : 0.58,
         depthWrite: false
       })
     );
@@ -621,7 +709,7 @@ export function createHumanoidRig(archetype, anomalyType = null, options = {}) {
       // Subtle living chest breathing heave (human & mimics except flatline feel alive)
       chest.scale.z = 1 + Math.sin(elapsed * 2.6) * (isMonster ? 0.01 : 0.032);
 
-      // Natural human eye blinking (monsters stare dead-eyed without blinking!)
+      // Natural human eye blinking + rhythmic living breath mist cloud!
       if (blinkLid) {
         this.blinkTimer -= dt;
         if (this.blinkTimer <= 0) {
@@ -631,6 +719,31 @@ export function createHumanoidRig(archetype, anomalyType = null, options = {}) {
             this.blinkTimer = 2.0 + Math.random() * 3.2;
           }
         }
+      }
+      if (breathCloud) {
+        const bCycle = (elapsed * 0.48) % 1;
+        if (bCycle < 0.42 && zPos > -7.5) {
+          const prog = bCycle / 0.42;
+          breathCloud.material.opacity = Math.sin(prog * Math.PI) * 0.26;
+          breathCloud.position.set(0, -0.05 + prog * 0.07, 0.16 + prog * 0.22);
+          breathCloud.scale.setScalar(0.65 + prog * 1.35);
+        } else {
+          breathCloud.material.opacity = 0;
+        }
+      }
+      if (blackoutEyes) {
+        const darkGlow = this.inBlackout ? 0.78 + Math.sin(elapsed * 9) * 0.18 : 0;
+        blackoutEyes.userData.mat.opacity = darkGlow;
+      }
+      if (sporePods.length > 0) {
+        sporePods.forEach((p, idx) => {
+          const pulse = 1 + Math.sin(elapsed * 4.5 + idx) * 0.14;
+          p.mesh.scale.setScalar(pulse);
+          p.mat.emissiveIntensity = 0.25 + uvBeamIntensity * 2.1;
+        });
+      }
+      if (magmaCore) {
+        magmaCore.scale.setScalar(1 + Math.sin(elapsed * 7) * 0.16);
       }
 
       // Drift dark shadow wisps upward around high-threat anomalies

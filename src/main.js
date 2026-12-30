@@ -35,7 +35,12 @@ const hudO2Pct = document.getElementById('hud-o2-pct');
 const hudDistItem = document.getElementById('hud-dist-item');
 const hudDistVal = document.getElementById('hud-dist-val');
 const crewPerksStrip = document.getElementById('crew-perks-strip');
+const hudBatteryBtn = document.getElementById('hud-battery-btn');
 const hudMuteBtn = document.getElementById('hud-mute-btn');
+const objectivesPanel = document.getElementById('objectives-panel');
+const objectivesToggle = document.getElementById('objectives-toggle');
+const objectivesList = document.getElementById('objectives-list');
+const objCountEl = document.getElementById('obj-count');
 
 const alertBanner = document.getElementById('alert-banner');
 const alertText = document.getElementById('alert-text');
@@ -92,6 +97,7 @@ const ecgCtx = ecgCanvas.getContext('2d');
 
 let lastManifestKey = '';
 let lastCrewKey = '';
+let lastObjKey = '';
 let lastPhotoKey = '';
 let lastModePlayed = 'story';
 let activeEcgState = { scanned: false, bpm: 88, abnormal: false };
@@ -336,6 +342,20 @@ const game = new GameController(scene3D, audio, i18n, {
     if (crewKey !== lastCrewKey) {
       lastCrewKey = crewKey;
       renderCrewPerks(hud.cabinPassengers, hud.guardSaveUsed);
+    }
+
+    // Reserve Battery [H] pill state
+    if (hudBatteryBtn) {
+      hudBatteryBtn.classList.toggle('spent', !hud.reserveBatteryReady);
+      hudBatteryBtn.classList.toggle('urgent', Boolean(hud.reserveBatteryReady && hud.uvBattery <= 25));
+    }
+
+    // Shift Contracts Mini-Panel
+    const objs = hud.objectives || [];
+    const objKey = `${i18n.getLang()}:${objs.map((o) => `${o.id}:${o.progress}:${o.done ? 1 : 0}`).join('|')}`;
+    if (objKey !== lastObjKey) {
+      lastObjKey = objKey;
+      renderObjectives(objs);
     }
 
     // UV / Grid Power bar & EMP charges & active states
@@ -685,6 +705,27 @@ function refreshMenuStats() {
   document.getElementById('menu-stat-endless').textContent = String(game.save.bestEndlessScore);
 }
 
+function renderObjectives(objs) {
+  if (!objectivesPanel || !objectivesList) return;
+  if (!objs || objs.length === 0) {
+    objectivesPanel.classList.add('hidden');
+    return;
+  }
+  objectivesPanel.classList.remove('hidden');
+  const doneCount = objs.filter((o) => o.done).length;
+  objCountEl.textContent = `${doneCount}/${objs.length}`;
+  objectivesList.innerHTML = objs
+    .map(
+      (o) => `
+      <div class="obj-item ${o.done ? 'done' : ''}">
+        <span class="obj-check">${o.done ? '✓' : '○'}</span>
+        <span class="obj-text">${i18n.pick(o.label)}</span>
+        <span class="obj-prog">${o.progress}/${o.target}</span>
+      </div>`
+    )
+    .join('');
+}
+
 function renderCrewPerks(passengers, guardSaveUsed) {
   if (!crewPerksStrip) return;
   if (!passengers || passengers.length === 0) {
@@ -846,6 +887,10 @@ function toggleMuteAudio() {
 }
 
 hudMuteBtn.addEventListener('click', toggleMuteAudio);
+hudBatteryBtn.addEventListener('click', () => game.useReserveBattery());
+objectivesToggle.addEventListener('click', () => {
+  objectivesPanel.classList.toggle('collapsed');
+});
 
 // Clickable Suspicion Highlighter on Inspection Clipboard rows
 document.querySelectorAll('.insp-markable').forEach((row) => {
@@ -1098,6 +1143,8 @@ window.addEventListener('keydown', (e) => {
     if (!e.repeat) game.triggerVentPurge();
   } else if (e.code === 'KeyT') {
     if (!e.repeat) game.toggleThermal();
+  } else if (e.code === 'KeyH') {
+    if (!e.repeat) game.useReserveBattery();
   } else if (e.code === 'KeyM') {
     if (!e.repeat) toggleMuteAudio();
   } else if (e.code === 'KeyR') {

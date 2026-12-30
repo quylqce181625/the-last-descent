@@ -9,7 +9,8 @@ import {
   FAKE_CODEWORDS,
   MEDALS,
   LORE_LOGS,
-  MAPS_CONFIG
+  MAPS_CONFIG,
+  SHIFT_OBJECTIVES_POOL
 } from '../data/entities.js';
 import {
   createHumanoidRig,
@@ -104,6 +105,15 @@ export class GameController {
     this.steamIntensity = 0;
     this.steamActive = false;
 
+    // v3.5: Reserve Battery [H], Shift Objectives & Floor 10 Apex Breach!
+    this.reserveBatteryReady = true;
+    this.usedCctv = false;
+    this.ventPurgeCount = 0;
+    this.flirSpotCount = 0;
+    this.flirSpottedThisFloor = false;
+    this.objectives = [];
+    this.isApexFloor = false;
+
     // Run state
     this.floor = 50;
     this.targetStopFloor = 50;
@@ -167,12 +177,15 @@ export class GameController {
     this.inspAskedCode = false;
     this.inspCalledRoom = false;
 
-    // Direct 3D clicking on Mirror, Rear CCTV Monitor, or Visitor in the world!
+    // Direct 3D clicking on Mirror, Rear CCTV Monitor, 4 Tactile Cabin Buttons, or Visitor in the world!
     this.scene3D.onWorldClick = (target) => {
-      if (this.state !== 'ENCOUNTER' && this.state !== 'DOOR_OPENING') return;
-      if (target === 'mirror') this.toggleMirror();
+      if (this.state !== 'ENCOUNTER' && this.state !== 'DOOR_OPENING' && this.state !== 'DOOR_PRY' && this.state !== 'CABLE_SNAP') return;
+      if (target === 'mirror' || target === 'panel_mirror') this.toggleMirror();
       else if (target === 'cctv') this.toggleCctv();
       else if (target === 'entity') this.toggleInspectZoom();
+      else if (target === 'panel_close') this.denyVisitor();
+      else if (target === 'panel_uv') this.toggleUV();
+      else if (target === 'panel_emp') this.fireEMPShock();
     };
 
     // Malfunctions
@@ -207,6 +220,7 @@ export class GameController {
     this.save.mapId = mapId;
     writeSaveData(this.save);
     this.scene3D.setMapTheme(mapId);
+    this.audio.setMapAmbience(mapId);
     if (this.state === 'MENU') {
       this.scene3D.setDoorTarget(0.48);
     }
@@ -219,6 +233,9 @@ export class GameController {
   _getThermalProfile(enc) {
     if (!enc) return { sig: 'warm', key: 'thermalNoTarget' };
     const a = enc.anomalyType;
+    if (a === 'thermal_phantom') {
+      return { sig: 'molten', key: 'thermalMolten' };
+    }
     if (!a || a === 'doppelganger' || a === 'paper_forger') {
       return { sig: 'warm', key: 'thermalWarm' };
     }
@@ -228,17 +245,79 @@ export class GameController {
     return { sig: 'cold', key: 'thermalCold' };
   }
 
+  _initShiftObjectives() {
+    const mapSpecific = SHIFT_OBJECTIVES_POOL.filter((o) => o.mapOnly === this.mapId);
+    const general = SHIFT_OBJECTIVES_POOL.filter((o) => !o.mapOnly);
+    const chosen = [...mapSpecific, ...general].slice(0, 3);
+    this.objectives = chosen.map((o) => ({
+      ...o,
+      progress: 0,
+      done: false
+    }));
+  }
+
+  _updateObjectives() {
+    if (!this.objectives || this.objectives.length === 0) return;
+    const toolsCount = (this.usedUV ? 1 : 0) + (this.usedMirror ? 1 : 0) + (this.usedCctv ? 1 : 0);
+    for (const obj of this.objectives) {
+      if (obj.done) continue;
+      if (obj.id === 'rescue_5') obj.progress = this.rescuedTotal;
+      else if (obj.id === 'block_4') obj.progress = this.blockedTotal;
+      else if (obj.id === 'streak_4') obj.progress = this.bestStreak;
+      else if (obj.id === 'use_tools_3') obj.progress = toolsCount;
+      else if (obj.id === 'hospital_vent_2') obj.progress = this.ventPurgeCount;
+      else if (obj.id === 'reactor_flir_2') obj.progress = this.flirSpotCount;
+
+      if (obj.progress >= obj.target) {
+        obj.progress = obj.target;
+        obj.done = true;
+        this.score += obj.reward;
+        this.audio.playObjectiveComplete();
+        this.cb.onToast(
+          this.i18n.t('toastObjectiveDone', {
+            label: this.i18n.pick(obj.label),
+            reward: obj.reward
+          }),
+          'success'
+        );
+      }
+    }
+  }
+
+  useReserveBattery() {
+    if (this.state === 'MENU' || this.state === 'ENDING' || this.state === 'PAUSED') return;
+    this.audio.init();
+    if (!this.reserveBatteryReady) {
+      this.audio.playButtonClick(260);
+      this.cb.onToast(this.i18n.t('toastBatterySpent'), 'warning');
+      return;
+    }
+    this.reserveBatteryReady = false;
+    this.uvBattery = Math.min(100, this.uvBattery + 50);
+    if (this.powerOut) {
+      this.powerOut = false;
+      this.breakerProgress = 0;
+      this.scene3D.setPowerOut(false);
+      this.audio.setAmbientPower(true);
+    }
+    this.audio.playCapacitorBoost();
+    this.scene3D.addShake(0.04);
+    this.cb.onToast(this.i18n.t('toastBatteryBoost'), 'success');
+    this.emitHUD();
+  }
+
   triggerVentPurge() {
     if (this.mapId !== 'hospital') return;
     if (this.state !== 'ENCOUNTER' && this.state !== 'DOOR_OPENING' && this.state !== 'DESCENDING') return;
     this.audio.init();
     if (!this._spendPower(12)) return;
+    this.ventPurgeCount += 1;
     this.oxygen = Math.min(100, this.oxygen + 45);
     this.scene3D.setToxicHaze(Math.max(0, (60 - this.oxygen) / 60));
     this.scene3D.triggerVentPurgeVisual();
     this.audio.playVentPurge();
     this.cb.onToast(this.i18n.t('toastVentPurged'), 'success');
-    // Tactical risk-reward: loud vent suction enrages Sound Hunter if outside!
+    this._updateObjectives();
     if ((this.state === 'ENCOUNTER' || this.state === 'DOOR_OPENING') && this.encounter?.anomalyType === 'sound_hunter') {
       this._enrageSoundHunter();
     }
@@ -270,6 +349,11 @@ export class GameController {
     }
     this.thermalActive = active;
     const prof = this._getThermalProfile(this.encounter);
+    if (active && this.encounter?.anomalyType && prof.sig !== 'warm' && !this.flirSpottedThisFloor) {
+      this.flirSpottedThisFloor = true;
+      this.flirSpotCount += 1;
+      this._updateObjectives();
+    }
     this.scene3D.setThermalVision(active, prof.sig);
     this.emitHUD();
   }
@@ -375,6 +459,14 @@ export class GameController {
     this.thermalActive = false;
     this.steamIntensity = 0;
     this.steamActive = false;
+    this.reserveBatteryReady = true;
+    this.usedCctv = false;
+    this.ventPurgeCount = 0;
+    this.flirSpotCount = 0;
+    this.flirSpottedThisFloor = false;
+    this.isApexFloor = false;
+    this._initShiftObjectives();
+    this.audio.setMapAmbience(this.mapId);
 
     this.floor = mode === 'endless' ? 99 : mode === 'inspection' ? 30 : 50;
     this.cabinPassengers = [];
@@ -764,8 +856,10 @@ export class GameController {
     this.audio.playCctvSwitch();
     this.cctvActive = !this.cctvActive;
     if (this.cctvActive) {
+      this.usedCctv = true;
       this.mirrorActive = false;
       this.zoomActive = false;
+      this._updateObjectives();
       if (this.encounter?.anomalyType === 'peeker' && !this.encounter.stunTimer) {
         this._teleportPeeker();
       }
@@ -889,6 +983,7 @@ export class GameController {
     this.uvActive = active;
     if (active) {
       this.usedUV = true;
+      this._updateObjectives();
       if (this.mode === 'inspection' && this.inspPaperwork) {
         this.inspUvSealScanned = true;
         const uvExposed =
@@ -915,6 +1010,7 @@ export class GameController {
       this.usedMirror = true;
       this.zoomActive = false;
       this.cctvActive = false;
+      this._updateObjectives();
       if (this.encounter?.anomalyType === 'peeker' && !this.encounter.stunTimer) {
         this._teleportPeeker();
       }
@@ -1022,6 +1118,8 @@ export class GameController {
     this.setThermal(false);
     this.steamActive = false;
     this.steamIntensity = 0;
+    this.flirSpottedThisFloor = false;
+    this.isApexFloor = false;
     this.scene3D.setSteamBurst(0);
     this.mirrorActive = false;
     this.cctvActive = false;
@@ -1085,6 +1183,16 @@ export class GameController {
     if (this.safeFloors.has(this.floor)) {
       this._handleSafeFloor();
       return;
+    }
+
+    // FLOOR 10 APEX BREACH MINI-BOSS CLIMAX (Story Floor 10 / Endless Floor 10)!
+    this.isApexFloor = this.mode !== 'inspection' && this.floor === 10;
+    if (this.isApexFloor) {
+      this.audio.playBossSiren();
+      this.scene3D.setEmergencyRed(true);
+      this.scene3D.addShake(0.11);
+      this.cb.onFeed(this.i18n.t('statusApexBreach'), 'danger');
+      this.cb.onToast(this.i18n.t('statusApexBreach'), 'danger');
     }
 
     // Generate next encounter!
@@ -1193,6 +1301,7 @@ export class GameController {
     this.scene3D.syncCabinPassengers([]);
     this.uvBattery = 100;
     this.oxygen = 100;
+    this.reserveBatteryReady = true;
     this.scene3D.setToxicHaze(0);
     this.empCharges = this.maxEmpCharges;
     this.morale = Math.min(100, this.morale + 18);
@@ -1217,7 +1326,7 @@ export class GameController {
 
   _generateEncounter(floor) {
     // Determine Human vs Anomaly ratio (~45% human, ~55% anomaly; ensure humans appear early!)
-    let spawnAnomaly = Math.random() < (this.mode === 'endless' ? 0.62 : 0.56);
+    let spawnAnomaly = this.isApexFloor ? true : Math.random() < (this.mode === 'endless' ? 0.62 : 0.56);
     if (this.mode === 'story' && floor >= 49) spawnAnomaly = false; // First stop is a friendly human to teach!
     if (this.mode === 'story' && floor === 47) spawnAnomaly = true;  // Second stop introduces an anomaly!
 
@@ -1225,22 +1334,36 @@ export class GameController {
     let archetype = SURVIVOR_ARCHETYPES[Math.floor(Math.random() * SURVIVOR_ARCHETYPES.length)];
 
     if (spawnAnomaly) {
-      // Pick eligible anomalies for this floor
-      const eligible = [];
-      for (const [id, def] of Object.entries(ANOMALY_TYPES)) {
-        if (id === 'manager_b1' || id === 'paper_forger' || id === 'flatline_mimic') continue;
-        if (this.mode === 'story' && floor > def.minFloor) continue;
-        if (id === 'doppelganger' && this.cabinPassengers.length === 0) continue;
-        // Avoid repeating the last 2 anomaly types
-        if (this.lastAnomalyIds.includes(id)) continue;
-        eligible.push(id);
-      }
+      if (this.isApexFloor) {
+        anomalyType =
+          this.mapId === 'reactor'
+            ? 'thermal_phantom'
+            : this.mapId === 'hospital'
+            ? 'spore_carrier'
+            : Math.random() > 0.5
+            ? 'strobe_stalker'
+            : 'elongated';
+      } else {
+        const eligible = [];
+        for (const [id, def] of Object.entries(ANOMALY_TYPES)) {
+          if (id === 'manager_b1' || id === 'paper_forger' || id === 'flatline_mimic') continue;
+          if (this.mode === 'story' && floor > def.minFloor) continue;
+          if (id === 'doppelganger' && this.cabinPassengers.length === 0) continue;
+          if (this.lastAnomalyIds.includes(id)) continue;
+          eligible.push(id);
+          if (this.mapId === 'hospital' && (id === 'spore_carrier' || id === 'uv_parasite')) {
+            eligible.push(id, id);
+          } else if (this.mapId === 'reactor' && (id === 'thermal_phantom' || id === 'strobe_stalker')) {
+            eligible.push(id, id);
+          }
+        }
 
-      if (eligible.length === 0) {
-        eligible.push('elongated', 'faceless', 'mirror_mimic', 'uv_parasite');
-      }
+        if (eligible.length === 0) {
+          eligible.push('elongated', 'faceless', 'mirror_mimic', 'uv_parasite', 'spore_carrier', 'thermal_phantom');
+        }
 
-      anomalyType = eligible[Math.floor(Math.random() * eligible.length)];
+        anomalyType = eligible[Math.floor(Math.random() * eligible.length)];
+      }
       this.lastAnomalyIds.push(anomalyType);
       if (this.lastAnomalyIds.length > 2) this.lastAnomalyIds.shift();
 
@@ -1415,8 +1538,12 @@ export class GameController {
         'tall_man',
         'sound_hunter',
         'shadow_puppet',
-        'back_face'
+        'back_face',
+        'spore_carrier',
+        'thermal_phantom'
       ];
+      if (this.mapId === 'hospital') channels.push('spore_carrier', 'spore_carrier');
+      if (this.mapId === 'reactor') channels.push('thermal_phantom', 'thermal_phantom');
       if (this.cabinPassengers.length > 0) channels.push('doppelganger');
 
       const pick = channels[Math.floor(Math.random() * channels.length)];
@@ -1760,11 +1887,12 @@ export class GameController {
       this.uvBattery = Math.min(100, this.uvBattery + clampedDt * regen);
     }
 
-    // MAP 2 (HOSPITAL WARD C): Toxic Bio-Spore Oxygen Drain when doors open!
+    // MAP 2 (HOSPITAL WARD C): Toxic Bio-Spore Oxygen Drain when doors open! (ENT-18 Spore Carrier drains 2.4x faster!)
     if (this.mapId === 'hospital') {
       if (this.state === 'ENCOUNTER' || this.state === 'DOOR_OPENING') {
         const modeScale = this.mode === 'inspection' ? 0.58 : 1.0;
-        const rate = (this.encounter?.anomalyType ? 5.6 : 2.5) * modeScale * this._diff().powerCost;
+        const sporeBoost = this.encounter?.anomalyType === 'spore_carrier' ? 2.4 : 1.0;
+        const rate = (this.encounter?.anomalyType ? 5.6 : 2.5) * sporeBoost * modeScale * this._diff().powerCost;
         this.oxygen = Math.max(0, this.oxygen - clampedDt * rate);
         this.scene3D.setToxicHaze(Math.max(0, (62 - this.oxygen) / 62));
         if (this.oxygen < 24) {
@@ -1924,6 +2052,7 @@ export class GameController {
   _updateEncounter(dt) {
     const enc = this.encounter;
     if (!enc) return;
+    if (enc.rig) enc.rig.inBlackout = this.powerOut;
 
     // ===== INSPECTION MODE CHECKPOINT MOVEMENT & WAIT TIMER =====
     if (this.mode === 'inspection') {
@@ -2182,6 +2311,7 @@ export class GameController {
     this.streak += 1;
     if (this.streak > this.bestStreak) this.bestStreak = this.streak;
     if (this.streak >= 5) this.unlockMedal('hawk_eye');
+    this._updateObjectives();
   }
 
   _admitSurvivor(archetype, fromPursuer) {
@@ -2220,13 +2350,18 @@ export class GameController {
       (enc.anomalyType === 'pursuer' && enc.stalkerZ > -6.2) ||
       (enc.anomalyType && enc.anomalyType !== 'pursuer' && (enc.z > -5.6 || this.inspExpiredLunging));
     let triggerPry = false;
-    if (closeMonster) {
+    if (closeMonster || this.isApexFloor) {
       this.scene3D.triggerDoorBang();
       this.audio.playDoorBang();
-      const pryChance = this.difficulty === 'nightmare' ? 0.38 : this.difficulty === 'hard' ? 0.22 : 0.08;
+      const pryChance = this.isApexFloor ? 1.0 : this.difficulty === 'nightmare' ? 0.38 : this.difficulty === 'hard' ? 0.22 : 0.08;
       if (this.floor <= 36 && Math.random() < pryChance) {
         triggerPry = true;
       }
+    }
+    if (this.isApexFloor && enc.anomalyType) {
+      this.score += 1000;
+      this.unlockMedal('apex_breaker');
+      this.cb.onToast(this.i18n.t('toastApexCleared'), 'success');
     }
 
     if (enc.anomalyType === 'pursuer') {
@@ -2329,6 +2464,9 @@ export class GameController {
       thermalActive: this.thermalActive,
       thermalSig: thermalProf.sig,
       thermalLabel: this.i18n.t(thermalProf.key),
+      reserveBatteryReady: this.reserveBatteryReady,
+      objectives: this.objectives,
+      isApexFloor: this.isApexFloor,
       distanceMeters,
       guardSaveUsed: this.guardSaveUsed,
       cabinPassengers: this.cabinPassengers,

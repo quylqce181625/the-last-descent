@@ -2095,3 +2095,113 @@ kbd {
   background: rgba(12, 34, 96, 0.94);
   box-shadow: 0 0 22px rgba(64, 168, 255, 0.65);
 }
+
+/* v3.5 Reserve Battery [H] & Collapsible Shift Contracts Panel */
+.util-battery {
+  border-color: rgba(56, 229, 140, 0.52);
+  color: #a8ffd0;
+}
+
+.util-battery.urgent {
+  border-color: #ffd166;
+  background: rgba(84, 62, 12, 0.92);
+  animation: alertPulse 0.7s infinite alternate;
+}
+
+.util-battery.spent {
+  opacity: 0.42;
+  border-color: rgba(150, 165, 175, 0.2);
+}
+
+.objectives-panel {
+  position: fixed;
+  right: 16px;
+  bottom: 136px;
+  width: 244px;
+  background: rgba(10, 14, 20, 0.86);
+  border: 1px solid rgba(58, 209, 201, 0.34);
+  border-radius: 8px;
+  backdrop-filter: blur(6px);
+  z-index: 10;
+  overflow: hidden;
+  pointer-events: auto;
+}
+
+.obj-head {
+  width: 100%;
+  background: rgba(18, 26, 36, 0.9);
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  color: #cfe8eb;
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  padding: 6px 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+}
+
+.obj-count {
+  color: #ffd166;
+}
+
+.obj-list {
+  padding: 6px 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.objectives-panel.collapsed .obj-list {
+  display: none;
+}
+
+.obj-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: 0.7rem;
+  color: #c7d4db;
+  line-height: 1.3;
+}
+
+.obj-item.done {
+  color: #6ef7b0;
+  text-decoration: line-through;
+  opacity: 0.78;
+}
+
+.obj-check {
+  font-weight: 900;
+  color: var(--accent-cyan);
+  flex-shrink: 0;
+}
+
+.obj-item.done .obj-check {
+  color: #52ffa8;
+}
+
+.obj-text {
+  flex: 1;
+}
+
+.obj-prog {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: #ffd166;
+  flex-shrink: 0;
+}
+
+#thermal-readout.sig-molten {
+  color: #ff6b35;
+  text-shadow: 0 0 12px rgba(255, 80, 20, 0.9);
+}
+
+@media (max-width: 960px) {
+  .objectives-panel {
+    display: none;
+  }
+}

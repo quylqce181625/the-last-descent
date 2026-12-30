@@ -437,16 +437,16 @@ function renderSyncedStats() {
     const medalsCount = (save.medals || []).length;
     const logsCount = (save.loreLogs || []).length;
     const totalCollected = endings + dossierCount + medalsCount + logsCount;
-    const totalPossible = 5 + 18 + 10 + 6;
+    const totalPossible = 5 + 20 + 11 + 6;
     pct = Math.min(100, Math.round((totalCollected / totalPossible) * 100));
     fillColor = 'var(--red)';
     progressLabel.textContent = t('statProgressDescent');
     cards = [
       { label: t('statEndings'), val: `${endings} / 5`, cls: '' },
-      { label: t('statDossier'), val: `${dossierCount} / 18`, cls: '' },
+      { label: t('statDossier'), val: `${dossierCount} / 20`, cls: '' },
       { label: t('statRank'), val: save.bestInspectionRank || '-', cls: 'accent-amber' },
       { label: t('statEndless'), val: String(save.bestEndlessScore || 0), cls: '' },
-      { label: t('statMedals'), val: `${medalsCount}/10 • ${logsCount}/6`, cls: 'accent-green' }
+      { label: t('statMedals'), val: `${medalsCount}/11 • ${logsCount}/6`, cls: 'accent-green' }
     ];
   }
 

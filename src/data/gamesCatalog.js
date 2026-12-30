@@ -7,11 +7,11 @@ export const GAMES_CATALOG = [
     playable: true,
     featured: true,
     appendLang: true,
-    version: 'v3.0 • 3 MAPS',
+    version: 'v3.5 • 3 MAPS',
     engine: 'Three.js WebGL • Web Audio',
     launchUrl: './play.html',
     category: ['playable', 'horror'],
-    badge: { vi: '● CẬP NHẬT v3.0 • 3 BẢN ĐỒ', en: '● v3.0 UPDATE • 3 MAPS' },
+    badge: { vi: '● CẬP NHẬT v3.5 • 20 THỰC THỂ', en: '● v3.5 UPDATE • 20 ENTITIES' },
     badgeTone: 'red',
     cover: './art-last-descent.png',
     accent: '#e63946',
@@ -20,29 +20,29 @@ export const GAMES_CATALOG = [
       en: 'THE LAST DESCENT'
     },
     subtitle: {
-      vi: '3 Bản đồ 3D • Cơ chế Xả Khí & Camera Nhiệt FLIR • 18 Thực thể • VI/EN',
-      en: '3 3D Maps • Bio-Purge & FLIR Thermal • 18 Anomalies • VI/EN'
+      vi: '3 Bản đồ 3D • 20 Thực thể • Nhiệm Vụ Ca Trực & Đột Kích Tầng 10 • VI/EN',
+      en: '3 3D Maps • 20 Anomalies • Shift Contracts & Floor 10 Breach • VI/EN'
     },
     desc: {
-      vi: 'Vận hành thang máy sinh tồn qua 3 bản đồ 3D riêng biệt: Tháp Chung Cư #04, Bệnh Viện Khu C (☣ Độc tố O₂ & Xả Khí [X]) và Hầm Lò Phản Ứng B3 (🌡 Hơi nóng & Camera Nhiệt FLIR [T]) cùng 18 thực thể dị thường!',
-      en: 'Survive 3 distinct 3D maps: Tower Block #04, Hospital Ward C (☣ Toxic O₂ & Vent Purge [X]), and Reactor Core B3 (🌡 Steam Bursts & FLIR Thermal [T]) against 18 anomalies!'
+      vi: 'Vận hành thang máy sinh tồn qua 3 bản đồ 3D riêng biệt: Tháp #04, Bệnh Viện Khu C (☣ Xả Khí [X]) và Hầm Lò B3 (🌡 Nhiệt FLIR [T]). Đối đầu 20 thực thể dị thường, hoàn thành Nhiệm Vụ Ca Trực & chặn Đột Kích Tầng 10!',
+      en: 'Survive 3 distinct 3D maps: Tower #04, Hospital Ward C (☣ Bio-Purge [X]), and Reactor B3 (🌡 FLIR Thermal [T]). Outsmart 20 anomalies, complete Shift Contracts & survive the Floor 10 Apex Breach!'
     },
     tags: {
-      vi: ['Kinh dị 3D', '3 Bản đồ', 'Camera Nhiệt', 'Xả Khí O₂'],
-      en: ['3D Horror', '3 Maps', 'FLIR Thermal', 'Bio-Purge']
+      vi: ['Kinh dị 3D', '3 Bản đồ', '20 Thực thể', 'Camera Nhiệt'],
+      en: ['3D Horror', '3 Maps', '20 Entities', 'FLIR Thermal']
     },
     features: {
       vi: [
-        '3 bản đồ 3D tách biệt hoàn toàn: Tháp Chung Cư #04, Bệnh Viện Cách Ly Khu C (x1.25 điểm) và Hầm Lò Phản Ứng B3 (x1.40 điểm).',
-        'Cơ chế mới tại Bệnh Viện C: Bào tử độc giảm O₂ khi mở cửa — bấm [X] Xả Khí Lọc kịp lúc (nhưng coi chừng kích động Kẻ Săn Âm Thanh!).',
-        'Cơ chế mới tại Hầm Lò B3: Hơi nước dày đặc che tầm nhìn — bật Camera Nhiệt FLIR [T] để nhìn xuyên hơi nước và đo thân nhiệt thực thể!',
-        'Đủ 3 chế độ chơi (Cốt Truyện 50T, Kiểm Duyệt An Ninh, Vô Tận 99T), 18 Thực thể, 10 Danh Hiệu, 6 Băng Ghi Âm & 5 Kết thúc.'
+        '3 bản đồ 3D tách biệt hoàn toàn: Tháp Chung Cư #04, Bệnh Viện Cách Ly Khu C (☣ Xả Khí [X]) và Hầm Lò B3 (🌡 Camera Nhiệt FLIR [T]).',
+        '20 thực thể dị thường gồm ENT-18 Bào Tử Biến Dị & ENT-19 Thực Thể Nhiệt Hạch tàng hình, cùng Sự Kiện Đột Kích Tầng 10!',
+        '3 Nhiệm Vụ Ca Trực mỗi lượt chơi, Pin Dự Phòng [H] (+50% Điện), hơi thở 3D người sống, mắt quái khi mất điện & bấm trực tiếp 4 nút 3D trên vách cabin.',
+        'Đủ 3 chế độ (Cốt Truyện 50T, Kiểm Duyệt An Ninh, Vô Tận 99T), 11 Danh Hiệu, 6 Băng Ghi Âm & 5 Kết thúc.'
       ],
       en: [
-        '3 visually & mechanically distinct 3D maps: Tower Block #04, Quarantine Hospital Ward C (1.25x score), and Reactor Core B3 (1.40x score).',
-        'New Hospital Ward C mechanic: Toxic spores drain O₂ whenever doors open — trigger Bio-Purge [X] (careful: loud suction enrages Sound Hunters!).',
-        'New Reactor B3 mechanic: Pressurized steam shrouds visibility — toggle live 3D FLIR Thermal Visor [T] to pierce steam and read body heat signatures!',
-        'All 3 modes (50F Story, timer-free Inspection, 99F Endless), 18 Anomalies, 10 Medals, 6 Lore Tapes, and 5 Endings.'
+        '3 distinct 3D maps: Tower Block #04, Quarantine Hospital Ward C (☣ Bio-Purge [X]), and Reactor Core B3 (🌡 FLIR Thermal [T]).',
+        '20 unique anomalies including ENT-18 Spore Carrier & semi-invisible ENT-19 Thermal Phantom, plus the Floor 10 Apex Breach climax!',
+        '3 live Shift Contracts per run, Emergency Reserve Battery [H] (+50% Power), 3D human breath mist, blackout eyes & clickable 3D elevator buttons.',
+        'All 3 modes (50F Story, timer-free Inspection, 99F Endless), 11 Medals, 6 Lore Tapes, and 5 Endings.'
       ]
     },
     quickModes: [
@@ -85,7 +85,7 @@ export const GAMES_CATALOG = [
         ['G / C', 'Gương 3D / Cam Nhìn Đêm'],
         ['X', '☣ Xả Khí Lọc O₂ (Bệnh Viện C)'],
         ['T', '🌡 Camera Nhiệt FLIR (Hầm Lò B3)'],
-        ['Q', 'Xung Điện Cửa (EMP)'],
+        ['Q / H', 'Xung Điện [Q] / Pin Dự Phòng [H]'],
         ['1 - 4', 'Thẩm vấn / ECG / Gọi phòng'],
         ['V / RMB', 'Soi gần'],
         ['R / B / M', 'Sửa điện / Sổ Tay / Tắt tiếng']
@@ -97,7 +97,7 @@ export const GAMES_CATALOG = [
         ['G / C', '3D Mirror / Rear CCTV'],
         ['X', '☣ Bio-Purge O₂ (Hospital C)'],
         ['T', '🌡 FLIR Thermal (Reactor B3)'],
-        ['Q', 'Door EMP Shock'],
+        ['Q / H', 'Door EMP [Q] / Reserve Cell [H]'],
         ['1 - 4', 'Ask / ECG / Call Room'],
         ['V / RMB', 'Zoom In'],
         ['R / B / M', 'Breaker / Dossier / Mute']

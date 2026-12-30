@@ -56,6 +56,8 @@ export class HorrorAudio {
 
     this.ambientGain = this.ctx.createGain();
     this.ambientGain.gain.value = 0.045;
+    this.humOsc1 = humOsc1;
+    this.humOsc2 = humOsc2;
 
     humOsc1.connect(humFilter);
     humOsc2.connect(humFilter);
@@ -898,5 +900,75 @@ export class HorrorAudio {
     g.connect(this.master);
     src.start(now);
     src.stop(now + 1.1);
+  }
+
+  setMapAmbience(mapId = 'tower') {
+    if (!this.initialized || !this.humOsc1 || !this.humOsc2) return;
+    const now = this.ctx.currentTime;
+    if (mapId === 'hospital') {
+      // Sterile cold hospital fluorescence + air-filter pitch
+      this.humOsc1.frequency.setTargetAtTime(104, now, 0.25);
+      this.humOsc2.frequency.setTargetAtTime(208, now, 0.25);
+    } else if (mapId === 'reactor') {
+      // Deep heavy subterranean reactor core turbine sub-hum
+      this.humOsc1.frequency.setTargetAtTime(42, now, 0.25);
+      this.humOsc2.frequency.setTargetAtTime(84, now, 0.25);
+    } else {
+      this.humOsc1.frequency.setTargetAtTime(58, now, 0.25);
+      this.humOsc2.frequency.setTargetAtTime(116, now, 0.25);
+    }
+  }
+
+  playCapacitorBoost() {
+    if (!this.initialized) return;
+    const now = this.ctx.currentTime;
+    const osc = this.ctx.createOscillator();
+    const g = this.ctx.createGain();
+    osc.type = 'sawtooth';
+    osc.frequency.setValueAtTime(140, now);
+    osc.frequency.exponentialRampToValueAtTime(980, now + 0.42);
+    g.gain.setValueAtTime(0.14, now);
+    g.gain.exponentialRampToValueAtTime(0.001, now + 0.48);
+    osc.connect(g);
+    g.connect(this.master);
+    osc.start(now);
+    osc.stop(now + 0.5);
+  }
+
+  playObjectiveComplete() {
+    if (!this.initialized) return;
+    const now = this.ctx.currentTime;
+    [659.25, 987.77].forEach((freq, i) => {
+      const osc = this.ctx.createOscillator();
+      const g = this.ctx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.value = freq;
+      const t0 = now + i * 0.11;
+      g.gain.setValueAtTime(0.15, t0);
+      g.gain.exponentialRampToValueAtTime(0.001, t0 + 0.42);
+      osc.connect(g);
+      g.connect(this.master);
+      osc.start(t0);
+      osc.stop(t0 + 0.45);
+    });
+  }
+
+  playBossSiren() {
+    if (!this.initialized) return;
+    const now = this.ctx.currentTime;
+    // Deep industrial lockdown klaxon horn for Floor 10 Apex Breach!
+    [0, 0.48].forEach((off) => {
+      const osc = this.ctx.createOscillator();
+      const g = this.ctx.createGain();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(165, now + off);
+      osc.frequency.linearRampToValueAtTime(125, now + off + 0.42);
+      g.gain.setValueAtTime(0.22, now + off);
+      g.gain.exponentialRampToValueAtTime(0.001, now + off + 0.44);
+      osc.connect(g);
+      g.connect(this.master);
+      osc.start(now + off);
+      osc.stop(now + off + 0.46);
+    });
   }
 }
