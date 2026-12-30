@@ -137,6 +137,7 @@
 
         <div class="filter-bar" id="filter-bar">
           <button class="filter-pill active" data-cat="all" data-p="catAll">Tất cả</button>
+          <button class="filter-pill" data-cat="action" data-p="catAction">Hành động 3D</button>
           <button class="filter-pill" data-cat="horror" data-p="catHorror">Kinh dị 3D</button>
           <button class="filter-pill" data-cat="detective" data-p="catDetective">Kiểm duyệt</button>
           <button class="filter-pill" data-cat="survival" data-p="catSurvival">Sinh tồn</button>
@@ -223,6 +224,7 @@
         <button id="arcade-controls-btn" class="arc-btn">⌨ <span data-p="btnControls">Phím tắt</span></button>
         <button id="arcade-reload-btn" class="arc-btn">↻ <span data-p="btnReload">Tải lại</span></button>
         <button id="arcade-share-btn" class="arc-btn">🔗 <span data-p="btnShareShort">Chia sẻ</span></button>
+        <a id="arcade-direct-link" href="./play.html" target="_blank" rel="noopener" class="arc-btn">↗ <span data-p="btnOpenTab">Tab mới</span></a>
         <button id="arcade-fs-btn" class="arc-btn arc-btn-accent">⛶ <span data-p="btnFullscreen">Toàn màn hình</span></button>
       </div>
     </div>
@@ -244,9 +246,9 @@
     <div class="arcade-frame-wrap" id="arcade-frame-wrap">
       <iframe
         id="game-iframe"
-        title="CHUYẾN THANG CUỐI — THE LAST DESCENT"
+        title="PROJECT T ARCADE — 3D WEB GAME PLAYER"
         src="about:blank"
-        allow="fullscreen; autoplay"
+        allow="fullscreen; autoplay; gamepad"
         allowfullscreen
       ></iframe>
     </div>

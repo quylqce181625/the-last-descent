@@ -4,7 +4,7 @@ const SAVE_KEY = 'chuyen_thang_cuoi_save_v1';
 
 const PORTAL_STRINGS = {
   vi: {
-    brandSub: 'CỔNG GAME KINH DỊ 3D',
+    brandSub: 'CỔNG GAME WEB 3D',
     navHome: 'Trang chủ',
     navMenu: 'Menu Game',
     navStats: 'Thành tích',
@@ -25,11 +25,13 @@ const PORTAL_STRINGS = {
     menuEyebrow: 'THƯ VIỆN TRÒ CHƠI',
     menuTitle: 'MENU GAME',
     catAll: 'Tất cả',
+    catAction: 'Hành động 3D',
     catHorror: 'Kinh dị 3D',
     catDetective: 'Kiểm duyệt',
     catSurvival: 'Sinh tồn',
     catUpcoming: 'Sắp ra mắt',
     playNow: '▶ CHƠI NGAY',
+    openDirectTitle: 'Mở game ở tab toàn màn hình',
     comingSoonBtn: '🔒 SẮP RA MẮT',
     noGamesFound: 'Không tìm thấy game phù hợp với từ khóa của bạn.',
     statsEyebrow: 'ĐỒNG BỘ TỰ ĐỘNG TỪ TRÌNH DUYỆT',
@@ -42,12 +44,13 @@ const PORTAL_STRINGS = {
     statMedals: 'DANH HIỆU & BĂNG GHI',
     guideEyebrow: 'CẨM NANG SINH TỒN',
     guideTitle: 'CÔNG CỤ SOI DỊ THƯỜNG & PHÍM TẮT',
-    footerNote: 'Cổng game kinh dị 3D chạy trực tiếp trên trình duyệt (Three.js + Web Audio API).',
+    footerNote: 'Cổng game web 3D chạy trực tiếp trên trình duyệt (Three.js + Web Audio API).',
     footerDirect: 'Chơi toàn màn hình',
     backToHub: 'Về Menu Game',
     btnControls: 'Phím tắt',
     btnReload: 'Tải lại',
     btnShareShort: 'Chia sẻ',
+    btnOpenTab: 'Tab mới',
     btnFullscreen: 'Toàn màn hình',
     kClose: 'Đóng cửa / Từ chối / Phanh',
     kAdmit: 'Cho vào (Kiểm duyệt)',
@@ -100,7 +103,7 @@ const PORTAL_STRINGS = {
     ]
   },
   en: {
-    brandSub: '3D HORROR GAME HUB',
+    brandSub: '3D WEB GAME HUB',
     navHome: 'Home',
     navMenu: 'Game Menu',
     navStats: 'Progress',
@@ -121,11 +124,13 @@ const PORTAL_STRINGS = {
     menuEyebrow: 'ARCADE LIBRARY',
     menuTitle: 'GAME MENU',
     catAll: 'All',
+    catAction: '3D Action',
     catHorror: '3D Horror',
     catDetective: 'Inspection',
     catSurvival: 'Survival',
     catUpcoming: 'Coming Soon',
     playNow: '▶ PLAY NOW',
+    openDirectTitle: 'Open game in full browser tab',
     comingSoonBtn: '🔒 COMING SOON',
     noGamesFound: 'No games match your search filter.',
     statsEyebrow: 'LIVE SYNCED FROM BROWSER SAVE',
@@ -138,12 +143,13 @@ const PORTAL_STRINGS = {
     statMedals: 'MEDALS & TAPES',
     guideEyebrow: 'SURVIVAL BRIEFING',
     guideTitle: 'ANOMALY TOOLKIT & SHORTCUTS',
-    footerNote: 'Browser-native 3D horror game hub powered by Three.js & Web Audio API.',
+    footerNote: 'Browser-native 3D web game hub powered by Three.js & Web Audio API.',
     footerDirect: 'Open Full Tab',
     backToHub: 'Back to Game Menu',
     btnControls: 'Controls',
     btnReload: 'Restart',
     btnShareShort: 'Share',
+    btnOpenTab: 'Full Tab',
     btnFullscreen: 'Fullscreen',
     kClose: 'Close / Deny / Brake',
     kAdmit: 'Admit (Inspection)',
@@ -202,6 +208,7 @@ let lang = 'vi';
 let activeCat = 'all';
 let searchQuery = '';
 let currentLaunchUrl = './play.html';
+let currentGame = null;
 let playerOpen = false;
 
 function loadGameSave() {
@@ -230,6 +237,7 @@ const toastEl = document.getElementById('portal-toast');
 const arcadeStage = document.getElementById('arcade-stage');
 const arcadeTitle = document.getElementById('arcade-game-title');
 const arcadeDrawer = document.getElementById('arcade-controls-drawer');
+const arcadeDirectLink = document.getElementById('arcade-direct-link');
 const gameIframe = document.getElementById('game-iframe');
 
 function pick(obj) {
@@ -316,13 +324,14 @@ function renderGamesGrid() {
           <button class="card-play-btn" ${g.playable ? '' : 'disabled'}>
             ${g.playable ? t('playNow') : t('comingSoonBtn')}
           </button>
+          ${g.playable ? `<a class="card-direct-btn" href="${g.launchUrl}" target="_blank" rel="noopener" title="${t('openDirectTitle')}">↗</a>` : ''}
         </div>
       </div>
     `;
 
     if (g.playable) {
       card.querySelector('.card-play-btn').addEventListener('click', () => {
-        openArcadePlayer(g.launchUrl, pick(g.title));
+        openArcadePlayer(g);
       });
     }
     gamesGrid.appendChild(card);
@@ -342,23 +351,60 @@ function applyPortalLocalization() {
   renderGamesGrid();
   renderToolkit();
   refreshSyncedStats();
+  if (playerOpen && currentGame) {
+    arcadeTitle.textContent = pick(currentGame.title);
+    renderArcadeControls(currentGame);
+  }
 }
 
 // ==================== EMBEDDED ARCADE PLAYER ====================
-function buildUrlWithLang(url) {
+function buildLaunchSrc(gameObj) {
+  const url = gameObj.launchUrl;
+  if (gameObj.appendLang === false) return url;
   const sep = url.includes('?') ? '&' : '?';
   return `${url}${sep}lang=${lang}`;
 }
 
-function openArcadePlayer(launchUrl, title) {
-  currentLaunchUrl = launchUrl;
-  arcadeTitle.textContent = title;
+function renderArcadeControls(gameObj) {
+  const list = gameObj?.controls?.[lang] || gameObj?.controls?.vi;
+  if (Array.isArray(list) && list.length > 0) {
+    arcadeDrawer.innerHTML = list
+      .map(([k, desc]) => `<span><kbd>${k}</kbd> <em>${desc}</em></span>`)
+      .join('');
+    return;
+  }
+  arcadeDrawer.innerHTML = `
+    <span><kbd>SPACE</kbd> / <kbd>D</kbd> <em>${t('kClose')}</em></span>
+    <span><kbd>A</kbd> <em>${t('kAdmit')}</em></span>
+    <span><kbd>F</kbd> <em>${t('kUV')}</em></span>
+    <span><kbd>G</kbd> <em>${t('kMirror')}</em></span>
+    <span><kbd>C</kbd> <em>${t('kCctv')}</em></span>
+    <span><kbd>V</kbd> / <kbd>RMB</kbd> <em>${t('kZoom')}</em></span>
+    <span><kbd>Q</kbd> <em>${t('kEmp')}</em></span>
+    <span><kbd>1</kbd>-<kbd>4</kbd> <em>${t('kScreen')}</em></span>
+    <span><kbd>R</kbd> <em>${t('kBreaker')}</em></span>
+    <span><kbd>B</kbd> <em>${t('kDossier')}</em></span>
+  `;
+}
+
+function openArcadePlayer(gameOrUrl, fallbackTitle) {
+  const gameObj = typeof gameOrUrl === 'string'
+    ? (GAMES_CATALOG.find((g) => g.launchUrl === gameOrUrl) || { id: '', launchUrl: gameOrUrl, title: { vi: fallbackTitle || '', en: fallbackTitle || '' } })
+    : gameOrUrl;
+  currentGame = gameObj;
+  currentLaunchUrl = buildLaunchSrc(gameObj);
+  arcadeTitle.textContent = pick(gameObj.title) || fallbackTitle || '';
+  if (arcadeDirectLink) arcadeDirectLink.href = currentLaunchUrl;
+  renderArcadeControls(gameObj);
+  arcadeDrawer.classList.add('hidden');
+
   arcadeStage.classList.remove('hidden');
   arcadeStage.setAttribute('aria-hidden', 'false');
   document.body.classList.add('player-open');
   playerOpen = true;
 
-  gameIframe.src = buildUrlWithLang(launchUrl);
+  gameIframe.title = arcadeTitle.textContent;
+  gameIframe.src = currentLaunchUrl;
   gameIframe.onload = () => {
     try {
       gameIframe.focus();
@@ -377,13 +423,15 @@ function closeArcadePlayer() {
   arcadeStage.setAttribute('aria-hidden', 'true');
   document.body.classList.remove('player-open');
   playerOpen = false;
+  currentGame = null;
   gameIframe.src = 'about:blank';
   // Re-sync any newly unlocked endings, dossier profiles, medals, or high scores!
   refreshSyncedStats();
 }
 
 async function copyShareLink() {
-  const url = window.location.href.split('#')[0];
+  const baseUrl = window.location.href.split('#')[0].split('?')[0];
+  const url = playerOpen && currentGame?.id ? `${baseUrl}?game=${encodeURIComponent(currentGame.id)}` : baseUrl;
   try {
     await navigator.clipboard.writeText(url);
     showPortalToast(t('toastCopied'));
@@ -419,11 +467,13 @@ searchInput.addEventListener('input', (e) => {
 });
 
 document.getElementById('hero-play-btn').addEventListener('click', () => {
-  openArcadePlayer('./play.html', pick(GAMES_CATALOG[0].title));
+  const g = GAMES_CATALOG.find((x) => x.id === 'last-descent-full') || GAMES_CATALOG[0];
+  openArcadePlayer(g);
 });
 
 document.getElementById('hero-inspect-btn').addEventListener('click', () => {
-  openArcadePlayer('./play.html?mode=inspection', pick(GAMES_CATALOG[1].title));
+  const g = GAMES_CATALOG.find((x) => x.id === 'last-descent-inspection') || GAMES_CATALOG[1];
+  openArcadePlayer(g);
 });
 
 document.getElementById('share-portal-btn').addEventListener('click', copyShareLink);
@@ -435,7 +485,7 @@ document.getElementById('arcade-controls-btn').addEventListener('click', () => {
 });
 
 document.getElementById('arcade-reload-btn').addEventListener('click', () => {
-  gameIframe.src = buildUrlWithLang(currentLaunchUrl);
+  gameIframe.src = currentGame ? buildLaunchSrc(currentGame) : currentLaunchUrl;
 });
 
 document.getElementById('arcade-fs-btn').addEventListener('click', () => {
@@ -458,3 +508,14 @@ window.addEventListener('focus', refreshSyncedStats);
 
 // Initial render
 applyPortalLocalization();
+
+// Deep-link auto-launch support (?game=shinobi-wuthering-3d)
+try {
+  const deepGameId = new URLSearchParams(window.location.search).get('game');
+  if (deepGameId) {
+    const targetGame = GAMES_CATALOG.find((g) => g.id === deepGameId && g.playable);
+    if (targetGame) openArcadePlayer(targetGame);
+  }
+} catch {
+  // ignore malformed URL params
+}

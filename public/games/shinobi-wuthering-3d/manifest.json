@@ -1,0 +1,19 @@
+{
+  "name": "SHINOBI WUTHERING 3D — Anime Action Roguelite",
+  "short_name": "ShinobiWuthering3D",
+  "version": "1.9.0",
+  "description": "Game hành động Anime 3D WebGL (Three.js) thực thụ với Model 3D toàn bộ nhân vật & Boss, Camera 3D Wuthering Waves, Ánh Sáng & Đổ Bóng 3D, Delta Ops Rank, 5 Bộ Trang Bị và Theo Dõi FPS.",
+  "start_url": "./index.html",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#090b12",
+  "theme_color": "#ffcb3d",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

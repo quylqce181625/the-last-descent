@@ -29,6 +29,60 @@ export const GAMES_CATALOG = [
     }
   },
   {
+    id: 'shinobi-wuthering-3d',
+    playable: true,
+    featured: true,
+    appendLang: false,
+    launchUrl: './games/shinobi-wuthering-3d/index.html',
+    category: ['action', 'survival'],
+    badge: { vi: 'MỚI • HÀNH ĐỘNG 3D', en: 'NEW • 3D ACTION' },
+    badgeTone: 'gold',
+    cover: './shinobi-cover.png',
+    accent: '#eab308',
+    title: {
+      vi: 'SHINOBI WUTHERING 3D',
+      en: 'SHINOBI WUTHERING 3D'
+    },
+    subtitle: {
+      vi: 'Chiến Dịch 7 Chương • Góc nhìn thứ 3 • Đàn Đao, Rèn Vũ Khí & Rút Quân',
+      en: '7-Chapter Campaign • Third-Person 3D • Parry, Weapon Forge & Extraction'
+    },
+    desc: {
+      vi: 'Game hành động Roguelite Anime 3D góc nhìn thứ 3 phong cách Wuthering Waves: chọn 6 Nhẫn Giả, Đàn Đao Vòng Vàng (Parry), Né Hoàn Hảo, Rèn Vũ Khí +5, đánh Tay Không hoặc Vũ Khí và chinh phục 7 Chương Chiến Dịch + Phòng Tập Dojo!',
+      en: 'Third-person 3D anime action roguelite inspired by Wuthering Waves: choose from 6 Shinobi heroes, execute Golden Parries & Perfect Dodges, forge weapons up to +5, and conquer a 7-Chapter Extraction Campaign + Dojo Sandbox!'
+    },
+    tags: {
+      vi: ['Hành động 3D', 'Anime Roguelite', 'Chiến dịch 7 Chương'],
+      en: ['3D Action', 'Anime Roguelite', '7-Chapter Campaign']
+    },
+    controls: {
+      vi: [
+        ['WASD', 'Di chuyển 360°'],
+        ['Chuột Trái / J', 'Đánh thường / Giữ Trọng Kích'],
+        ['Chuột Phải / Shift', 'Lướt Né Hoàn Hảo'],
+        ['Q', 'Kỹ năng 1 (Nhân vật)'],
+        ['E', 'Kỹ năng 2 (Vũ khí)'],
+        ['R', 'Tuyệt kỹ Vũ khí (KN3)'],
+        ['G', 'Mở Hòm / Nhặt Vũ khí / Rút quân'],
+        ['H', 'Tiêm Cấp Tốc'],
+        ['C / V', 'Đổi Camera 3D / Xoay chuột'],
+        ['Tab / Esc', 'Build & Menu']
+      ],
+      en: [
+        ['WASD', '360° Movement'],
+        ['LMB / J', 'Attack / Hold Forte Heavy'],
+        ['RMB / Shift', 'Perfect Dodge'],
+        ['Q', 'Character Skill 1'],
+        ['E', 'Weapon Skill 2'],
+        ['R', 'Weapon Ultimate (Skill 3)'],
+        ['G', 'Loot / Pickup / Extract'],
+        ['H', 'Emergency Med-Stim'],
+        ['C / V', '3D Camera / Mouse Look'],
+        ['Tab / Esc', 'Build & Pause']
+      ]
+    }
+  },
+  {
     id: 'last-descent-inspection',
     playable: true,
     featured: false,
