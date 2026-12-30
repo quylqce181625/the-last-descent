@@ -855,8 +855,59 @@ export const MEDALS = [
     icon: '📖',
     name: { vi: 'Thợ Săn Dị Thường', en: 'Master Archivist' },
     desc: { vi: 'Thu thập đủ toàn bộ 18 hồ sơ trong Sổ Tay Thực Thể.', en: 'Log all 18 anomaly profiles in the Entity Dossier.' }
+  },
+  {
+    id: 'hospital_clear',
+    icon: '☣',
+    name: { vi: 'Bác Sĩ Khu Cách Ly', en: 'Quarantine Medic' },
+    desc: { vi: 'Sống sót hoàn tất hành trình tại bản đồ Bệnh Viện Cách Ly Khu C.', en: 'Survive and complete a run in Quarantine Hospital Ward C.' }
+  },
+  {
+    id: 'reactor_clear',
+    icon: '☢',
+    name: { vi: 'Kỹ Sư Lõi Phản Ứng', en: 'Core B3 Engineer' },
+    desc: { vi: 'Vượt qua Hầm Lò Phản Ứng B3 với Camera Nhiệt FLIR.', en: 'Survive Sub-Basement Reactor B3 using the FLIR Thermal Visor.' }
   }
 ];
+
+export const MAPS_CONFIG = {
+  tower: {
+    id: 'tower',
+    icon: '🏢',
+    scoreMult: 1.0,
+    name: { vi: 'Tháp Chung Cư #04', en: 'Tower Block #04' },
+    shortTag: { vi: 'Cổ điển • x1.0', en: 'Classic • x1.0' },
+    mechanicTag: { vi: 'Tiêu chuẩn', en: 'Standard Protocol' },
+    radioIntro: {
+      vi: 'TRUNG TÂM ĐIỀU HÀNH — THÁP #04: Tòa nhà đã phong tỏa. Kiểm tra kỹ cư dân bằng Gương [G], Camera Sau [C], Đèn UV [F] & Loa [E]!',
+      en: 'DISPATCH — TOWER #04: Lockdown active. Verify every visitor with 3D Mirror [G], Rear Cam [C], UV Lamp [F] & Intercom [E]!'
+    }
+  },
+  hospital: {
+    id: 'hospital',
+    icon: '🏥',
+    scoreMult: 1.25,
+    name: { vi: 'Bệnh Viện Khu C', en: 'Hospital Ward C' },
+    shortTag: { vi: '☣ Xả Khí [X] • x1.25', en: '☣ Bio-Purge [X] • x1.25' },
+    mechanicTag: { vi: 'Độc tố O₂ & Quạt Xả Khí [X]', en: 'Bio-Spore O₂ & Vent Purge [X]' },
+    radioIntro: {
+      vi: 'KHU CÁCH LY Y TẾ C: Bào tử độc rò rỉ mỗi khi mở cửa! Theo dõi thanh O₂ và bấm [X] Xả Khí Lọc kịp lúc (cẩn thận tiếng gió lớn sẽ kích động Kẻ Săn Âm Thanh)!',
+      en: 'HOSPITAL WARD C: Toxic spores leak whenever doors open! Watch your O₂ meter and trigger Vent Purge [X] (warning: loud fan suction enrages Sound Hunters)!'
+    }
+  },
+  reactor: {
+    id: 'reactor',
+    icon: '☢',
+    scoreMult: 1.4,
+    name: { vi: 'Hầm Lò Phản Ứng B3', en: 'Reactor Core B3' },
+    shortTag: { vi: '🌡 Nhiệt FLIR [T] • x1.40', en: '🌡 FLIR Thermal [T] • x1.40' },
+    mechanicTag: { vi: 'Hơi Nóng & Camera Nhiệt [T]', en: 'Steam Bursts & FLIR Thermal [T]' },
+    radioIntro: {
+      vi: 'HẦM LÒ PHẢN ỨNG B3: Ống làm mát rò hơi nóng dày đặc che khuất hành lang! Bật Camera Nhiệt FLIR [T] để nhìn xuyên hơi nước — Người thật 36.8°C vàng ấm, Quái lạnh băng tím xanh hoặc sốt đỏ rực!',
+      en: 'REACTOR CORE B3: Pressurized steam clouds visibility! Toggle FLIR Thermal Visor [T] to pierce steam — Real humans glow warm 36.8°C, anomalies read dead-cold violet or blazing 44°C!'
+    }
+  }
+};
 
 export const LORE_LOGS = [
   {

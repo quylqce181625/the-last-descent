@@ -8,7 +8,8 @@ import {
   EVAC_CODEWORDS,
   FAKE_CODEWORDS,
   MEDALS,
-  LORE_LOGS
+  LORE_LOGS,
+  MAPS_CONFIG
 } from '../data/entities.js';
 import {
   createHumanoidRig,
@@ -47,7 +48,8 @@ export function loadSaveData() {
         bestInspectionScore: parsed.bestInspectionScore || 0,
         medals: parsed.medals || [],
         loreLogs: parsed.loreLogs || [],
-        difficulty: parsed.difficulty || 'hard'
+        difficulty: parsed.difficulty || 'hard',
+        mapId: parsed.mapId || 'tower'
       };
     }
   } catch {
@@ -65,7 +67,8 @@ export function loadSaveData() {
     bestInspectionScore: 0,
     medals: [],
     loreLogs: [],
-    difficulty: 'hard'
+    difficulty: 'hard',
+    mapId: 'tower'
   };
 }
 
@@ -92,6 +95,14 @@ export class GameController {
     this.pausedFromState = null;
     this.mode = 'story'; // 'story' | 'inspection' | 'endless'
     this.difficulty = this.save.difficulty || 'hard';
+    this.mapId = MAPS_CONFIG[this.save.mapId] ? this.save.mapId : 'tower';
+
+    // Map-specific new mechanics state (Hospital Bio-Purge O2 & Reactor FLIR Thermal/Steam!)
+    this.oxygen = 100;
+    this.toxicCoughTimer = 0;
+    this.thermalActive = false;
+    this.steamIntensity = 0;
+    this.steamActive = false;
 
     // Run state
     this.floor = 50;
@@ -180,13 +191,91 @@ export class GameController {
     this.footstepTimer = 0;
     this.lastAnomalyIds = [];
 
-    // Demo ambiance in menu
+    // Demo ambiance in menu (live 3D preview of selected map!)
+    this.scene3D.setMapTheme(this.mapId);
     this.scene3D.setFloorDisplay('50', 'stop');
-    this.scene3D.setDoorTarget(0.22);
+    this.scene3D.setDoorTarget(0.42);
   }
 
   saveSettings() {
     writeSaveData(this.save);
+  }
+
+  setMap(mapId) {
+    if (!MAPS_CONFIG[mapId]) return;
+    this.mapId = mapId;
+    this.save.mapId = mapId;
+    writeSaveData(this.save);
+    this.scene3D.setMapTheme(mapId);
+    if (this.state === 'MENU') {
+      this.scene3D.setDoorTarget(0.48);
+    }
+  }
+
+  _map() {
+    return MAPS_CONFIG[this.mapId] || MAPS_CONFIG.tower;
+  }
+
+  _getThermalProfile(enc) {
+    if (!enc) return { sig: 'warm', key: 'thermalNoTarget' };
+    const a = enc.anomalyType;
+    if (!a || a === 'doppelganger' || a === 'paper_forger') {
+      return { sig: 'warm', key: 'thermalWarm' };
+    }
+    if (a === 'strobe_stalker' || a === 'pursuer' || a === 'uv_parasite' || a === 'sound_hunter' || a === 'elongated') {
+      return { sig: 'overheat', key: 'thermalOverheat' };
+    }
+    return { sig: 'cold', key: 'thermalCold' };
+  }
+
+  triggerVentPurge() {
+    if (this.mapId !== 'hospital') return;
+    if (this.state !== 'ENCOUNTER' && this.state !== 'DOOR_OPENING' && this.state !== 'DESCENDING') return;
+    this.audio.init();
+    if (!this._spendPower(12)) return;
+    this.oxygen = Math.min(100, this.oxygen + 45);
+    this.scene3D.setToxicHaze(Math.max(0, (60 - this.oxygen) / 60));
+    this.scene3D.triggerVentPurgeVisual();
+    this.audio.playVentPurge();
+    this.cb.onToast(this.i18n.t('toastVentPurged'), 'success');
+    // Tactical risk-reward: loud vent suction enrages Sound Hunter if outside!
+    if ((this.state === 'ENCOUNTER' || this.state === 'DOOR_OPENING') && this.encounter?.anomalyType === 'sound_hunter') {
+      this._enrageSoundHunter();
+    }
+    this.emitHUD();
+  }
+
+  setThermal(active) {
+    if (this.mapId !== 'reactor') {
+      this.thermalActive = false;
+      this.scene3D.setThermalVision(false);
+      return;
+    }
+    if (this.state !== 'ENCOUNTER' && this.state !== 'DOOR_OPENING') {
+      this.thermalActive = false;
+      this.scene3D.setThermalVision(false);
+      return;
+    }
+    if (active && this.uvBattery <= 3) {
+      this.thermalActive = false;
+      this.scene3D.setThermalVision(false);
+      return;
+    }
+    if (active && this.uvActive) {
+      this.setUV(false);
+    }
+    if (active !== this.thermalActive) {
+      this.audio.init();
+      this.audio.playThermalToggle(active);
+    }
+    this.thermalActive = active;
+    const prof = this._getThermalProfile(this.encounter);
+    this.scene3D.setThermalVision(active, prof.sig);
+    this.emitHUD();
+  }
+
+  toggleThermal() {
+    this.setThermal(!this.thermalActive);
   }
 
   setDifficulty(diff) {
@@ -276,9 +365,16 @@ export class GameController {
     this.mode = mode;
     this.scene3D.clearEntities();
     this.scene3D.resetCameraEffects();
+    this.scene3D.setMapTheme(this.mapId);
     this.scene3D.setQuarantineLineVisible(mode === 'inspection');
     this.scene3D.setDeepHorrorDecals(0);
     this.scene3D.setDifficultyAtmosphere(this.difficulty);
+
+    this.oxygen = 100;
+    this.toxicCoughTimer = 0;
+    this.thermalActive = false;
+    this.steamIntensity = 0;
+    this.steamActive = false;
 
     this.floor = mode === 'endless' ? 99 : mode === 'inspection' ? 30 : 50;
     this.cabinPassengers = [];
@@ -361,9 +457,13 @@ export class GameController {
     this.scene3D.setEmergencyRed(false);
     this.audio.setAmbientPower(true);
 
-    const introKey =
-      mode === 'inspection' ? 'inspRadioIntro' : mode === 'endless' ? 'radioEndlessIntro' : 'radioIntro';
-    this.cb.onFeed(this.i18n.t(introKey), 'radio');
+    if (mode === 'story' && this.mapId !== 'tower') {
+      this.cb.onFeed(this.i18n.pick(this._map().radioIntro), 'radio');
+    } else {
+      const introKey =
+        mode === 'inspection' ? 'inspRadioIntro' : mode === 'endless' ? 'radioEndlessIntro' : 'radioIntro';
+      this.cb.onFeed(this.i18n.t(introKey), 'radio');
+    }
     this.cb.onIntercom('');
 
     this._beginDescent();
@@ -399,12 +499,14 @@ export class GameController {
     this.scene3D.setQuarantineLineVisible(false);
     this.scene3D.setDeepHorrorDecals(0);
     this.scene3D.setUV(false);
+    this.scene3D.setThermalVision(false);
     this.scene3D.setMirrorFocus(false);
     this.scene3D.setCctvFocus(false);
     this.scene3D.setInspectZoom(false);
     this.scene3D.setPowerOut(false);
     this.scene3D.setEmergencyRed(false);
-    this.scene3D.setDoorTarget(0.22);
+    this.scene3D.setMapTheme(this.mapId);
+    this.scene3D.setDoorTarget(0.42);
     this.scene3D.setFloorDisplay('50', 'stop');
     this.audio.setDescentRumble(false);
     this.audio.setUVHum(false);
@@ -781,6 +883,9 @@ export class GameController {
     if (active !== this.uvActive) {
       this.audio.playButtonClick(active ? 880 : 620);
     }
+    if (active && this.thermalActive) {
+      this.setThermal(false);
+    }
     this.uvActive = active;
     if (active) {
       this.usedUV = true;
@@ -914,6 +1019,10 @@ export class GameController {
     this.scene3D.setSafeFloorGlow(false);
     this.scene3D.setEmergencyRed(this.cabinPassengers.length >= MAX_CABIN_CAPACITY);
     this.setUV(false);
+    this.setThermal(false);
+    this.steamActive = false;
+    this.steamIntensity = 0;
+    this.scene3D.setSteamBurst(0);
     this.mirrorActive = false;
     this.cctvActive = false;
     this.zoomActive = false;
@@ -1043,6 +1152,18 @@ export class GameController {
       this.scene3D.setStrobeIntensity(1.0);
     }
 
+    // MAP 3 (REACTOR B3): Superheated Steam Burst shrouding hallway — use FLIR Thermal [T]!
+    if (this.mapId === 'reactor') {
+      const steamRoll = (this.floor <= 47 && this.floor >= 45) || this.floor === 27 || Math.random() < 0.72;
+      if (steamRoll) {
+        this.steamActive = true;
+        this.steamIntensity = 0.95;
+        this.scene3D.setSteamBurst(0.95);
+        this.audio.playSteamBurst();
+        this.cb.onToast(this.i18n.t('statusSteamBurst'), 'warning');
+      }
+    }
+
     // Open doors (snappier pacing!)
     this.state = 'DOOR_OPENING';
     this.stateTimer = 0.50;
@@ -1071,6 +1192,8 @@ export class GameController {
     this.guardSaveUsed = false;
     this.scene3D.syncCabinPassengers([]);
     this.uvBattery = 100;
+    this.oxygen = 100;
+    this.scene3D.setToxicHaze(0);
     this.empCharges = this.maxEmpCharges;
     this.morale = Math.min(100, this.morale + 18);
     this.score += offloaded * 150 + 200;
@@ -1580,6 +1703,10 @@ export class GameController {
     if (endingId === 'secret') this.unlockMedal('floor_b1');
     if (endingId === 'cold') this.unlockMedal('cold_heart');
     if (this.mode === 'inspection' && rank === 'S') this.unlockMedal('rank_s_inspect');
+    if (!killedByAnomalyId && endingId !== 'bad') {
+      if (this.mapId === 'hospital') this.unlockMedal('hospital_clear');
+      if (this.mapId === 'reactor') this.unlockMedal('reactor_clear');
+    }
 
     const customReasonKey = this.encounter?.catchReasonKey || null;
     const totalDecisions = this.rescuedTotal + this.blockedTotal + this.abandonedTotal + (killedByAnomalyId ? 1 : 0);
@@ -1616,16 +1743,51 @@ export class GameController {
       this.intercomCooldown = Math.max(0, this.intercomCooldown - clampedDt);
     }
 
-    // Shared Grid Power management (UV drains actively; gentle recharge ONLY while descending!)
+    // Shared Grid Power management (UV & FLIR Thermal drain actively; gentle recharge ONLY while descending!)
     if (this.uvActive) {
       this.uvBattery = Math.max(0, this.uvBattery - clampedDt * 23 * this._diff().powerCost * this.upgPowerMult);
       if (this.uvBattery <= 0) {
         this.setUV(false);
       }
+    } else if (this.thermalActive) {
+      this.uvBattery = Math.max(0, this.uvBattery - clampedDt * 21 * this._diff().powerCost * this.upgPowerMult);
+      if (this.uvBattery <= 0) {
+        this.setThermal(false);
+      }
     } else if (this.state === 'DESCENDING') {
       const techBonus = this.hasPassenger('tech') ? 1.25 : 1.0;
       const regen = ((this.mode === 'inspection' ? 19 : 22) / this.upgPowerMult) * techBonus;
       this.uvBattery = Math.min(100, this.uvBattery + clampedDt * regen);
+    }
+
+    // MAP 2 (HOSPITAL WARD C): Toxic Bio-Spore Oxygen Drain when doors open!
+    if (this.mapId === 'hospital') {
+      if (this.state === 'ENCOUNTER' || this.state === 'DOOR_OPENING') {
+        const modeScale = this.mode === 'inspection' ? 0.58 : 1.0;
+        const rate = (this.encounter?.anomalyType ? 5.6 : 2.5) * modeScale * this._diff().powerCost;
+        this.oxygen = Math.max(0, this.oxygen - clampedDt * rate);
+        this.scene3D.setToxicHaze(Math.max(0, (62 - this.oxygen) / 62));
+        if (this.oxygen < 24) {
+          this.toxicCoughTimer -= clampedDt;
+          if (this.toxicCoughTimer <= 0) {
+            this.toxicCoughTimer = 2.6;
+            this.audio.playToxicCough();
+            this.cb.onToast(this.i18n.t('statusToxicLow'), 'danger');
+          }
+          if (this.oxygen <= 1) {
+            this.morale = Math.max(0, this.morale - clampedDt * 4.5);
+          }
+        }
+      } else if (this.state === 'DESCENDING') {
+        this.oxygen = Math.min(100, this.oxygen + clampedDt * 9);
+        this.scene3D.setToxicHaze(Math.max(0, (62 - this.oxygen) / 62));
+      }
+    }
+
+    // MAP 3 (REACTOR B3): Gradual steam linger during open-door encounters
+    if (this.mapId === 'reactor' && this.steamActive) {
+      this.steamIntensity = Math.max(0.68, this.steamIntensity - clampedDt * 0.04);
+      this.scene3D.setSteamBurst(this.steamIntensity);
     }
 
     // Breaker reset during Power Outage (Tech Passenger cuts reset time in HALF!)
@@ -2031,7 +2193,7 @@ export class GameController {
     }
     const officeMult = this.hasPassenger('office') ? 1.15 : 1.0;
     const basePts = fromPursuer ? 350 : this.mode === 'inspection' ? 300 : 200;
-    this.score += Math.round(basePts * this._getStreakMultiplier() * this._diff().scoreMult * officeMult);
+    this.score += Math.round(basePts * this._getStreakMultiplier() * this._diff().scoreMult * this._map().scoreMult * officeMult);
     this.morale = Math.min(100, this.morale + (this.hasPassenger('nurse') ? 10 : 6));
 
     // Verified REAL VIP Reward!
@@ -2085,7 +2247,7 @@ export class GameController {
       this.blockedTotal += 1;
       this._incrementStreak();
       const basePts = this.mode === 'inspection' ? 350 : 260;
-      this.score += Math.round(basePts * this._getStreakMultiplier() * this._diff().scoreMult);
+      this.score += Math.round(basePts * this._getStreakMultiplier() * this._diff().scoreMult * this._map().scoreMult);
       this.recordDossier(enc.anomalyType, true);
       if (this.mode === 'inspection' && enc.catchReasonKey === 'inspReasonPhoneImpostor' && this.inspCalledRoom) {
         this.unlockMedal('phone_ghost');
@@ -2147,9 +2309,11 @@ export class GameController {
       const activeZ = this.encounter.stalkerRig && this.encounter.victimSafe ? this.encounter.stalkerZ : this.encounter.z;
       distanceMeters = Math.max(0, Number((-activeZ - 1.15).toFixed(1)));
     }
+    const thermalProf = this._getThermalProfile(this.encounter);
     this.cb.onHUDUpdate({
       state: this.state,
       mode: this.mode,
+      mapId: this.mapId,
       difficulty: this.difficulty,
       floor: this.floor,
       rescuedTotal: this.rescuedTotal,
@@ -2160,6 +2324,11 @@ export class GameController {
       streakMult: this._getStreakMultiplier(),
       stressLevel: this.stressLevel,
       morale: this.morale,
+      oxygen: this.oxygen,
+      steamActive: this.steamActive,
+      thermalActive: this.thermalActive,
+      thermalSig: thermalProf.sig,
+      thermalLabel: this.i18n.t(thermalProf.key),
       distanceMeters,
       guardSaveUsed: this.guardSaveUsed,
       cabinPassengers: this.cabinPassengers,

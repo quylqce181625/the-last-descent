@@ -2,7 +2,7 @@ import { ElevatorScene } from './engine/scene.js';
 import { HorrorAudio } from './audio.js';
 import { createI18n } from './i18n.js';
 import { GameController, MAX_CABIN_CAPACITY, writeSaveData } from './game/gameController.js';
-import { ANOMALY_TYPES, ALL_DOSSIER_IDS, MEDALS, LORE_LOGS } from './data/entities.js';
+import { ANOMALY_TYPES, ALL_DOSSIER_IDS, MEDALS, LORE_LOGS, MAPS_CONFIG } from './data/entities.js';
 
 // Bootstrap 3D Scene, Audio, i18n, and GameController
 const canvas = document.getElementById('game-canvas');
@@ -16,6 +16,9 @@ const hudScreen = document.getElementById('hud-screen');
 const endingScreen = document.getElementById('ending-screen');
 const crtOverlay = document.getElementById('crt-overlay');
 const stressVignette = document.getElementById('stress-vignette');
+const bioVignette = document.getElementById('bio-vignette');
+const thermalOverlay = document.getElementById('thermal-overlay');
+const thermalReadout = document.getElementById('thermal-readout');
 const glitchFlash = document.getElementById('glitch-flash');
 const toastContainer = document.getElementById('toast-container');
 
@@ -26,6 +29,9 @@ const hudCabinWeight = document.getElementById('hud-cabin-weight');
 const hudScore = document.getElementById('hud-score');
 const hudStreak = document.getElementById('hud-streak');
 const hudMoraleFill = document.getElementById('hud-morale-fill');
+const hudO2Item = document.getElementById('hud-o2-item');
+const hudO2Fill = document.getElementById('hud-o2-fill');
+const hudO2Pct = document.getElementById('hud-o2-pct');
 const hudDistItem = document.getElementById('hud-dist-item');
 const hudDistVal = document.getElementById('hud-dist-val');
 const crewPerksStrip = document.getElementById('crew-perks-strip');
@@ -56,6 +62,8 @@ const ctrlCloseLabel = document.getElementById('ctrl-close-label');
 const ctrlCloseKey = document.getElementById('ctrl-close-key');
 const ctrlCctv = document.getElementById('ctrl-cctv');
 const ctrlMirror = document.getElementById('ctrl-mirror');
+const ctrlVent = document.getElementById('ctrl-vent');
+const ctrlThermal = document.getElementById('ctrl-thermal');
 const ctrlBreaker = document.getElementById('ctrl-breaker');
 const breakerBarFill = document.getElementById('breaker-bar-fill');
 
@@ -282,6 +290,32 @@ const game = new GameController(scene3D, audio, i18n, {
 
     // Dynamic stress heartbeat vignette pulse around screen edges
     stressVignette.style.opacity = String(Math.min(0.85, (hud.stressLevel || 0) * 0.78));
+
+    // Map 2 (Hospital C) Toxic Bio-Spore Oxygen HUD & Green Vignette
+    const isHospital = hud.mapId === 'hospital';
+    const isReactor = hud.mapId === 'reactor';
+    hudO2Item.classList.toggle('hidden', !isHospital);
+    ctrlVent.classList.toggle('hidden', !isHospital);
+    ctrlThermal.classList.toggle('hidden', !isReactor);
+    if (isHospital) {
+      const o2Val = Math.round(hud.oxygen ?? 100);
+      hudO2Fill.style.width = `${o2Val}%`;
+      hudO2Pct.textContent = `${o2Val}%`;
+      hudO2Fill.style.background = o2Val > 55 ? '#38e58c' : o2Val > 28 ? '#f4a261' : '#ff3848';
+      bioVignette.style.opacity = String(Math.max(0, Math.min(0.88, (65 - o2Val) / 65)));
+      ctrlVent.classList.toggle('urgent', o2Val <= 35);
+    } else {
+      bioVignette.style.opacity = '0';
+    }
+
+    // Map 3 (Reactor B3) Live FLIR Thermal Visor Overlay & Temp Readout
+    const thermalOn = isReactor && Boolean(hud.thermalActive);
+    ctrlThermal.classList.toggle('active', thermalOn);
+    thermalOverlay.classList.toggle('hidden', !thermalOn);
+    if (thermalOn) {
+      thermalReadout.textContent = hud.thermalLabel || '36.8°C';
+      thermalReadout.className = `sig-${hud.thermalSig || 'warm'}`;
+    }
 
     hudMoraleFill.style.width = `${hud.morale}%`;
     hudMoraleFill.style.background =
@@ -588,6 +622,7 @@ function applyLocalization() {
   document.getElementById('setting-lang-btn').textContent = langLabel;
 
   lastManifestKey = '';
+  syncMapSelectorUI();
   renderGuide();
   renderDossier();
   renderMedals();
@@ -938,6 +973,29 @@ document.getElementById('setting-reset-btn').addEventListener('click', () => {
   showToast(i18n.t('resetConfirm'), 'warning');
 });
 
+// Map selector cards (live 3D backdrop switch right behind menu!)
+const mapCards = document.querySelectorAll('.map-card');
+function syncMapSelectorUI() {
+  mapCards.forEach((btn) => {
+    const id = btn.getAttribute('data-map');
+    btn.classList.toggle('active', id === game.mapId);
+    const def = MAPS_CONFIG[id];
+    if (def) {
+      const nEl = btn.querySelector('.map-name');
+      const tEl = btn.querySelector('.map-tag');
+      if (nEl) nEl.textContent = i18n.pick(def.name);
+      if (tEl) tEl.textContent = i18n.pick(def.shortTag);
+    }
+  });
+}
+mapCards.forEach((btn) => {
+  btn.addEventListener('click', () => {
+    game.setMap(btn.getAttribute('data-map'));
+    syncMapSelectorUI();
+  });
+});
+syncMapSelectorUI();
+
 // Difficulty selector pills
 const diffPills = document.querySelectorAll('.diff-pill');
 function syncDifficultyUI() {
@@ -962,6 +1020,8 @@ ctrlZoom.addEventListener('click', () => game.toggleInspectZoom());
 ctrlIntercom.addEventListener('click', () => game.triggerIntercom());
 ctrlCctv.addEventListener('click', () => game.toggleCctv());
 ctrlMirror.addEventListener('click', () => game.toggleMirror());
+ctrlVent.addEventListener('click', () => game.triggerVentPurge());
+ctrlThermal.addEventListener('click', () => game.toggleThermal());
 
 // Inspection Screening Buttons
 inspAskIdBtn.addEventListener('click', () => game.askInspectionQuestion('id'));
@@ -1034,6 +1094,10 @@ window.addEventListener('keydown', (e) => {
     if (!e.repeat) game.toggleMirror();
   } else if (e.code === 'KeyC') {
     if (!e.repeat) game.toggleCctv();
+  } else if (e.code === 'KeyX') {
+    if (!e.repeat) game.triggerVentPurge();
+  } else if (e.code === 'KeyT') {
+    if (!e.repeat) game.toggleThermal();
   } else if (e.code === 'KeyM') {
     if (!e.repeat) toggleMuteAudio();
   } else if (e.code === 'KeyR') {
@@ -1063,6 +1127,11 @@ if (paramLang === 'vi' || paramLang === 'en') {
   i18n.setLang(paramLang);
   game.save.lang = paramLang;
   applyLocalization();
+}
+const paramMap = urlParams.get('map');
+if (paramMap && MAPS_CONFIG[paramMap]) {
+  game.setMap(paramMap);
+  syncMapSelectorUI();
 }
 const paramMode = urlParams.get('mode');
 if (paramMode === 'story' || paramMode === 'inspection' || paramMode === 'endless') {

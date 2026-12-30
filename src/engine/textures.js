@@ -831,3 +831,263 @@ export function createBackFaceTexture() {
   tex.colorSpace = THREE.SRGBColorSpace;
   return tex;
 }
+
+// ==================== MAP 2: QUARANTINE HOSPITAL WARD C TEXTURES ====================
+export function createHospitalWallTexture() {
+  const canvas = createCanvas(512, 512);
+  const ctx = canvas.getContext('2d');
+
+  // Sterile pale surgical blue-white ceramic upper tiles
+  ctx.fillStyle = '#89a7aa';
+  ctx.fillRect(0, 0, 512, 310);
+
+  ctx.strokeStyle = 'rgba(20, 42, 46, 0.28)';
+  ctx.lineWidth = 2;
+  for (let y = 0; y < 310; y += 62) {
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(512, y); ctx.stroke();
+  }
+  for (let x = 0; x < 512; x += 64) {
+    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 310); ctx.stroke();
+  }
+
+  // Quarantine teal & biohazard yellow waist stripe
+  ctx.fillStyle = '#18595f';
+  ctx.fillRect(0, 310, 512, 26);
+  ctx.fillStyle = '#c8a628';
+  ctx.fillRect(0, 336, 512, 10);
+
+  // Lower sterile hospital green-teal wainscoting
+  ctx.fillStyle = '#2d5154';
+  ctx.fillRect(0, 346, 512, 144);
+  ctx.fillStyle = '#182b2e';
+  ctx.fillRect(0, 490, 512, 22);
+
+  // Grime, disinfectant streaks & dark bio-smudges
+  for (let i = 0; i < 24; i++) {
+    const x = Math.random() * 512;
+    const h = 50 + Math.random() * 210;
+    const grad = ctx.createLinearGradient(x, 0, x, h);
+    grad.addColorStop(0, 'rgba(12, 36, 32, 0.35)');
+    grad.addColorStop(1, 'rgba(12, 36, 32, 0)');
+    ctx.fillStyle = grad;
+    ctx.fillRect(x, 0, 10 + Math.random() * 22, h);
+  }
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.ClampToEdgeWrapping;
+  tex.repeat.set(5, 1);
+  return tex;
+}
+
+export function createHospitalFloorTexture() {
+  const canvas = createCanvas(512, 512);
+  const ctx = canvas.getContext('2d');
+
+  // Glossy sterile checkered clinic linoleum tiles
+  const sz = 64;
+  for (let y = 0; y < 512; y += sz) {
+    for (let x = 0; x < 512; x += sz) {
+      const alt = ((x / sz) + (y / sz)) % 2 === 0;
+      ctx.fillStyle = alt ? '#4e6c6e' : '#3d5659';
+      ctx.fillRect(x, y, sz, sz);
+      ctx.strokeStyle = 'rgba(12, 28, 30, 0.45)';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(x + 1, y + 1, sz - 2, sz - 2);
+    }
+  }
+  ctx.fillStyle = 'rgba(56, 229, 140, 0.25)';
+  ctx.fillRect(244, 0, 24, 512);
+
+  for (let i = 0; i < 40; i++) {
+    const x = Math.random() * 512;
+    const y = Math.random() * 512;
+    const r = 10 + Math.random() * 38;
+    const g = ctx.createRadialGradient(x, y, 2, x, y, r);
+    g.addColorStop(0, 'rgba(8, 22, 20, 0.35)');
+    g.addColorStop(1, 'rgba(8, 22, 20, 0)');
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+  }
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(2, 9);
+  return tex;
+}
+
+export function createHospitalCeilingTexture() {
+  const canvas = createCanvas(512, 512);
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#334447';
+  ctx.fillRect(0, 0, 512, 512);
+  ctx.strokeStyle = '#1b282b';
+  ctx.lineWidth = 6;
+  for (let i = 0; i <= 512; i += 128) {
+    ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, 512); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(0, i); ctx.lineTo(512, i); ctx.stroke();
+  }
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(2, 7);
+  return tex;
+}
+
+export function createHospitalSignTexture() {
+  const canvas = createCanvas(256, 96);
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#071c22';
+  ctx.fillRect(0, 0, 256, 96);
+  ctx.strokeStyle = '#2ad4ff';
+  ctx.lineWidth = 5;
+  ctx.strokeRect(4, 4, 248, 88);
+  ctx.fillStyle = '#5ee6ff';
+  ctx.shadowColor = '#2ad4ff';
+  ctx.shadowBlur = 14;
+  ctx.font = 'bold 30px monospace';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('WARD C', 128, 36);
+  ctx.fillStyle = '#52ffa8';
+  ctx.font = 'bold 18px monospace';
+  ctx.fillText('BIO QUARANTINE', 128, 68);
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+// ==================== MAP 3: SUB-BASEMENT REACTOR B3 TEXTURES ====================
+export function createReactorWallTexture() {
+  const canvas = createCanvas(512, 512);
+  const ctx = canvas.getContext('2d');
+
+  // Heavy riveted industrial rust-iron bulkhead plates
+  ctx.fillStyle = '#3d2c22';
+  ctx.fillRect(0, 0, 512, 512);
+
+  ctx.strokeStyle = '#1b120d';
+  ctx.lineWidth = 6;
+  for (let y = 0; y <= 512; y += 128) {
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(512, y); ctx.stroke();
+  }
+  for (let x = 0; x <= 512; x += 128) {
+    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 512); ctx.stroke();
+  }
+
+  ctx.fillStyle = '#594234';
+  for (let y = 16; y < 512; y += 128) {
+    for (let x = 16; x < 512; x += 128) {
+      [[x, y], [x + 96, y], [x, y + 96], [x + 96, y + 96]].forEach(([rx, ry]) => {
+        ctx.beginPath(); ctx.arc(rx, ry, 4, 0, Math.PI * 2); ctx.fill();
+      });
+    }
+  }
+
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(0, 324, 512, 42);
+  ctx.clip();
+  ctx.fillStyle = '#1a1510';
+  ctx.fillRect(0, 324, 512, 42);
+  ctx.fillStyle = '#c8801e';
+  for (let x = -48; x < 560; x += 44) {
+    ctx.beginPath();
+    ctx.moveTo(x, 366); ctx.lineTo(x + 22, 366);
+    ctx.lineTo(x + 44, 324); ctx.lineTo(x + 22, 324);
+    ctx.closePath(); ctx.fill();
+  }
+  ctx.restore();
+
+  for (let i = 0; i < 36; i++) {
+    const x = Math.random() * 512;
+    const h = 80 + Math.random() * 280;
+    const g = ctx.createLinearGradient(x, 0, x, h);
+    g.addColorStop(0, 'rgba(20, 10, 6, 0.5)');
+    g.addColorStop(1, 'rgba(20, 10, 6, 0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(x, 0, 10 + Math.random() * 26, h);
+  }
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.ClampToEdgeWrapping;
+  tex.repeat.set(5, 1);
+  return tex;
+}
+
+export function createReactorFloorTexture() {
+  const canvas = createCanvas(512, 512);
+  const ctx = canvas.getContext('2d');
+
+  ctx.fillStyle = '#25211e';
+  ctx.fillRect(0, 0, 512, 512);
+
+  ctx.strokeStyle = '#3b332c';
+  ctx.lineWidth = 3;
+  for (let y = 0; y < 512; y += 32) {
+    for (let x = 0; x < 512; x += 32) {
+      ctx.beginPath();
+      ctx.moveTo(x + 6, y + 16); ctx.lineTo(x + 16, y + 6);
+      ctx.lineTo(x + 26, y + 16); ctx.lineTo(x + 16, y + 26);
+      ctx.closePath(); ctx.stroke();
+    }
+  }
+  ctx.fillStyle = 'rgba(244, 146, 52, 0.35)';
+  ctx.fillRect(28, 0, 12, 512);
+  ctx.fillRect(472, 0, 12, 512);
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(2, 9);
+  return tex;
+}
+
+export function createReactorCeilingTexture() {
+  const canvas = createCanvas(512, 512);
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#1b1613';
+  ctx.fillRect(0, 0, 512, 512);
+  ctx.strokeStyle = '#34261c';
+  ctx.lineWidth = 10;
+  for (let i = 0; i <= 512; i += 128) {
+    ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, 512); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(0, i); ctx.lineTo(512, i); ctx.stroke();
+  }
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(2, 7);
+  return tex;
+}
+
+export function createReactorSignTexture() {
+  const canvas = createCanvas(256, 96);
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#241106';
+  ctx.fillRect(0, 0, 256, 96);
+  ctx.strokeStyle = '#ff8c24';
+  ctx.lineWidth = 5;
+  ctx.strokeRect(4, 4, 248, 88);
+  ctx.fillStyle = '#ffb347';
+  ctx.shadowColor = '#ff6a00';
+  ctx.shadowBlur = 16;
+  ctx.font = 'bold 30px monospace';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('SECTOR B3', 128, 36);
+  ctx.fillStyle = '#ff5940';
+  ctx.font = 'bold 17px monospace';
+  ctx.fillText('REACTOR CORE', 128, 68);
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}

@@ -56,6 +56,16 @@
   <div id="crt-overlay" class="crt-active"></div>
   <!-- Dynamic Stress/Danger Crimson Edge Pulse -->
   <div id="stress-vignette"></div>
+  <!-- Hospital Ward C Toxic Bio-Spore Vignette -->
+  <div id="bio-vignette"></div>
+  <!-- Reactor B3 FLIR Thermal Infrared Reticle HUD -->
+  <div id="thermal-overlay" class="thermal-overlay hidden">
+    <div class="thermal-hud-badge">
+      <span class="thermal-rec">● FLIR IR</span>
+      <strong id="thermal-readout">36.8°C</strong>
+    </div>
+    <div class="thermal-crosshair"></div>
+  </div>
   <!-- Brief Chromatic Glitch Flash on Horror Spikes -->
   <div id="glitch-flash"></div>
 
@@ -73,6 +83,28 @@
       <div class="menu-eyebrow" data-i18n="gameSubtitle">TẦNG 50 → TẦNG TRỆT • GIAO THỨC KHẨN CẤP</div>
       <h1 class="menu-title" data-i18n="gameTitle">CHUYẾN THANG CUỐI</h1>
       <p class="menu-tagline" data-i18n="tagline">Đón người sống sót. Ngăn dị thường. Sống sót xuống tầng trệt.</p>
+
+      <!-- 3D Map & Mechanic Selector -->
+      <div class="map-selector-wrap">
+        <div class="map-selector-label" data-i18n="mapSelectLabel">CHỌN BẢN ĐỒ &amp; CƠ CHẾ:</div>
+        <div class="map-selector" id="map-selector">
+          <button class="map-card active" data-map="tower">
+            <span class="map-icon">🏢</span>
+            <strong class="map-name" data-map-name="tower">Tháp Chung Cư #04</strong>
+            <span class="map-tag" data-map-tag="tower">Cổ điển • x1.0</span>
+          </button>
+          <button class="map-card map-card-hospital" data-map="hospital">
+            <span class="map-icon">🏥</span>
+            <strong class="map-name" data-map-name="hospital">Bệnh Viện Khu C</strong>
+            <span class="map-tag" data-map-tag="hospital">☣ Xả Khí [X] • x1.25</span>
+          </button>
+          <button class="map-card map-card-reactor" data-map="reactor">
+            <span class="map-icon">☢</span>
+            <strong class="map-name" data-map-name="reactor">Hầm Lò Phản Ứng B3</strong>
+            <span class="map-tag" data-map-tag="reactor">🌡 Nhiệt FLIR [T] • x1.40</span>
+          </button>
+        </div>
+      </div>
 
       <!-- Difficulty Selector -->
       <div class="diff-selector" id="diff-selector">
@@ -146,6 +178,13 @@
           <div class="tel-item morale-item">
             <span class="tiny-label" data-i18n="moraleLabel">TINH THẦN</span>
             <div class="mini-bar"><div id="hud-morale-fill" class="mini-bar-fill"></div></div>
+          </div>
+          <div id="hud-o2-item" class="tel-item o2-item hidden">
+            <span class="tiny-label" data-i18n="o2Label">OXY LỌC</span>
+            <div class="o2-row">
+              <div class="mini-bar"><div id="hud-o2-fill" class="mini-bar-fill"></div></div>
+              <span id="hud-o2-pct" class="o2-pct">100%</span>
+            </div>
           </div>
           <div id="hud-dist-item" class="tel-item dist-item hidden">
             <span class="tiny-label" data-i18n="distLabel">KHOẢNG CÁCH</span>
@@ -320,6 +359,26 @@
             <kbd>G</kbd>
           </div>
           <div class="ctrl-sub">3D CAM</div>
+        </button>
+
+        <!-- Map 2 (Hospital C) Signature Tool: Bio-Purge Vent [X] -->
+        <button id="ctrl-vent" class="ctrl-btn ctrl-vent hidden" title="Bio-Vent Purge [X]">
+          <div class="ctrl-top">
+            <span class="ctrl-icon">☣</span>
+            <span data-i18n="btnVent">XẢ KHÍ</span>
+            <kbd>X</kbd>
+          </div>
+          <div class="ctrl-sub">+45% O₂ (-12%)</div>
+        </button>
+
+        <!-- Map 3 (Reactor B3) Signature Tool: FLIR Thermal Visor [T] -->
+        <button id="ctrl-thermal" class="ctrl-btn ctrl-thermal hidden" title="FLIR Thermal Visor [T]">
+          <div class="ctrl-top">
+            <span class="ctrl-icon">🌡</span>
+            <span data-i18n="btnThermal">NHIỆT FLIR</span>
+            <kbd>T</kbd>
+          </div>
+          <div class="ctrl-sub">INFRARED</div>
         </button>
 
         <button id="ctrl-breaker" class="ctrl-btn ctrl-breaker hidden" title="Hold to Reset Breaker [R]">

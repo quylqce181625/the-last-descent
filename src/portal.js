@@ -92,16 +92,16 @@ const PORTAL_STRINGS = {
           desc: 'Vũ khí cứu thua khẩn cấp đẩy lùi & làm choáng quái vật đang lao tới hoặc đang cạy cửa thép.'
         },
         {
-          icon: '💓',
-          key: '1 - 4',
-          title: 'Thẩm Vấn, Sóng ECG & Đánh Dấu Hồ Sơ',
-          desc: 'Trong Chế Độ Kiểm Duyệt (không đếm giờ): bấm dòng thẻ để đánh dấu [!], soi Hạn thẻ (12/2026), đo ECG & gọi phòng [4].'
+          icon: '☣',
+          key: 'X',
+          title: 'Bệnh Viện Khu C — Xả Khí Lọc O₂',
+          desc: 'Bào tử độc rò rỉ khi mở cửa khiến O₂ tụt dần. Bấm [X] (-12% Điện) xả khí khẩn cấp — coi chừng kích động Kẻ Săn Âm Thanh!'
         },
         {
-          icon: '🛡️',
-          key: 'CREW',
-          title: 'Kỹ Năng Đồng Hành Người Sống Sót',
-          desc: 'Cứu Bảo vệ (chặn 1 đòn tử thần), Kỹ sư (sửa điện x2), Y tá (giữ tinh thần) & Phóng viên (mách manh mối)!'
+          icon: '🌡',
+          key: 'T',
+          title: 'Hầm Lò B3 — Camera Nhiệt FLIR',
+          desc: 'Nhìn xuyên hơi nóng dày đặc: Người thật 36.8°C vàng ấm, Quái lạnh băng tím xanh 13.9°C hoặc sốt đỏ rực 44.6°C!'
         }
       ],
       'shinobi-wuthering-3d': [
@@ -230,16 +230,16 @@ const PORTAL_STRINGS = {
           desc: 'Clutch emergency blast knocking back charging threats and severing Door Pry claws.'
         },
         {
-          icon: '💓',
-          key: '1 - 4',
-          title: 'Interrogation, ECG & Suspicion Flags',
-          desc: 'In timer-free Inspection Mode: click rows to flag [!], verify expiry (12/2026), scan ECG & phone rooms [4].'
+          icon: '☣',
+          key: 'X',
+          title: 'Hospital Ward C — Bio-Vent Purge',
+          desc: 'Toxic spores drain O₂ while doors stay open. Press [X] (-12% Power) to purge cabin air — careful around Sound Hunters!'
         },
         {
-          icon: '🛡️',
-          key: 'CREW',
-          title: 'Rescued Survivor Crew Perks',
-          desc: 'Guards block 1 fatal breach, Techs double breaker speed, Nurses halve morale loss, and Reporters whisper clues!'
+          icon: '🌡',
+          key: 'T',
+          title: 'Reactor B3 — FLIR Thermal Visor',
+          desc: 'Pierces thick reactor steam: Real humans glow 36.8°C amber, anomalies read ice-cold 13.9°C violet or 44.6°C crimson!'
         }
       ],
       'shinobi-wuthering-3d': [
@@ -437,7 +437,7 @@ function renderSyncedStats() {
     const medalsCount = (save.medals || []).length;
     const logsCount = (save.loreLogs || []).length;
     const totalCollected = endings + dossierCount + medalsCount + logsCount;
-    const totalPossible = 5 + 18 + 8 + 6;
+    const totalPossible = 5 + 18 + 10 + 6;
     pct = Math.min(100, Math.round((totalCollected / totalPossible) * 100));
     fillColor = 'var(--red)';
     progressLabel.textContent = t('statProgressDescent');
@@ -446,7 +446,7 @@ function renderSyncedStats() {
       { label: t('statDossier'), val: `${dossierCount} / 18`, cls: '' },
       { label: t('statRank'), val: save.bestInspectionRank || '-', cls: 'accent-amber' },
       { label: t('statEndless'), val: String(save.bestEndlessScore || 0), cls: '' },
-      { label: t('statMedals'), val: `${medalsCount}/8 • ${logsCount}/6`, cls: 'accent-green' }
+      { label: t('statMedals'), val: `${medalsCount}/10 • ${logsCount}/6`, cls: 'accent-green' }
     ];
   }
 

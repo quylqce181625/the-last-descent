@@ -809,4 +809,94 @@ export class HorrorAudio {
     osc.start(now);
     osc.stop(now + 0.4);
   }
+
+  playVentPurge() {
+    if (!this.initialized || !this.noiseBuffer) return;
+    const now = this.ctx.currentTime;
+    // Loud pressurized Hospital Bio-Purge Fan blast!
+    const src = this.ctx.createBufferSource();
+    src.buffer = this.noiseBuffer;
+    const filter = this.ctx.createBiquadFilter();
+    filter.type = 'bandpass';
+    filter.frequency.setValueAtTime(1400, now);
+    filter.frequency.exponentialRampToValueAtTime(340, now + 0.95);
+    filter.Q.value = 1.8;
+    const g = this.ctx.createGain();
+    g.gain.setValueAtTime(0.01, now);
+    g.gain.linearRampToValueAtTime(0.38, now + 0.09);
+    g.gain.exponentialRampToValueAtTime(0.002, now + 1.05);
+    src.connect(filter);
+    filter.connect(g);
+    g.connect(this.master);
+    src.start(now);
+    src.stop(now + 1.1);
+
+    // Turbine spin-down chime
+    const osc = this.ctx.createOscillator();
+    const og = this.ctx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(520, now);
+    osc.frequency.exponentialRampToValueAtTime(140, now + 0.85);
+    og.gain.setValueAtTime(0.11, now);
+    og.gain.exponentialRampToValueAtTime(0.001, now + 0.9);
+    osc.connect(og);
+    og.connect(this.master);
+    osc.start(now);
+    osc.stop(now + 0.92);
+  }
+
+  playToxicCough() {
+    if (!this.initialized || !this.noiseBuffer) return;
+    const now = this.ctx.currentTime;
+    // Tense low suffocation / alarm pulse when O2 is low
+    const osc = this.ctx.createOscillator();
+    const g = this.ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(160, now);
+    osc.frequency.exponentialRampToValueAtTime(75, now + 0.28);
+    g.gain.setValueAtTime(0.16, now);
+    g.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+    osc.connect(g);
+    g.connect(this.master);
+    osc.start(now);
+    osc.stop(now + 0.34);
+  }
+
+  playThermalToggle(active = true) {
+    if (!this.initialized) return;
+    const now = this.ctx.currentTime;
+    // Crisp electronic FLIR thermal optics boot/shutdown chirp
+    const osc = this.ctx.createOscillator();
+    const g = this.ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(active ? 540 : 1080, now);
+    osc.frequency.exponentialRampToValueAtTime(active ? 1320 : 420, now + 0.14);
+    g.gain.setValueAtTime(0.14, now);
+    g.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+    osc.connect(g);
+    g.connect(this.master);
+    osc.start(now);
+    osc.stop(now + 0.2);
+  }
+
+  playSteamBurst() {
+    if (!this.initialized || !this.noiseBuffer) return;
+    const now = this.ctx.currentTime;
+    // High-pressure superheated Reactor B3 pipe steam burst!
+    const src = this.ctx.createBufferSource();
+    src.buffer = this.noiseBuffer;
+    const f = this.ctx.createBiquadFilter();
+    f.type = 'highpass';
+    f.frequency.setValueAtTime(1850, now);
+    f.frequency.linearRampToValueAtTime(920, now + 0.9);
+    const g = this.ctx.createGain();
+    g.gain.setValueAtTime(0.01, now);
+    g.gain.linearRampToValueAtTime(0.26, now + 0.12);
+    g.gain.exponentialRampToValueAtTime(0.002, now + 1.05);
+    src.connect(f);
+    f.connect(g);
+    g.connect(this.master);
+    src.start(now);
+    src.stop(now + 1.1);
+  }
 }

@@ -271,7 +271,18 @@ export const STRINGS = {
     inspAlreadyChecked: 'Đã kiểm tra mục này — không tốn thêm điện!',
     crewGuardUsed: 'Khiên đã dùng',
     toastMuted: '🔇 Đã tắt âm thanh [M]',
-    toastUnmuted: '🔊 Đã bật lại âm thanh [M]'
+    toastUnmuted: '🔊 Đã bật lại âm thanh [M]',
+    mapSelectLabel: 'CHỌN BẢN ĐỒ & CƠ CHẾ:',
+    o2Label: 'OXY LỌC',
+    btnVent: 'XẢ KHÍ',
+    btnThermal: 'NHIỆT FLIR',
+    statusToxicLow: '☣ CẢNH BÁO O₂ THẤP! BẤM [X] XẢ KHÍ LỌC KHẨN CẤP!',
+    toastVentPurged: '☣ ĐÃ XẢ KHÍ LỌC THÀNH CÔNG! (+45% O₂)',
+    statusSteamBurst: '☢ XÌ HƠI NÓNG LÒ PHẢN ỨNG! BẬT CAMERA NHIỆT [T] ĐỂ NHÌN XUYÊN HƠI!',
+    thermalWarm: '36.8°C • THÂN NHIỆT ỔN ĐỊNH',
+    thermalCold: '13.9°C • LẠNH BẤT THƯỜNG!',
+    thermalOverheat: '44.6°C • QUÁ NHIỆT DỊ THƯỜNG!',
+    thermalNoTarget: 'CHỜ MỤC TIÊU...'
   },
 
   en: {
@@ -537,7 +548,18 @@ export const STRINGS = {
     inspAlreadyChecked: 'Already checked — zero power spent!',
     crewGuardUsed: 'Flare Used',
     toastMuted: '🔇 Audio Muted [M]',
-    toastUnmuted: '🔊 Audio Unmuted [M]'
+    toastUnmuted: '🔊 Audio Unmuted [M]',
+    mapSelectLabel: 'SELECT MAP & MECHANIC:',
+    o2Label: 'OXYGEN',
+    btnVent: 'BIO PURGE',
+    btnThermal: 'FLIR SCAN',
+    statusToxicLow: '☣ LOW OXYGEN! PRESS [X] TO PURGE TOXIC SPORES!',
+    toastVentPurged: '☣ CABIN BIO-VENT PURGED! (+45% O₂)',
+    statusSteamBurst: '☢ REACTOR STEAM BURST! TOGGLE FLIR THERMAL [T] TO SEE THROUGH!',
+    thermalWarm: '36.8°C • NORMAL HUMAN HEAT',
+    thermalCold: '13.9°C • DEAD-COLD ANOMALY!',
+    thermalOverheat: '44.6°C • FEVER SPIKE ANOMALY!',
+    thermalNoTarget: 'SCANNING CORRIDOR...'
   }
 };
 

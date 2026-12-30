@@ -7,11 +7,11 @@ export const GAMES_CATALOG = [
     playable: true,
     featured: true,
     appendLang: true,
-    version: 'v2.2',
+    version: 'v3.0 • 3 MAPS',
     engine: 'Three.js WebGL • Web Audio',
     launchUrl: './play.html',
     category: ['playable', 'horror'],
-    badge: { vi: '● CHƠI NGAY • KINH DỊ 3D', en: '● PLAYABLE • 3D HORROR' },
+    badge: { vi: '● CẬP NHẬT v3.0 • 3 BẢN ĐỒ', en: '● v3.0 UPDATE • 3 MAPS' },
     badgeTone: 'red',
     cover: './art-last-descent.png',
     accent: '#e63946',
@@ -20,49 +20,61 @@ export const GAMES_CATALOG = [
       en: 'THE LAST DESCENT'
     },
     subtitle: {
-      vi: 'Kinh dị 3D góc nhìn thứ nhất • 18 Thực thể • 5 Kết thúc • VI/EN',
-      en: '3D First-Person Horror • 18 Anomalies • 5 Endings • VI/EN'
+      vi: '3 Bản đồ 3D • Cơ chế Xả Khí & Camera Nhiệt FLIR • 18 Thực thể • VI/EN',
+      en: '3 3D Maps • Bio-Purge & FLIR Thermal • 18 Anomalies • VI/EN'
     },
     desc: {
-      vi: 'Vận hành chiếc thang máy cuối cùng từ Tầng 50 xuống Tầng Trệt trong tòa tháp bị phong tỏa. Soi Gương 3D, Camera Nhìn Đêm phía sau, Đèn UV, Sóng tim ECG & chặn đứng 18 thực thể dị thường!',
-      en: 'Operate the last working elevator from Floor 50 down to the lobby during a lockdown. Inspect via 3D Mirror, Rear Night-Vision CCTV, UV Lamp, live ECG & stop 18 anomalies!'
+      vi: 'Vận hành thang máy sinh tồn qua 3 bản đồ 3D riêng biệt: Tháp Chung Cư #04, Bệnh Viện Khu C (☣ Độc tố O₂ & Xả Khí [X]) và Hầm Lò Phản Ứng B3 (🌡 Hơi nóng & Camera Nhiệt FLIR [T]) cùng 18 thực thể dị thường!',
+      en: 'Survive 3 distinct 3D maps: Tower Block #04, Hospital Ward C (☣ Toxic O₂ & Vent Purge [X]), and Reactor Core B3 (🌡 Steam Bursts & FLIR Thermal [T]) against 18 anomalies!'
     },
     tags: {
-      vi: ['Kinh dị 3D', 'Thang máy', 'Kiểm duyệt', 'Three.js'],
-      en: ['3D Horror', 'Elevator', 'Inspection', 'Three.js']
+      vi: ['Kinh dị 3D', '3 Bản đồ', 'Camera Nhiệt', 'Xả Khí O₂'],
+      en: ['3D Horror', '3 Maps', 'FLIR Thermal', 'Bio-Purge']
     },
     features: {
       vi: [
-        '3 chế độ chơi trọn vẹn: Cốt Truyện 50 Tầng, Kiểm Duyệt An Ninh (không đếm giờ) và Vô Tận 99 Tầng.',
-        '18 thực thể dị thường riêng biệt kèm Sổ Tay, 8 Danh Hiệu và 6 Băng Ghi Âm cốt truyện.',
-        'Hệ thống soi 3D thời gian thực: Gương cabin [G], Camera nhìn đêm phía sau [C], Đèn UV [F], Soi gần [V] và Xung Điện [Q].',
-        'Kỹ năng đồng hành người sống sót (Crew Perks), đánh dấu hồ sơ nghi vấn [!] và 5 Kết thúc (gồm Tầng hầm B1 bí mật).'
+        '3 bản đồ 3D tách biệt hoàn toàn: Tháp Chung Cư #04, Bệnh Viện Cách Ly Khu C (x1.25 điểm) và Hầm Lò Phản Ứng B3 (x1.40 điểm).',
+        'Cơ chế mới tại Bệnh Viện C: Bào tử độc giảm O₂ khi mở cửa — bấm [X] Xả Khí Lọc kịp lúc (nhưng coi chừng kích động Kẻ Săn Âm Thanh!).',
+        'Cơ chế mới tại Hầm Lò B3: Hơi nước dày đặc che tầm nhìn — bật Camera Nhiệt FLIR [T] để nhìn xuyên hơi nước và đo thân nhiệt thực thể!',
+        'Đủ 3 chế độ chơi (Cốt Truyện 50T, Kiểm Duyệt An Ninh, Vô Tận 99T), 18 Thực thể, 10 Danh Hiệu, 6 Băng Ghi Âm & 5 Kết thúc.'
       ],
       en: [
-        '3 complete game modes: 50-Floor Story Reflex, timer-free Security Inspection, and 99-Floor Endless Abyss.',
-        '18 unique anomalies tracked in a persistent Entity Dossier, 8 Medals, and 6 Incident Lore Tapes.',
-        'Real-time 3D tools: Live Cabin Mirror [G], Rear Night-Vision CCTV [C], UV Lamp [F], Zoom [V], and Door EMP [Q].',
-        'Rescued Survivor Crew Perks, clickable clipboard suspicion markers [!], and 5 Endings including Secret Floor B1.'
+        '3 visually & mechanically distinct 3D maps: Tower Block #04, Quarantine Hospital Ward C (1.25x score), and Reactor Core B3 (1.40x score).',
+        'New Hospital Ward C mechanic: Toxic spores drain O₂ whenever doors open — trigger Bio-Purge [X] (careful: loud suction enrages Sound Hunters!).',
+        'New Reactor B3 mechanic: Pressurized steam shrouds visibility — toggle live 3D FLIR Thermal Visor [T] to pierce steam and read body heat signatures!',
+        'All 3 modes (50F Story, timer-free Inspection, 99F Endless), 18 Anomalies, 10 Medals, 6 Lore Tapes, and 5 Endings.'
       ]
     },
     quickModes: [
       {
         id: 'last-descent-story',
-        url: './play.html?mode=story',
+        url: './play.html?mode=story&map=tower',
         icon: '🏢',
-        label: { vi: 'Cốt Truyện 50T', en: 'Story (50F)' }
+        label: { vi: 'Tháp #04', en: 'Tower #04' }
+      },
+      {
+        id: 'last-descent-hospital',
+        url: './play.html?mode=story&map=hospital',
+        icon: '🏥',
+        label: { vi: 'Bệnh Viện C', en: 'Hospital C' }
+      },
+      {
+        id: 'last-descent-reactor',
+        url: './play.html?mode=story&map=reactor',
+        icon: '☢',
+        label: { vi: 'Hầm Lò B3', en: 'Reactor B3' }
       },
       {
         id: 'last-descent-inspection',
-        url: './play.html?mode=inspection',
+        url: './play.html?mode=inspection&map=tower',
         icon: '📋',
         label: { vi: 'Kiểm Duyệt', en: 'Inspection' }
       },
       {
         id: 'last-descent-endless',
-        url: './play.html?mode=endless',
+        url: './play.html?mode=endless&map=tower',
         icon: '♾',
-        label: { vi: 'Vô Tận 99T', en: 'Endless (99F)' }
+        label: { vi: 'Vô Tận 99T', en: 'Endless' }
       }
     ],
     controls: {
@@ -70,25 +82,25 @@ export const GAMES_CATALOG = [
         ['SPACE / D', 'Đóng cửa / Từ chối / Phanh'],
         ['A', 'Cho vào (Kiểm duyệt)'],
         ['F', 'Đèn UV soi ký sinh'],
-        ['G', 'Soi Gương 3D'],
-        ['C', 'Camera Nhìn Đêm phía sau'],
-        ['V / RMB', 'Soi gần'],
+        ['G / C', 'Gương 3D / Cam Nhìn Đêm'],
+        ['X', '☣ Xả Khí Lọc O₂ (Bệnh Viện C)'],
+        ['T', '🌡 Camera Nhiệt FLIR (Hầm Lò B3)'],
         ['Q', 'Xung Điện Cửa (EMP)'],
         ['1 - 4', 'Thẩm vấn / ECG / Gọi phòng'],
-        ['R', 'Sửa cầu dao điện'],
-        ['B / M', 'Sổ Tay / Tắt-Bật tiếng']
+        ['V / RMB', 'Soi gần'],
+        ['R / B / M', 'Sửa điện / Sổ Tay / Tắt tiếng']
       ],
       en: [
         ['SPACE / D', 'Close / Deny / Brake'],
         ['A', 'Admit (Inspection)'],
         ['F', 'UV Lamp'],
-        ['G', '3D Mirror'],
-        ['C', 'Rear Night-Vision CCTV'],
-        ['V / RMB', 'Zoom In'],
+        ['G / C', '3D Mirror / Rear CCTV'],
+        ['X', '☣ Bio-Purge O₂ (Hospital C)'],
+        ['T', '🌡 FLIR Thermal (Reactor B3)'],
         ['Q', 'Door EMP Shock'],
         ['1 - 4', 'Ask / ECG / Call Room'],
-        ['R', 'Reset Breaker'],
-        ['B / M', 'Dossier / Mute Audio']
+        ['V / RMB', 'Zoom In'],
+        ['R / B / M', 'Breaker / Dossier / Mute']
       ]
     }
   },

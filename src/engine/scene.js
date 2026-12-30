@@ -12,7 +12,15 @@ import {
   createQuarantineStripeTexture,
   createHorrorScratchTexture,
   createWallFloorSignTexture,
-  createCCTVOverlayTexture
+  createCCTVOverlayTexture,
+  createHospitalWallTexture,
+  createHospitalFloorTexture,
+  createHospitalCeilingTexture,
+  createHospitalSignTexture,
+  createReactorWallTexture,
+  createReactorFloorTexture,
+  createReactorCeilingTexture,
+  createReactorSignTexture
 } from './textures.js';
 
 export const LAYER_SHARED = 0;
@@ -94,7 +102,8 @@ export class ElevatorScene {
     this.doorTarget = 0;
     this.doorJamJitter = 0;
 
-    // Lighting / power / UV / EMP state
+    // Lighting / power / UV / EMP / Map-specific environmental states
+    this.mapId = 'tower'; // 'tower' | 'hospital' | 'reactor'
     this.powerOut = false;
     this.emergencyRed = false;
     this.uvOn = false;
@@ -105,6 +114,13 @@ export class ElevatorScene {
     this.empFlashTimer = 0;
     this.doorLedColor = 0xf4a261;
     this.darknessLevel = 1.0; // Scales with difficulty (Normal/Hard/Nightmare)
+    this.baseFogDensity = 0.135;
+    this.steamIntensity = 0;  // Reactor B3 superheated steam burst (0..1)
+    this.toxicLevel = 0;      // Hospital C bio-spore cloud (0..1)
+    this.ventPulseTimer = 0;  // Hospital C Bio-Purge fan burst visual
+    this.thermalOn = false;   // Reactor B3 FLIR Thermal Visor!
+    this.thermalSig = 'warm'; // 'warm' | 'cold' | 'overheat'
+    this._thermalBackup = new Map();
 
     // Sparks pool for door jam & door-bang near-miss horror claw!
     this.sparks = [];
@@ -129,17 +145,60 @@ export class ElevatorScene {
   }
 
   _buildEnvironment() {
+    this.mapTextures = {
+      tower: {
+        floor: createHallwayFloorTexture(),
+        wall: createHallwayWallTexture(),
+        ceiling: createCeilingTexture(),
+        sign: createExitSignTexture(),
+        fogColor: 0x020304,
+        cabinColor: 0xc9decb,
+        hallColor: 0xc6d6c2,
+        fixtureColor: 0xb8ceb4,
+        exitColor: 0x22ff77,
+        dustColor: 0xb9c7c0,
+        cabinTint: 0xffffff
+      },
+      hospital: {
+        floor: createHospitalFloorTexture(),
+        wall: createHospitalWallTexture(),
+        ceiling: createHospitalCeilingTexture(),
+        sign: createHospitalSignTexture(),
+        fogColor: 0x041114,
+        cabinColor: 0xb8eef5,
+        hallColor: 0x8de4f2,
+        fixtureColor: 0x9cf3ff,
+        exitColor: 0x2ad4ff,
+        dustColor: 0x52ffa8,
+        cabinTint: 0xd8f3f7
+      },
+      reactor: {
+        floor: createReactorFloorTexture(),
+        wall: createReactorWallTexture(),
+        ceiling: createReactorCeilingTexture(),
+        sign: createReactorSignTexture(),
+        fogColor: 0x120804,
+        cabinColor: 0xffcfa0,
+        hallColor: 0xff9d4a,
+        fixtureColor: 0xffa652,
+        exitColor: 0xff7b22,
+        dustColor: 0xffb35c,
+        cabinTint: 0xdec4b0
+      }
+    };
+
     const steelWallTex = createBrushedSteelTexture('#32373c', false);
     const steelDoorTex = createBrushedSteelTexture('#3f464c', true);
-    const floorTex = createHallwayFloorTexture();
-    const wallTex = createHallwayWallTexture();
-    const ceilingTex = createCeilingTexture();
+    const floorTex = this.mapTextures.tower.floor;
+    const wallTex = this.mapTextures.tower.wall;
+    const ceilingTex = this.mapTextures.tower.ceiling;
 
-    const cabinWallMat = new THREE.MeshStandardMaterial({
+    this.cabinWallMat = new THREE.MeshStandardMaterial({
       map: steelWallTex,
       roughness: 0.45,
       metalness: 0.65
     });
+    const cabinWallMat = this.cabinWallMat;
     const cabinFloorMat = new THREE.MeshStandardMaterial({
       color: 0x1a1c1f,
       roughness: 0.78,
@@ -396,24 +455,27 @@ export class ElevatorScene {
     const hallWidth = 3.0;
     const hallHeight = 2.75;
 
+    this.hFloorMat = new THREE.MeshStandardMaterial({ map: floorTex, roughness: 0.72, metalness: 0.08 });
     const hFloor = new THREE.Mesh(
       new THREE.PlaneGeometry(hallWidth, hallLen),
-      new THREE.MeshStandardMaterial({ map: floorTex, roughness: 0.72, metalness: 0.08 })
+      this.hFloorMat
     );
     hFloor.rotation.x = -Math.PI / 2;
     hFloor.position.set(0, 0, -1.05 - hallLen / 2);
     hFloor.receiveShadow = true;
     hallGroup.add(hFloor);
 
+    this.hCeilingMat = new THREE.MeshStandardMaterial({ map: ceilingTex, roughness: 0.92 });
     const hCeiling = new THREE.Mesh(
       new THREE.PlaneGeometry(hallWidth, hallLen),
-      new THREE.MeshStandardMaterial({ map: ceilingTex, roughness: 0.92 })
+      this.hCeilingMat
     );
     hCeiling.rotation.x = Math.PI / 2;
     hCeiling.position.set(0, hallHeight, -1.05 - hallLen / 2);
     hallGroup.add(hCeiling);
 
-    const hWallMat = new THREE.MeshStandardMaterial({ map: wallTex, roughness: 0.85 });
+    this.hWallMat = new THREE.MeshStandardMaterial({ map: wallTex, roughness: 0.85 });
+    const hWallMat = this.hWallMat;
 
     const hLeftWall = new THREE.Mesh(new THREE.PlaneGeometry(hallLen, hallHeight), hWallMat);
     hLeftWall.rotation.y = Math.PI / 2;
@@ -481,10 +543,10 @@ export class ElevatorScene {
       this.hallFixtureMats.push(mat);
     });
 
-    // Glowing green EXIT sign hanging mid-hallway
-    const exitSignMat = new THREE.MeshBasicMaterial({ map: createExitSignTexture() });
-    const exitSign = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.18, 0.05), exitSignMat);
-    exitSign.position.set(-0.78, 2.42, -5.8);
+    // Glowing Sector/EXIT sign hanging mid-hallway (swaps per map!)
+    this.exitSignMat = new THREE.MeshBasicMaterial({ map: this.mapTextures.tower.sign });
+    const exitSign = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.21, 0.05), this.exitSignMat);
+    exitSign.position.set(-0.74, 2.40, -5.8);
     hallGroup.add(exitSign);
 
     // Subtle puddle / grime decals on hallway floor
@@ -500,17 +562,22 @@ export class ElevatorScene {
     puddle.position.set(0.32, 0.008, -5.2);
     hallGroup.add(puddle);
 
-    // ================= 3D CORRIDOR ENVIRONMENTAL STORYTELLING PROPS =================
-    // Placed right inside the doorway sightline so the corridor feels haunted & lived-in!
-    // 1) Abandoned dropped suitcase left during evacuation
+    // ================= PER-MAP 3D ENVIRONMENTAL STORYTELLING PROPS =================
+    this.mapPropGroups = {
+      tower: new THREE.Group(),
+      hospital: new THREE.Group(),
+      reactor: new THREE.Group()
+    };
+    hallGroup.add(this.mapPropGroups.tower, this.mapPropGroups.hospital, this.mapPropGroups.reactor);
+
+    // --- MAP 1: TOWER BLOCK #04 PROPS ---
     const suitcaseMat = new THREE.MeshStandardMaterial({ color: 0x4b382d, roughness: 0.72 });
     const suitcase = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.24, 0.62), suitcaseMat);
     suitcase.position.set(-0.92, 0.12, -4.3);
     suitcase.rotation.y = 0.48;
     suitcase.castShadow = true;
-    hallGroup.add(suitcase);
+    this.mapPropGroups.tower.add(suitcase);
 
-    // 2) Wall-mounted Red Fire Extinguisher Cabinet on right corridor wall
     const extBoxMat = new THREE.MeshStandardMaterial({
       color: 0xa32228,
       emissive: 0x2a0608,
@@ -520,24 +587,116 @@ export class ElevatorScene {
     });
     const extBox = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.62, 0.32), extBoxMat);
     extBox.position.set(hallWidth / 2 - 0.08, 1.38, -4.8);
-    hallGroup.add(extBox);
+    this.mapPropGroups.tower.add(extBox);
 
-    // 3) Knocked-over Caution Cone in mid-hallway
     const coneMat = new THREE.MeshStandardMaterial({ color: 0xd96526, roughness: 0.58 });
     const cautionCone = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.48, 12), coneMat);
     cautionCone.position.set(0.84, 0.15, -5.8);
     cautionCone.rotation.z = 1.28;
     cautionCone.rotation.y = 0.6;
     cautionCone.castShadow = true;
-    hallGroup.add(cautionCone);
+    this.mapPropGroups.tower.add(cautionCone);
 
-    // 4) Overturned metal trash bin on left corridor floor
     const binMat = new THREE.MeshStandardMaterial({ color: 0x464e56, roughness: 0.48, metalness: 0.65 });
     const trashBin = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.15, 0.48, 12), binMat);
     trashBin.position.set(-0.88, 0.17, -6.9);
     trashBin.rotation.z = 1.48;
     trashBin.rotation.y = -0.35;
-    hallGroup.add(trashBin);
+    this.mapPropGroups.tower.add(trashBin);
+
+    // --- MAP 2: QUARANTINE HOSPITAL WARD C PROPS ---
+    const gurneyGroup = new THREE.Group();
+    gurneyGroup.position.set(-0.92, 0, -5.2);
+    gurneyGroup.rotation.y = 0.28;
+    const chromeMat = new THREE.MeshStandardMaterial({ color: 0x9fb3ba, roughness: 0.25, metalness: 0.85 });
+    const sheetMat = new THREE.MeshStandardMaterial({ color: 0xdbe9e8, roughness: 0.78 });
+    const gurneyFrame = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.08, 1.45), chromeMat);
+    gurneyFrame.position.y = 0.62;
+    const gurneyMattress = new THREE.Mesh(new THREE.BoxGeometry(0.58, 0.12, 1.38), sheetMat);
+    gurneyMattress.position.y = 0.71;
+    gurneyGroup.add(gurneyFrame, gurneyMattress);
+    [[-0.24, -0.58], [0.24, -0.58], [-0.24, 0.58], [0.24, 0.58]].forEach(([lx, lz]) => {
+      const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.62, 8), chromeMat);
+      leg.position.set(lx, 0.31, lz);
+      gurneyGroup.add(leg);
+    });
+    this.mapPropGroups.hospital.add(gurneyGroup);
+
+    // IV Drip Stand with glowing medical saline bag
+    const ivGroup = new THREE.Group();
+    ivGroup.position.set(0.98, 0, -4.4);
+    const ivPole = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 1.85, 8), chromeMat);
+    ivPole.position.y = 0.92;
+    const ivBase = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.24, 0.06, 8), chromeMat);
+    ivBase.position.y = 0.03;
+    const ivBag = new THREE.Mesh(
+      new THREE.BoxGeometry(0.14, 0.22, 0.06),
+      new THREE.MeshStandardMaterial({ color: 0x52ffa8, emissive: 0x198a52, emissiveIntensity: 0.85, roughness: 0.3 })
+    );
+    ivBag.position.set(-0.1, 1.66, 0);
+    ivGroup.add(ivPole, ivBase, ivBag);
+    this.mapPropGroups.hospital.add(ivGroup);
+
+    // Wall-mounted Bio-Med Storage Cabinets
+    const medCabMat = new THREE.MeshStandardMaterial({ color: 0xc2d8da, roughness: 0.45, metalness: 0.25 });
+    const crossMat = new THREE.MeshBasicMaterial({ color: 0x22d884 });
+    [-4.1, -9.2].forEach((cz) => {
+      const cab = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.68, 0.48), medCabMat);
+      cab.position.set(hallWidth / 2 - 0.09, 1.48, cz);
+      const crossV = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.22, 0.06), crossMat);
+      crossV.position.set(hallWidth / 2 - 0.19, 1.48, cz);
+      const crossH = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.06, 0.22), crossMat);
+      crossH.position.set(hallWidth / 2 - 0.19, 1.48, cz);
+      this.mapPropGroups.hospital.add(cab, crossV, crossH);
+    });
+    this.mapPropGroups.hospital.visible = false;
+
+    // --- MAP 3: SUB-BASEMENT REACTOR B3 PROPS ---
+    const pipeMat = new THREE.MeshStandardMaterial({ color: 0x6b452e, roughness: 0.48, metalness: 0.72 });
+    const valveMat = new THREE.MeshStandardMaterial({ color: 0xd93829, emissive: 0x3b0b07, emissiveIntensity: 0.5, roughness: 0.4 });
+    [-1, 1].forEach((side) => {
+      // Twin pressurized coolant pipes running entire corridor length!
+      [1.95, 2.25].forEach((py) => {
+        const pipe = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.075, hallLen, 10), pipeMat);
+        pipe.rotation.x = Math.PI / 2;
+        pipe.position.set(side * (hallWidth / 2 - 0.14), py, -1.05 - hallLen / 2);
+        this.mapPropGroups.reactor.add(pipe);
+      });
+      // Red pressure valve wheels
+      [-4.2, -9.8].forEach((vz) => {
+        const valve = new THREE.Mesh(new THREE.TorusGeometry(0.11, 0.022, 8, 14), valveMat);
+        valve.rotation.y = Math.PI / 2;
+        valve.position.set(side * (hallWidth / 2 - 0.22), 1.95, vz);
+        this.mapPropGroups.reactor.add(valve);
+      });
+    });
+
+    // Yellow & Crimson Industrial Chemical Drums
+    const yellowDrumMat = new THREE.MeshStandardMaterial({ color: 0xc98a18, roughness: 0.46, metalness: 0.45 });
+    const redDrumMat = new THREE.MeshStandardMaterial({ color: 0x8f241e, roughness: 0.5, metalness: 0.45 });
+    const drum1 = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.76, 14), yellowDrumMat);
+    drum1.position.set(-1.02, 0.38, -4.6);
+    const drum2 = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.76, 14), redDrumMat);
+    drum2.position.set(1.04, 0.38, -6.2);
+    const drum3 = new THREE.Mesh(new THREE.CylinderGeometry(0.23, 0.23, 0.74, 14), yellowDrumMat);
+    drum3.position.set(-0.98, 0.37, -8.5);
+    this.mapPropGroups.reactor.add(drum1, drum2, drum3);
+
+    // Volumetric Reactor Steam Clouds (billow during steam bursts!)
+    this.steamClouds = [];
+    this.steamMat = new THREE.MeshBasicMaterial({
+      color: 0xffc899,
+      transparent: true,
+      opacity: 0,
+      depthWrite: false
+    });
+    for (let i = 0; i < 6; i++) {
+      const puff = new THREE.Mesh(new THREE.SphereGeometry(0.75 + (i % 3) * 0.25, 10, 10), this.steamMat);
+      puff.position.set((i % 2 === 0 ? -0.65 : 0.65), 0.8 + (i % 3) * 0.45, -2.8 - i * 1.4);
+      this.mapPropGroups.reactor.add(puff);
+      this.steamClouds.push(puff);
+    }
+    this.mapPropGroups.reactor.visible = false;
 
     // 5) Dangling broken ceiling wires swaying right in upper hallway view
     this.hangingWires = new THREE.Group();
@@ -759,14 +918,121 @@ export class ElevatorScene {
   setDifficultyAtmosphere(diff) {
     if (diff === 'nightmare') {
       this.darknessLevel = 0.58;
-      this.scene.fog.density = 0.165;
+      this.baseFogDensity = 0.165;
     } else if (diff === 'hard') {
       this.darknessLevel = 0.82;
-      this.scene.fog.density = 0.135;
+      this.baseFogDensity = 0.135;
     } else {
       this.darknessLevel = 1.08;
-      this.scene.fog.density = 0.105;
+      this.baseFogDensity = 0.105;
     }
+    this.scene.fog.density = this.baseFogDensity;
+  }
+
+  setMapTheme(mapId = 'tower') {
+    const id = this.mapTextures[mapId] ? mapId : 'tower';
+    this.mapId = id;
+    const theme = this.mapTextures[id];
+
+    this.hFloorMat.map = theme.floor;
+    this.hFloorMat.needsUpdate = true;
+    this.hWallMat.map = theme.wall;
+    this.hWallMat.needsUpdate = true;
+    this.hCeilingMat.map = theme.ceiling;
+    this.hCeilingMat.needsUpdate = true;
+    this.exitSignMat.map = theme.sign;
+    this.exitSignMat.needsUpdate = true;
+    this.cabinWallMat.color.setHex(theme.cabinTint);
+
+    this.exitGlow.color.setHex(theme.exitColor);
+    if (!this.thermalOn) {
+      this.scene.background.setHex(theme.fogColor);
+      this.scene.fog.color.setHex(theme.fogColor);
+    }
+
+    Object.entries(this.mapPropGroups).forEach(([k, grp]) => {
+      grp.visible = k === id;
+    });
+  }
+
+  setSteamBurst(intensity) {
+    this.steamIntensity = Math.max(0, Math.min(1, intensity));
+  }
+
+  setToxicHaze(level) {
+    this.toxicLevel = Math.max(0, Math.min(1, level));
+  }
+
+  triggerVentPurgeVisual() {
+    this.ventPulseTimer = 0.9;
+    this.addShake(0.05);
+  }
+
+  setThermalVision(active, signature = 'warm') {
+    const next = Boolean(active);
+    this.thermalSig = signature || 'warm';
+    if (next === this.thermalOn) {
+      if (next) this._applyEntityThermalMaterials();
+      return;
+    }
+    this.thermalOn = next;
+    if (next) {
+      this.scene.background.setHex(0x060924);
+      this.scene.fog.color.setHex(0x060924);
+      this._applyEntityThermalMaterials();
+    } else {
+      this._restoreEntityThermalMaterials();
+      const theme = this.mapTextures[this.mapId] || this.mapTextures.tower;
+      this.scene.background.setHex(theme.fogColor);
+      this.scene.fog.color.setHex(theme.fogColor);
+    }
+  }
+
+  _applyEntityThermalMaterials() {
+    const sigColor =
+      this.thermalSig === 'overheat'
+        ? 0xff2842
+        : this.thermalSig === 'cold'
+        ? 0x1d35a8
+        : 0xffa622;
+    const sigEmissive =
+      this.thermalSig === 'overheat'
+        ? 0xff5a4a
+        : this.thermalSig === 'cold'
+        ? 0x101d66
+        : 0xff8c1a;
+    const emissiveStr = this.thermalSig === 'cold' ? 0.55 : this.thermalSig === 'overheat' ? 1.45 : 1.05;
+
+    this.entityGroup.traverse((obj) => {
+      if (!obj.isMesh || !obj.material) return;
+      const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+      mats.forEach((m) => {
+        if (!m || m.transparent) return;
+        if (!this._thermalBackup.has(m)) {
+          this._thermalBackup.set(m, {
+            color: m.color ? m.color.getHex() : null,
+            emissive: m.emissive ? m.emissive.getHex() : null,
+            emissiveIntensity: m.emissiveIntensity ?? null
+          });
+        }
+        if (m.color) m.color.setHex(sigColor);
+        if (m.emissive) {
+          m.emissive.setHex(sigEmissive);
+          m.emissiveIntensity = emissiveStr;
+        }
+      });
+    });
+  }
+
+  _restoreEntityThermalMaterials() {
+    this._thermalBackup.forEach((saved, m) => {
+      if (saved.color !== null && m.color) m.color.setHex(saved.color);
+      if (saved.emissive !== null && m.emissive) m.emissive.setHex(saved.emissive);
+      if (saved.emissiveIntensity !== null && m.emissiveIntensity !== undefined) {
+        m.emissiveIntensity = saved.emissiveIntensity;
+      }
+    });
+    this._thermalBackup.clear();
   }
 
   syncCabinPassengers(passengers) {
@@ -977,10 +1243,14 @@ export class ElevatorScene {
     this.strobeIntensity = 0;
     this.safeFloorGlow = false;
     this.sunriseGlow = false;
+    this.steamIntensity = 0;
+    this.toxicLevel = 0;
+    this.setThermalVision(false);
     this.setDoorLedColor(0xf4a261);
   }
 
   clearEntities() {
+    this._restoreEntityThermalMaterials();
     while (this.entityGroup.children.length > 0) {
       this.entityGroup.remove(this.entityGroup.children[0]);
     }
@@ -1041,17 +1311,47 @@ export class ElevatorScene {
       this.uvConeMesh.lookAt(this.uvLight.target.position);
     }
 
-    // Drift floating dust motes eerily
+    // Drift floating dust motes / hospital bio-spores / reactor embers!
+    const theme = this.mapTextures[this.mapId] || this.mapTextures.tower;
+    if (this.ventPulseTimer > 0) this.ventPulseTimer = Math.max(0, this.ventPulseTimer - dt);
     if (this.dustPoints) {
       const posArr = this.dustPoints.geometry.attributes.position.array;
+      const windMult = this.ventPulseTimer > 0 ? 7.5 : 1.0;
       for (let i = 0; i < posArr.length; i += 3) {
-        posArr[i] += Math.sin(this.elapsed * 0.6 + i) * dt * 0.03;
-        posArr[i + 1] += Math.cos(this.elapsed * 0.5 + i * 0.7) * dt * 0.025;
+        posArr[i] += Math.sin(this.elapsed * 0.6 + i) * dt * 0.03 * windMult;
+        posArr[i + 1] += (this.mapId === 'reactor' ? 0.14 : Math.cos(this.elapsed * 0.5 + i * 0.7) * 0.025) * dt * windMult;
+        if (this.ventPulseTimer > 0) posArr[i + 2] -= dt * 3.8;
         if (posArr[i + 1] > 2.5) posArr[i + 1] = 0.25;
         if (posArr[i + 1] < 0.2) posArr[i + 1] = 2.45;
+        if (posArr[i + 2] < -12.5) posArr[i + 2] = 0.8;
       }
       this.dustPoints.geometry.attributes.position.needsUpdate = true;
-      this.dustMat.color.setHex(this.uvIntensity > 0.3 ? 0xd999ff : 0xb9c7c0);
+      const dustHex = this.thermalOn
+        ? 0x3b6bff
+        : this.uvIntensity > 0.3
+        ? 0xd999ff
+        : this.toxicLevel > 0.25
+        ? 0x38ff88
+        : theme.dustColor;
+      this.dustMat.color.setHex(dustHex);
+      this.dustMat.opacity = this.toxicLevel > 0.2 ? 0.58 : this.mapId === 'reactor' ? 0.44 : 0.32;
+    }
+
+    // Reactor B3 volumetric steam plumes & dynamic fog density (Thermal cuts right through steam!)
+    if (this.steamMat && this.steamClouds) {
+      const visibleSteam = this.mapId === 'reactor' && !this.thermalOn ? this.steamIntensity : 0;
+      this.steamMat.opacity = visibleSteam * 0.26;
+      this.steamClouds.forEach((p, idx) => {
+        p.position.y = 0.75 + ((this.elapsed * 0.55 + idx * 0.6) % 1.5);
+        p.scale.setScalar(0.85 + visibleSteam * 0.55 + Math.sin(this.elapsed * 2 + idx) * 0.12);
+      });
+    }
+    if (this.thermalOn) {
+      this.scene.fog.density = 0.055; // Infrared cuts cleanly through smoke/steam!
+    } else {
+      const extraSteamFog = this.mapId === 'reactor' ? this.steamIntensity * 0.17 : 0;
+      const extraToxicFog = this.mapId === 'hospital' ? this.toxicLevel * 0.085 : 0;
+      this.scene.fog.density = this.baseFogDensity + extraSteamFog + extraToxicFog;
     }
 
     // Emergency beacon glow inside cabin
@@ -1101,13 +1401,27 @@ export class ElevatorScene {
       }
     }
 
-    // Lighting logic: Sunrise Finale vs Power Out vs Safe Floor vs Normal + Flicker + Strobe
+    // Lighting logic: FLIR Thermal vs Sunrise Finale vs Power Out vs Safe Floor vs Map-Themed Normal
     const t = this.elapsed;
-    if (this.sunriseGlow) {
+    if (this.thermalOn) {
+      this.cabinLight.color.setHex(0x2848ff);
+      this.cabinLight.intensity = 1.65;
+      this.cabinLightPanelMat.emissiveIntensity = 0.4;
+      this.ambientLight.color.setHex(0x182a78);
+      this.ambientLight.intensity = 0.95;
+      this.emergencyLight.intensity = 0;
+      this.hallLights.forEach((h, idx) => {
+        h.light.color.setHex(0x2244cc);
+        h.light.intensity = h.baseIntensity * 1.15;
+        this.hallFixtureMats[idx].emissive.setHex(0x3a6aff);
+        this.hallFixtureMats[idx].emissiveIntensity = 1.2;
+      });
+    } else if (this.sunriseGlow) {
       // Warm golden morning sunlight flooding Floor 1 lobby!
       this.cabinLight.color.setHex(0xffe9c2);
       this.cabinLight.intensity = 3.2;
       this.cabinLightPanelMat.emissiveIntensity = 1.4;
+      this.ambientLight.color.setHex(0x383226);
       this.ambientLight.intensity = 1.25;
       this.emergencyLight.intensity = 0;
       this.hallLights.forEach((h, idx) => {
@@ -1119,6 +1433,7 @@ export class ElevatorScene {
     } else if (this.powerOut) {
       this.cabinLight.intensity = 0.08;
       this.cabinLightPanelMat.emissiveIntensity = 0.04;
+      this.ambientLight.color.setHex(0x1a222b);
       this.ambientLight.intensity = 0.14;
       this.emergencyLight.intensity = 1.6 + Math.sin(t * 7.5) * 0.6;
       this.hallLights.forEach((h, idx) => {
@@ -1130,6 +1445,7 @@ export class ElevatorScene {
       this.cabinLight.color.setHex(0xfff1dc);
       this.cabinLight.intensity = 2.6;
       this.cabinLightPanelMat.emissiveIntensity = 1.3;
+      this.ambientLight.color.setHex(0x2d3238);
       this.ambientLight.intensity = 0.85;
       this.emergencyLight.intensity = 0;
       this.hallLights.forEach((h, idx) => {
@@ -1139,16 +1455,17 @@ export class ElevatorScene {
         this.hallFixtureMats[idx].emissiveIntensity = 1.8;
       });
     } else {
-      this.cabinLight.color.setHex(0xc9decb);
+      this.cabinLight.color.setHex(theme.cabinColor);
       const cabinFlicker = Math.sin(t * 37) > 0.96 ? 0.45 : 1.0;
-      this.cabinLight.intensity = 1.75 * cabinFlicker * Math.max(0.75, this.darknessLevel);
+      this.cabinLight.intensity = 1.85 * cabinFlicker * Math.max(0.75, this.darknessLevel);
       this.cabinLightPanelMat.emissiveIntensity = 0.95 * cabinFlicker;
-      this.ambientLight.intensity = 0.24 * this.darknessLevel;
+      this.ambientLight.color.setHex(theme.fogColor === 0x020304 ? 0x1a222b : theme.hallColor);
+      this.ambientLight.intensity = (this.mapId === 'tower' ? 0.24 : 0.34) * this.darknessLevel;
       this.emergencyLight.intensity = this.emergencyRed ? 1.7 + Math.sin(t * 10) * 1.0 : 0;
 
       this.hallLights.forEach((h, idx) => {
-        h.light.color.setHex(0xc6d6c2);
-        this.hallFixtureMats[idx].emissive.setHex(0xb8ceb4);
+        h.light.color.setHex(theme.hallColor);
+        this.hallFixtureMats[idx].emissive.setHex(theme.fixtureColor);
         let mult = this.darknessLevel;
         const n = Math.sin(t * 11 + h.flickerPhase) * Math.sin(t * 29 + h.flickerPhase * 1.7);
         if (this.strobeIntensity > 0) {
