@@ -3,149 +3,100 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PROJECT T ARCADE — Chuyến Thang Cuối (The Last Descent) | Web Game Kinh Dị 3D</title>
-  <meta name="description" content="Cổng game web kinh dị 3D miễn phí — Chơi ngay Chuyến Thang Cuối (The Last Descent) lấy cảm hứng từ The Last Elevator &amp; That's Not My Neighbor trực tiếp trên trình duyệt!" />
-  <meta name="keywords" content="Project T Arcade, The Last Elevator, Chuyến Thang Cuối, The Last Descent, game kinh dị 3D, chơi game web miễn phí, That's Not My Neighbor, Three.js horror game" />
+  <title>PROJECT T ARCADE — Cổng Game Web 3D | Chuyến Thang Cuối &amp; Shinobi Wuthering 3D</title>
+  <meta name="description" content="Cổng game web 3D miễn phí chạy trực tiếp trên trình duyệt — Chơi ngay Chuyến Thang Cuối (The Last Descent) và SHINOBI WUTHERING 3D không cần cài đặt!" />
+  <meta name="keywords" content="Project T Arcade, Chuyến Thang Cuối, The Last Descent, Shinobi Wuthering 3D, game web 3D miễn phí, The Last Elevator, Three.js games" />
   <meta name="theme-color" content="#06080b" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="canonical" href="https://quylqce181625.github.io/the-last-descent/" />
 
-  <!-- Open Graph / Social Share Preview -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://quylqce181625.github.io/the-last-descent/" />
-  <meta property="og:title" content="PROJECT T ARCADE — Chuyến Thang Cuối (3D Horror Game)" />
-  <meta property="og:description" content="Chơi miễn phí Chuyến Thang Cuối (The Last Descent) ngay trong web — Soi Gương 3D, Camera Nhìn Đêm, Đèn UV, Sóng ECG &amp; 18 thực thể dị thường!" />
+  <meta property="og:title" content="PROJECT T ARCADE — Cổng Game Web 3D Miễn Phí" />
+  <meta property="og:description" content="Chơi ngay Chuyến Thang Cuối (Kinh dị 3D) và SHINOBI WUTHERING 3D (Hành động Anime 3D) trực tiếp trên trình duyệt!" />
   <meta property="og:image" content="https://quylqce181625.github.io/the-last-descent/og-cover.png" />
 
-  <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="PROJECT T ARCADE — The Last Descent (3D Horror Game)" />
-  <meta name="twitter:description" content="Play The Last Descent free right in your browser — 3D horror elevator survival &amp; security inspection portal!" />
+  <meta name="twitter:title" content="PROJECT T ARCADE — Free 3D Browser Game Portal" />
+  <meta name="twitter:description" content="Play The Last Descent (3D Horror) and SHINOBI WUTHERING 3D (3D Anime Action) free right in your browser!" />
   <meta name="twitter:image" content="https://quylqce181625.github.io/the-last-descent/og-cover.png" />
 
-  <!-- Structured Data for Google Search Discovery -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "VideoGame",
-    "name": "CHUYẾN THANG CUỐI — The Last Descent",
-    "alternateName": ["The Last Descent", "Chuyến Thang Cuối", "Project T Arcade", "The Last Elevator 3D"],
-    "description": "Free 3D first-person psychological horror browser game inspired by The Last Elevator and That's Not My Neighbor.",
-    "genre": ["Horror", "Psychological Horror", "Indie", "Observation"],
-    "gamePlatform": ["Web Browser", "PC"],
-    "applicationCategory": "Game",
-    "operatingSystem": "Any",
-    "inLanguage": ["vi", "en"],
+    "@type": "CollectionPage",
+    "name": "PROJECT T ARCADE — Cổng Game Web 3D",
+    "description": "Free 3D browser games built with Three.js — featuring Chuyến Thang Cuối (The Last Descent) and SHINOBI WUTHERING 3D.",
     "url": "https://quylqce181625.github.io/the-last-descent/",
-    "image": "https://quylqce181625.github.io/the-last-descent/og-cover.png",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
-    }
+    "inLanguage": ["vi", "en"]
   }
   </script>
 
   <link rel="stylesheet" href="./src/portal.css" />
 </head>
 <body>
-  <!-- Subtle Background Ambient Grid -->
   <div class="portal-bg-glow"></div>
-
-  <!-- Toast feedback -->
   <div id="portal-toast" class="portal-toast hidden"></div>
 
-  <!-- ==================== TOP NAVIGATION BAR ==================== -->
+  <!-- ==================== CLEAN SINGLE-ROW NAVIGATION ==================== -->
   <header class="portal-nav">
     <div class="nav-inner">
-      <a href="#top" class="brand">
-        <span class="brand-icon">▼50</span>
+      <a href="#menu" class="brand">
+        <span class="brand-icon">PT</span>
         <div class="brand-text">
           <strong>PROJECT T</strong>
-          <span data-p="brandSub">ARCADE HORROR HUB</span>
+          <span data-p="brandSub">CỔNG GAME WEB 3D</span>
         </div>
       </a>
 
-      <nav class="nav-links">
-        <a href="#hero" data-p="navHome">Trang chủ</a>
-        <a href="#menu" data-p="navMenu">Menu Game</a>
-        <a href="#progress" data-p="navStats">Thành tích</a>
-        <a href="#toolkit" data-p="navGuide">Công cụ &amp; Phím tắt</a>
-      </nav>
+      <div class="search-wrap">
+        <span class="search-icon">⌕</span>
+        <input id="game-search" type="search" placeholder="Tìm game..." data-p-placeholder="searchPlaceholder" />
+      </div>
 
       <div class="nav-right">
-        <div class="search-wrap">
-          <span class="search-icon">⌕</span>
-          <input id="game-search" type="search" placeholder="Tìm game..." data-p-placeholder="searchPlaceholder" />
-        </div>
+        <nav class="nav-links">
+          <a href="#menu" data-p="navMenu">Menu Game</a>
+          <a href="#progress" data-p="navStats">Thành tích</a>
+          <a href="#toolkit" data-p="navGuide">Hướng dẫn</a>
+        </nav>
         <button id="portal-lang-btn" class="lang-btn">VI ▸ EN</button>
       </div>
     </div>
   </header>
 
-  <main id="top" class="portal-main">
-    <!-- ==================== FEATURED HERO SHOWCASE ==================== -->
-    <section id="hero" class="hero-section">
-      <div class="hero-card">
-        <div class="hero-bg" style="background-image: url('./og-cover.png');"></div>
-        <div class="hero-scrim"></div>
-
-        <div class="hero-content">
-          <div class="live-pill">
-            <span class="live-dot"></span>
-            <span data-p="heroPill">ĐANG PHÁT HÀNH MIỄN PHÍ • CHƠI NGAY KHÔNG CẦN CÀI ĐẶT</span>
-          </div>
-
-          <h1 class="hero-title" data-p="heroTitle">CHUYẾN THANG CUỐI — THE LAST DESCENT</h1>
-          <p class="hero-desc" data-p="heroDesc">
-            Vận hành chiếc thang máy cuối cùng từ Tầng 50 xuống Tầng Trệt trong tòa tháp bị phong tỏa.
-            Đón người sống sót, soi Gương 3D, Camera Nhìn Đêm, Đèn UV, Sóng ECG &amp; chặn đứng 18 thực thể dị thường!
-          </p>
-
-          <div class="hero-tags">
-            <span class="h-tag" data-p="tag1">Kinh dị 3D</span>
-            <span class="h-tag" data-p="tag2">18 Thực thể</span>
-            <span class="h-tag" data-p="tag3">3 Chế độ chơi</span>
-            <span class="h-tag" data-p="tag4">5 Kết thúc</span>
-            <span class="h-tag" data-p="tag5">Song ngữ VI / EN</span>
-          </div>
-
-          <div class="hero-actions">
-            <button id="hero-play-btn" class="p-btn p-btn-primary">
-              <span>▶</span>
-              <span data-p="heroPlayBtn">CHƠI NGAY TRONG WEB</span>
-            </button>
-            <button id="hero-inspect-btn" class="p-btn p-btn-cyan">
-              <span>📋</span>
-              <span data-p="heroInspectBtn">VÀO TRẠM KIỂM DUYỆT</span>
-            </button>
-            <a id="hero-fullscreen-link" href="./play.html" class="p-btn p-btn-ghost" data-p="heroOpenDirect">
-              ⛶ MỞ TOÀN MÀN HÌNH
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== GAME MENU / LIBRARY ==================== -->
+  <main class="portal-main">
+    <!-- ==================== UNIFIED GAME MENU (FRONT & CENTER!) ==================== -->
     <section id="menu" class="portal-section">
       <div class="section-head">
         <div>
-          <span class="section-eyebrow" data-p="menuEyebrow">THƯ VIỆN TRÒ CHƠI</span>
-          <h2 class="section-title" data-p="menuTitle">MENU GAME</h2>
+          <span class="section-eyebrow" data-p="menuEyebrow">THƯ VIỆN GAME 3D TRÌNH DUYỆT • MIỄN PHÍ</span>
+          <h1 class="section-title-lg" data-p="menuTitle">MENU GAME</h1>
         </div>
 
         <div class="filter-bar" id="filter-bar">
-          <button class="filter-pill active" data-cat="all" data-p="catAll">Tất cả</button>
-          <button class="filter-pill" data-cat="action" data-p="catAction">Hành động 3D</button>
+          <button class="filter-pill active" data-cat="all" data-p="catAll">Tất cả (4)</button>
+          <button class="filter-pill" data-cat="playable" data-p="catPlayable">Chơi ngay (2)</button>
           <button class="filter-pill" data-cat="horror" data-p="catHorror">Kinh dị 3D</button>
-          <button class="filter-pill" data-cat="detective" data-p="catDetective">Kiểm duyệt</button>
-          <button class="filter-pill" data-cat="survival" data-p="catSurvival">Sinh tồn</button>
-          <button class="filter-pill" data-cat="upcoming" data-p="catUpcoming">Sắp ra mắt</button>
+          <button class="filter-pill" data-cat="action" data-p="catAction">Hành động 3D</button>
+          <button class="filter-pill" data-cat="upcoming" data-p="catUpcoming">Sắp ra mắt (2)</button>
         </div>
       </div>
 
-      <div id="games-grid" class="games-grid"></div>
+      <!-- Playable Flagship Games Grid (2 equal side-by-side 3D games) -->
+      <div id="playable-group" class="menu-group">
+        <div id="playable-grid" class="playable-grid"></div>
+      </div>
+
+      <!-- Upcoming Teaser Games Grid (compact distinct horizontal cards) -->
+      <div id="upcoming-group" class="menu-group">
+        <div class="sub-section-head">
+          <span class="sub-dot"></span>
+          <h2 class="sub-section-title" data-p="upcomingHead">DỰ ÁN SẮP RA MẮT</h2>
+        </div>
+        <div id="upcoming-grid" class="upcoming-grid"></div>
+      </div>
+
       <div id="games-empty" class="games-empty hidden" data-p="noGamesFound">Không tìm thấy game phù hợp với từ khóa của bạn.</div>
     </section>
 
@@ -154,7 +105,7 @@
       <div class="section-head">
         <div>
           <span class="section-eyebrow" data-p="statsEyebrow">ĐỒNG BỘ TỰ ĐỘNG TỪ TRÌNH DUYỆT</span>
-          <h2 class="section-title" data-p="statsTitle">HỒ SƠ THÀNH TÍCH CỦA BẠN</h2>
+          <h2 class="section-title" data-p="statsTitle">HỒ SƠ THÀNH TÍCH — CHUYẾN THANG CUỐI</h2>
         </div>
         <button id="share-portal-btn" class="p-btn p-btn-ghost" data-p="shareBtn">🔗 SAO CHÉP LINK CHIA SẺ</button>
       </div>
@@ -183,12 +134,17 @@
       </div>
     </section>
 
-    <!-- ==================== SURVIVAL TOOLKIT & CONTROLS SHOWCASE ==================== -->
+    <!-- ==================== GUIDE & CONTROLS SHOWCASE (DUAL-GAME TABS) ==================== -->
     <section id="toolkit" class="portal-section">
       <div class="section-head">
         <div>
-          <span class="section-eyebrow" data-p="guideEyebrow">CẨM NANG SINH TỒN</span>
-          <h2 class="section-title" data-p="guideTitle">CÔNG CỤ SOI DỊ THƯỜNG &amp; PHÍM TẮT</h2>
+          <span class="section-eyebrow" data-p="guideEyebrow">CẨM NANG &amp; PHÍM TẮT</span>
+          <h2 class="section-title" data-p="guideTitle">HƯỚNG DẪN CHƠI NHANH</h2>
+        </div>
+
+        <div class="filter-bar" id="guide-tabs">
+          <button class="filter-pill active" data-guide="the-last-descent" data-p="guideTabDescent">🏢 Chuyến Thang Cuối</button>
+          <button class="filter-pill" data-guide="shinobi-wuthering-3d" data-p="guideTabShinobi">⚔ Shinobi Wuthering 3D</button>
         </div>
       </div>
 
@@ -196,14 +152,14 @@
     </section>
   </main>
 
-  <!-- ==================== FOOTER ==================== -->
   <footer class="portal-footer">
     <div class="footer-inner">
       <div>
-        <strong>PROJECT T ARCADE</strong> — <span data-p="footerNote">Cổng game kinh dị 3D chạy trực tiếp trên trình duyệt (Three.js + Web Audio API).</span>
+        <strong>PROJECT T ARCADE</strong> — <span data-p="footerNote">Cổng game web 3D chạy trực tiếp trên trình duyệt (Three.js + Web Audio API).</span>
       </div>
       <div class="footer-links">
-        <a href="./play.html" data-p="footerDirect">Chơi toàn màn hình</a>
+        <a href="./play.html" data-p="footerDescent">Chuyến Thang Cuối</a>
+        <a href="./games/shinobi-wuthering-3d/index.html" data-p="footerShinobi">Shinobi Wuthering 3D</a>
         <a href="https://github.com/quylqce181625/the-last-descent" target="_blank" rel="noopener">GitHub Repo</a>
       </div>
     </div>
@@ -216,7 +172,7 @@
         <button id="arcade-back-btn" class="arc-btn arc-btn-back">← <span data-p="backToHub">Về Menu Game</span></button>
         <div class="arcade-title-wrap">
           <span class="rec-dot"></span>
-          <strong id="arcade-game-title">CHUYẾN THANG CUỐI</strong>
+          <strong id="arcade-game-title">PROJECT T ARCADE</strong>
         </div>
       </div>
 
@@ -229,19 +185,7 @@
       </div>
     </div>
 
-    <!-- Collapsible Quick Controls Reference Drawer -->
-    <div id="arcade-controls-drawer" class="arcade-controls-drawer hidden">
-      <span><kbd>SPACE</kbd> / <kbd>D</kbd> <em data-p="kClose">Đóng cửa / Từ chối / Phanh</em></span>
-      <span><kbd>A</kbd> <em data-p="kAdmit">Cho vào (Kiểm duyệt)</em></span>
-      <span><kbd>F</kbd> <em data-p="kUV">Đèn UV</em></span>
-      <span><kbd>G</kbd> <em data-p="kMirror">Gương 3D</em></span>
-      <span><kbd>C</kbd> <em data-p="kCctv">Cam Sau</em></span>
-      <span><kbd>V</kbd> / <kbd>RMB</kbd> <em data-p="kZoom">Soi gần</em></span>
-      <span><kbd>Q</kbd> <em data-p="kEmp">Xung Điện</em></span>
-      <span><kbd>1</kbd>-<kbd>4</kbd> <em data-p="kScreen">Thẩm vấn / ECG / Gọi phòng</em></span>
-      <span><kbd>R</kbd> <em data-p="kBreaker">Sửa điện</em></span>
-      <span><kbd>B</kbd> <em data-p="kDossier">Sổ tay</em></span>
-    </div>
+    <div id="arcade-controls-drawer" class="arcade-controls-drawer hidden"></div>
 
     <div class="arcade-frame-wrap" id="arcade-frame-wrap">
       <iframe
