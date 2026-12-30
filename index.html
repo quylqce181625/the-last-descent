@@ -3,24 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CHUYẾN THANG CUỐI — The Last Descent | 3D Horror Elevator Game</title>
-  <meta name="description" content="Chơi miễn phí Chuyến Thang Cuối (The Last Descent) — game kinh dị 3D góc nhìn thứ nhất trên trình duyệt lấy cảm hứng từ The Last Elevator &amp; That's Not My Neighbor. Soi Gương 3D, Camera Nhìn Đêm, Đèn UV, Sóng ECG &amp; 18 thực thể!" />
-  <meta name="keywords" content="The Last Elevator, Chuyến Thang Cuối, The Last Descent, game kinh dị 3D, game kinh dị web, That's Not My Neighbor, Three.js horror game, indie browser horror game" />
-  <meta name="theme-color" content="#07080a" />
+  <title>PROJECT T ARCADE — Chuyến Thang Cuối (The Last Descent) | Web Game Kinh Dị 3D</title>
+  <meta name="description" content="Cổng game web kinh dị 3D miễn phí — Chơi ngay Chuyến Thang Cuối (The Last Descent) lấy cảm hứng từ The Last Elevator &amp; That's Not My Neighbor trực tiếp trên trình duyệt!" />
+  <meta name="keywords" content="Project T Arcade, The Last Elevator, Chuyến Thang Cuối, The Last Descent, game kinh dị 3D, chơi game web miễn phí, That's Not My Neighbor, Three.js horror game" />
+  <meta name="theme-color" content="#06080b" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="canonical" href="https://quylqce181625.github.io/the-last-descent/" />
 
   <!-- Open Graph / Social Share Preview -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://quylqce181625.github.io/the-last-descent/" />
-  <meta property="og:title" content="CHUYẾN THANG CUỐI — The Last Descent (3D Horror Game)" />
-  <meta property="og:description" content="Vận hành chiếc thang máy cuối cùng từ Tầng 50 xuống Tầng Trệt. Đón người thật, soi Gương 3D, Camera Nhìn Đêm, Đèn UV &amp; ngăn 18 thực thể dị thường!" />
+  <meta property="og:title" content="PROJECT T ARCADE — Chuyến Thang Cuối (3D Horror Game)" />
+  <meta property="og:description" content="Chơi miễn phí Chuyến Thang Cuối (The Last Descent) ngay trong web — Soi Gương 3D, Camera Nhìn Đêm, Đèn UV, Sóng ECG &amp; 18 thực thể dị thường!" />
   <meta property="og:image" content="https://quylqce181625.github.io/the-last-descent/og-cover.png" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="CHUYẾN THANG CUỐI — The Last Descent (3D Horror Game)" />
-  <meta name="twitter:description" content="Free 3D first-person elevator horror game inspired by The Last Elevator &amp; That's Not My Neighbor. Play right in your browser!" />
+  <meta name="twitter:title" content="PROJECT T ARCADE — The Last Descent (3D Horror Game)" />
+  <meta name="twitter:description" content="Play The Last Descent free right in your browser — 3D horror elevator survival &amp; security inspection portal!" />
   <meta name="twitter:image" content="https://quylqce181625.github.io/the-last-descent/og-cover.png" />
 
   <!-- Structured Data for Google Search Discovery -->
@@ -29,7 +29,7 @@
     "@context": "https://schema.org",
     "@type": "VideoGame",
     "name": "CHUYẾN THANG CUỐI — The Last Descent",
-    "alternateName": ["The Last Descent", "Chuyến Thang Cuối", "The Last Elevator 3D"],
+    "alternateName": ["The Last Descent", "Chuyến Thang Cuối", "Project T Arcade", "The Last Elevator 3D"],
     "description": "Free 3D first-person psychological horror browser game inspired by The Last Elevator and That's Not My Neighbor.",
     "genre": ["Horror", "Psychological Horror", "Indie", "Observation"],
     "gamePlatform": ["Web Browser", "PC"],
@@ -46,435 +46,212 @@
   }
   </script>
 
-  <link rel="stylesheet" href="./src/styles.css" />
+  <link rel="stylesheet" href="./src/portal.css" />
 </head>
 <body>
-  <!-- Fullscreen 3D WebGL Canvas -->
-  <canvas id="game-canvas"></canvas>
+  <!-- Subtle Background Ambient Grid -->
+  <div class="portal-bg-glow"></div>
 
-  <!-- Subtle CRT Scanline + Vignette Horror Filter -->
-  <div id="crt-overlay" class="crt-active"></div>
-  <!-- Dynamic Stress/Danger Crimson Edge Pulse -->
-  <div id="stress-vignette"></div>
-  <!-- Brief Chromatic Glitch Flash on Horror Spikes -->
-  <div id="glitch-flash"></div>
+  <!-- Toast feedback -->
+  <div id="portal-toast" class="portal-toast hidden"></div>
 
-  <!-- Floating Toast Feedback -->
-  <div id="toast-container"></div>
-
-  <!-- ==================== MAIN MENU ==================== -->
-  <div id="menu-screen" class="screen active">
-    <div class="menu-top-bar">
-      <div class="live-rec-badge"><span class="rec-dot"></span> CAM-04 // LIFT SHAFT B</div>
-      <button id="menu-lang-btn" class="lang-pill">VI / EN</button>
-    </div>
-
-    <div class="menu-panel">
-      <div class="menu-eyebrow" data-i18n="gameSubtitle">TẦNG 50 → TẦNG TRỆT • GIAO THỨC KHẨN CẤP</div>
-      <h1 class="menu-title" data-i18n="gameTitle">CHUYẾN THANG CUỐI</h1>
-      <p class="menu-tagline" data-i18n="tagline">Đón người sống sót. Ngăn dị thường. Sống sót xuống tầng trệt.</p>
-
-      <!-- Difficulty Selector -->
-      <div class="diff-selector" id="diff-selector">
-        <button class="diff-pill" data-diff="normal" data-i18n="diffNormal">THƯỜNG</button>
-        <button class="diff-pill active" data-diff="hard" data-i18n="diffHard">KHÓ (ĐỀ XUẤT)</button>
-        <button class="diff-pill diff-nightmare" data-diff="nightmare" data-i18n="diffNightmare">ÁC MỘNG (x2 ĐIỂM)</button>
-      </div>
-
-      <div class="menu-actions">
-        <button id="btn-start-story" class="btn btn-primary" data-i18n="startStory">CỐT TRUYỆN — PHẢN XẠ (TẦNG 50)</button>
-        <button id="btn-start-inspection" class="btn btn-inspect">
-          <span class="new-badge" data-i18n="modeInspectionBadge">MỚI</span>
-          <span data-i18n="startInspection">CHẾ ĐỘ KIỂM DUYỆT AN NINH (XEM XÉT &amp; XÁC MINH)</span>
-        </button>
-        <button id="btn-start-endless" class="btn btn-danger-outline" data-i18n="startEndless">CHẾ ĐỘ VÔ TẬN (TẦNG 99)</button>
-        <div class="menu-sub-actions">
-          <button id="btn-menu-dossier" class="btn btn-ghost" data-i18n="openDossier">SỔ TAY THỰC THỂ</button>
-          <button id="btn-menu-guide" class="btn btn-ghost" data-i18n="howToPlay">HƯỚNG DẪN NHANH</button>
-          <button id="btn-menu-settings" class="btn btn-ghost" data-i18n="settings">CÀI ĐẶT</button>
+  <!-- ==================== TOP NAVIGATION BAR ==================== -->
+  <header class="portal-nav">
+    <div class="nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-icon">▼50</span>
+        <div class="brand-text">
+          <strong>PROJECT T</strong>
+          <span data-p="brandSub">ARCADE HORROR HUB</span>
         </div>
-      </div>
+      </a>
 
-      <div class="menu-stats menu-stats-4">
-        <div class="stat-chip">
-          <span class="stat-label" data-i18n="endingsUnlocked">KẾT THÚC ĐÃ MỞ</span>
-          <strong id="menu-stat-endings">0 / 5</strong>
+      <nav class="nav-links">
+        <a href="#hero" data-p="navHome">Trang chủ</a>
+        <a href="#menu" data-p="navMenu">Menu Game</a>
+        <a href="#progress" data-p="navStats">Thành tích</a>
+        <a href="#toolkit" data-p="navGuide">Công cụ &amp; Phím tắt</a>
+      </nav>
+
+      <div class="nav-right">
+        <div class="search-wrap">
+          <span class="search-icon">⌕</span>
+          <input id="game-search" type="search" placeholder="Tìm game..." data-p-placeholder="searchPlaceholder" />
         </div>
-        <div class="stat-chip">
-          <span class="stat-label" data-i18n="dossierUnlocked">HỒ SƠ ĐÃ GHI</span>
-          <strong id="menu-stat-dossier">0 / 18</strong>
-        </div>
-        <div class="stat-chip">
-          <span class="stat-label" data-i18n="bestInspection">HẠNG KIỂM DUYỆT</span>
-          <strong id="menu-stat-inspect">-</strong>
-        </div>
-        <div class="stat-chip">
-          <span class="stat-label" data-i18n="bestEndless">KỶ LỤC VÔ TẬN</span>
-          <strong id="menu-stat-endless">0</strong>
-        </div>
+        <button id="portal-lang-btn" class="lang-btn">VI ▸ EN</button>
       </div>
     </div>
-  </div>
+  </header>
 
-  <!-- ==================== IN-GAME HUD ==================== -->
-  <div id="hud-screen" class="screen">
-    <!-- Top Bar -->
-    <div class="hud-top">
-      <div class="hud-telemetry">
-        <div class="led-floor-box">
-          <span class="tiny-label" data-i18n="floorLabel">TẦNG</span>
-          <span id="hud-floor" class="led-digits">50</span>
-        </div>
+  <main id="top" class="portal-main">
+    <!-- ==================== FEATURED HERO SHOWCASE ==================== -->
+    <section id="hero" class="hero-section">
+      <div class="hero-card">
+        <div class="hero-bg" style="background-image: url('./og-cover.png');"></div>
+        <div class="hero-scrim"></div>
 
-        <div class="telemetry-grid">
-          <div class="tel-item">
-            <span class="tiny-label" data-i18n="rescuedLabel">ĐÃ CỨU</span>
-            <strong id="hud-rescued">0</strong>
+        <div class="hero-content">
+          <div class="live-pill">
+            <span class="live-dot"></span>
+            <span data-p="heroPill">ĐANG PHÁT HÀNH MIỄN PHÍ • CHƠI NGAY KHÔNG CẦN CÀI ĐẶT</span>
           </div>
-          <div class="tel-item">
-            <span class="tiny-label" data-i18n="cabinLabel">TRONG THANG</span>
-            <strong id="hud-cabin-cap">0/6</strong>
-            <span id="hud-cabin-weight" class="weight-tag">0 kg</span>
+
+          <h1 class="hero-title" data-p="heroTitle">CHUYẾN THANG CUỐI — THE LAST DESCENT</h1>
+          <p class="hero-desc" data-p="heroDesc">
+            Vận hành chiếc thang máy cuối cùng từ Tầng 50 xuống Tầng Trệt trong tòa tháp bị phong tỏa.
+            Đón người sống sót, soi Gương 3D, Camera Nhìn Đêm, Đèn UV, Sóng ECG &amp; chặn đứng 18 thực thể dị thường!
+          </p>
+
+          <div class="hero-tags">
+            <span class="h-tag" data-p="tag1">Kinh dị 3D</span>
+            <span class="h-tag" data-p="tag2">18 Thực thể</span>
+            <span class="h-tag" data-p="tag3">3 Chế độ chơi</span>
+            <span class="h-tag" data-p="tag4">5 Kết thúc</span>
+            <span class="h-tag" data-p="tag5">Song ngữ VI / EN</span>
           </div>
-          <div class="tel-item">
-            <span class="tiny-label" data-i18n="scoreLabel">ĐIỂM</span>
-            <div class="score-row">
-              <strong id="hud-score">0</strong>
-              <span id="hud-streak" class="streak-pill hidden">x1.5</span>
-            </div>
-          </div>
-          <div class="tel-item morale-item">
-            <span class="tiny-label" data-i18n="moraleLabel">TINH THẦN</span>
-            <div class="mini-bar"><div id="hud-morale-fill" class="mini-bar-fill"></div></div>
+
+          <div class="hero-actions">
+            <button id="hero-play-btn" class="p-btn p-btn-primary">
+              <span>▶</span>
+              <span data-p="heroPlayBtn">CHƠI NGAY TRONG WEB</span>
+            </button>
+            <button id="hero-inspect-btn" class="p-btn p-btn-cyan">
+              <span>📋</span>
+              <span data-p="heroInspectBtn">VÀO TRẠM KIỂM DUYỆT</span>
+            </button>
+            <a id="hero-fullscreen-link" href="./play.html" class="p-btn p-btn-ghost" data-p="heroOpenDirect">
+              ⛶ MỞ TOÀN MÀN HÌNH
+            </a>
           </div>
         </div>
       </div>
+    </section>
 
-      <!-- Top-Right Slim Utility Strip (kept compact so 3D Mirror stays unobstructed) -->
-      <div class="hud-utility">
-        <button id="hud-mute-btn" class="util-btn" title="Toggle Audio">🔊</button>
-        <button id="hud-lang-btn" class="util-btn">VI / EN</button>
-        <button id="hud-dossier-btn" class="util-btn"><span data-i18n="btnDossier">SỔ TAY</span> <kbd>B</kbd></button>
-        <button id="hud-pause-btn" class="util-btn"><span data-i18n="btnPause">TẠM DỪNG</span> <kbd>ESC</kbd></button>
+    <!-- ==================== GAME MENU / LIBRARY ==================== -->
+    <section id="menu" class="portal-section">
+      <div class="section-head">
+        <div>
+          <span class="section-eyebrow" data-p="menuEyebrow">THƯ VIỆN TRÒ CHƠI</span>
+          <h2 class="section-title" data-p="menuTitle">MENU GAME</h2>
+        </div>
+
+        <div class="filter-bar" id="filter-bar">
+          <button class="filter-pill active" data-cat="all" data-p="catAll">Tất cả</button>
+          <button class="filter-pill" data-cat="horror" data-p="catHorror">Kinh dị 3D</button>
+          <button class="filter-pill" data-cat="detective" data-p="catDetective">Kiểm duyệt</button>
+          <button class="filter-pill" data-cat="survival" data-p="catSurvival">Sinh tồn</button>
+          <button class="filter-pill" data-cat="upcoming" data-p="catUpcoming">Sắp ra mắt</button>
+        </div>
+      </div>
+
+      <div id="games-grid" class="games-grid"></div>
+      <div id="games-empty" class="games-empty hidden" data-p="noGamesFound">Không tìm thấy game phù hợp với từ khóa của bạn.</div>
+    </section>
+
+    <!-- ==================== LIVE PLAYER STATS SYNCED FROM GAME ==================== -->
+    <section id="progress" class="portal-section">
+      <div class="section-head">
+        <div>
+          <span class="section-eyebrow" data-p="statsEyebrow">ĐỒNG BỘ TỰ ĐỘNG TỪ TRÌNH DUYỆT</span>
+          <h2 class="section-title" data-p="statsTitle">HỒ SƠ THÀNH TÍCH CỦA BẠN</h2>
+        </div>
+        <button id="share-portal-btn" class="p-btn p-btn-ghost" data-p="shareBtn">🔗 SAO CHÉP LINK CHIA SẺ</button>
+      </div>
+
+      <div class="stats-strip">
+        <div class="p-stat-card">
+          <span class="p-stat-label" data-p="statEndings">KẾT THÚC ĐÃ MỞ</span>
+          <strong id="p-stat-endings" class="p-stat-val">0 / 5</strong>
+        </div>
+        <div class="p-stat-card">
+          <span class="p-stat-label" data-p="statDossier">HỒ SƠ THỰC THỂ</span>
+          <strong id="p-stat-dossier" class="p-stat-val">0 / 18</strong>
+        </div>
+        <div class="p-stat-card">
+          <span class="p-stat-label" data-p="statRank">HẠNG KIỂM DUYỆT</span>
+          <strong id="p-stat-rank" class="p-stat-val accent-amber">-</strong>
+        </div>
+        <div class="p-stat-card">
+          <span class="p-stat-label" data-p="statEndless">KỶ LỤC VÔ TẬN</span>
+          <strong id="p-stat-endless" class="p-stat-val">0</strong>
+        </div>
+        <div class="p-stat-card">
+          <span class="p-stat-label" data-p="statMedals">DANH HIỆU &amp; BĂNG GHI</span>
+          <strong id="p-stat-medals" class="p-stat-val accent-green">0/8 • 0/6</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SURVIVAL TOOLKIT & CONTROLS SHOWCASE ==================== -->
+    <section id="toolkit" class="portal-section">
+      <div class="section-head">
+        <div>
+          <span class="section-eyebrow" data-p="guideEyebrow">CẨM NANG SINH TỒN</span>
+          <h2 class="section-title" data-p="guideTitle">CÔNG CỤ SOI DỊ THƯỜNG &amp; PHÍM TẮT</h2>
+        </div>
+      </div>
+
+      <div class="toolkit-grid" id="toolkit-grid"></div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="portal-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>PROJECT T ARCADE</strong> — <span data-p="footerNote">Cổng game kinh dị 3D chạy trực tiếp trên trình duyệt (Three.js + Web Audio API).</span>
+      </div>
+      <div class="footer-links">
+        <a href="./play.html" data-p="footerDirect">Chơi toàn màn hình</a>
+        <a href="https://github.com/quylqce181625/the-last-descent" target="_blank" rel="noopener">GitHub Repo</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== EMBEDDED ARCADE GAME PLAYER STAGE ==================== -->
+  <div id="arcade-stage" class="arcade-stage hidden" aria-hidden="true">
+    <div class="arcade-topbar">
+      <div class="arcade-left">
+        <button id="arcade-back-btn" class="arc-btn arc-btn-back">← <span data-p="backToHub">Về Menu Game</span></button>
+        <div class="arcade-title-wrap">
+          <span class="rec-dot"></span>
+          <strong id="arcade-game-title">CHUYẾN THANG CUỐI</strong>
+        </div>
+      </div>
+
+      <div class="arcade-right">
+        <button id="arcade-controls-btn" class="arc-btn">⌨ <span data-p="btnControls">Phím tắt</span></button>
+        <button id="arcade-reload-btn" class="arc-btn">↻ <span data-p="btnReload">Tải lại</span></button>
+        <button id="arcade-share-btn" class="arc-btn">🔗 <span data-p="btnShareShort">Chia sẻ</span></button>
+        <button id="arcade-fs-btn" class="arc-btn arc-btn-accent">⛶ <span data-p="btnFullscreen">Toàn màn hình</span></button>
       </div>
     </div>
 
-    <!-- Center-Top Malfunction / Status Alert Banner -->
-    <div id="alert-banner" class="alert-banner hidden">
-      <div id="alert-text"></div>
-      <div id="alert-bar-wrap" class="alert-bar-wrap hidden">
-        <div id="alert-bar-fill" class="alert-bar-fill"></div>
-      </div>
+    <!-- Collapsible Quick Controls Reference Drawer -->
+    <div id="arcade-controls-drawer" class="arcade-controls-drawer hidden">
+      <span><kbd>SPACE</kbd> / <kbd>D</kbd> <em data-p="kClose">Đóng cửa / Từ chối / Phanh</em></span>
+      <span><kbd>A</kbd> <em data-p="kAdmit">Cho vào (Kiểm duyệt)</em></span>
+      <span><kbd>F</kbd> <em data-p="kUV">Đèn UV</em></span>
+      <span><kbd>G</kbd> <em data-p="kMirror">Gương 3D</em></span>
+      <span><kbd>C</kbd> <em data-p="kCctv">Cam Sau</em></span>
+      <span><kbd>V</kbd> / <kbd>RMB</kbd> <em data-p="kZoom">Soi gần</em></span>
+      <span><kbd>Q</kbd> <em data-p="kEmp">Xung Điện</em></span>
+      <span><kbd>1</kbd>-<kbd>4</kbd> <em data-p="kScreen">Thẩm vấn / ECG / Gọi phòng</em></span>
+      <span><kbd>R</kbd> <em data-p="kBreaker">Sửa điện</em></span>
+      <span><kbd>B</kbd> <em data-p="kDossier">Sổ tay</em></span>
     </div>
 
-    <!-- Left Side Cabin Manifest (Crucial for spotting Doppelgängers!) -->
-    <aside id="manifest-panel" class="manifest-panel">
-      <div class="panel-header" data-i18n="manifestHeader">HÀNH KHÁCH TRONG THANG</div>
-      <div id="manifest-list" class="manifest-list"></div>
-    </aside>
-
-    <!-- Left Side Security Checkpoint Clipboard (Inspection Mode ONLY — NO timer bar!) -->
-    <aside id="inspection-panel" class="inspection-panel hidden">
-      <div class="insp-head">
-        <span class="insp-title" data-i18n="inspPanelTitle">TRẠM KIỂM DUYỆT CƯ DÂN</span>
-        <span id="insp-case-badge" class="insp-case-badge">HỒ SƠ #1/13</span>
-      </div>
-
-      <div class="insp-codeword-strip">
-        <span data-i18n="inspCodewordLabel">MẬT KHẨU HÔM NAY</span>:
-        <strong id="insp-codeword-val">BÌNH MINH 04</strong>
-      </div>
-
-      <div id="insp-cabin-strip" class="insp-cabin-strip hidden"></div>
-
-      <div class="insp-card">
-        <div class="insp-card-title" data-i18n="inspRegistryTitle">SỔ ĐĂNG KÝ TÒA NHÀ</div>
-        <div class="insp-row"><span data-i18n="inspFieldName">Họ tên</span><strong id="reg-name">-</strong></div>
-        <div class="insp-row"><span data-i18n="inspFieldRoom">Phòng</span><strong id="reg-room">-</strong></div>
-        <div class="insp-row"><span data-i18n="inspFieldRole">Trang phục / Vai trò</span><strong id="reg-role">-</strong></div>
-      </div>
-
-      <div class="insp-card insp-id-card">
-        <div id="insp-stamp" class="insp-stamp hidden">ĐÃ DUYỆT</div>
-        <div class="insp-card-title" data-i18n="inspIdCardTitle">THẺ CƯ DÂN XUẤT TRÌNH</div>
-        <div class="insp-id-layout">
-          <canvas id="id-photo-canvas" class="id-photo-canvas" width="52" height="62"></canvas>
-          <div class="insp-id-fields">
-            <div class="insp-row"><span data-i18n="inspFieldName">Họ tên</span><strong id="id-name">-</strong></div>
-            <div class="insp-row"><span data-i18n="inspFieldRoom">Phòng</span><strong id="id-room">-</strong></div>
-            <div class="insp-row"><span data-i18n="inspFieldCode">Mã cư dân</span><strong id="id-code">-</strong></div>
-            <div class="insp-row"><span data-i18n="inspFieldExpiry">Hạn thẻ</span><strong id="id-expiry">-</strong></div>
-          </div>
-        </div>
-        <div class="insp-row insp-seal-row">
-          <span data-i18n="inspFieldSeal">Dấu chìm UV</span>
-          <strong id="id-seal" class="seal-hidden">Bật Đèn UV [F] để soi</strong>
-        </div>
-      </div>
-
-      <div class="insp-bio-box" id="insp-bio-box">
-        <canvas id="ecg-canvas" class="ecg-canvas" width="240" height="28"></canvas>
-        <div id="insp-bio-readout" class="insp-bio-idle" data-i18n="inspBioIdle">Chưa quét sinh trắc</div>
-      </div>
-
-      <div class="insp-actions insp-actions-grid">
-        <button id="insp-ask-id" class="insp-btn"><kbd>1</kbd> <span data-i18n="inspBtnAskId">Hỏi Tên &amp; Phòng</span> <em class="pwr-cost">-8%</em></button>
-        <button id="insp-ask-code" class="insp-btn"><kbd>2</kbd> <span data-i18n="inspBtnAskCode">Hỏi Mật Khẩu</span> <em class="pwr-cost">-10%</em></button>
-        <button id="insp-bio-scan" class="insp-btn insp-btn-bio"><kbd>3</kbd> <span data-i18n="inspBtnBioScan">Quét Sinh Trắc</span> <em class="pwr-cost">-20%</em></button>
-        <button id="insp-call-room" class="insp-btn insp-btn-phone"><kbd>4</kbd> <span data-i18n="inspBtnCallRoom">Gọi Xác Nhận Phòng</span> <em class="pwr-cost">-20%</em></button>
-      </div>
-    </aside>
-
-    <!-- Bottom Area: Radio Feed + Intercom Subtitle + Elevator Control Deck -->
-    <div class="hud-bottom">
-      <div class="comms-row">
-        <div id="radio-box" class="comms-box radio-box">
-          <div class="comms-label" data-i18n="radioHeader">KÊNH BỘ ĐÀM / HÀNH KHÁCH</div>
-          <div id="radio-text" class="comms-text">...</div>
-        </div>
-
-        <div id="intercom-box" class="comms-box intercom-box hidden">
-          <div class="comms-label" data-i18n="intercomHeader">LOA HÀNH LANG</div>
-          <div id="intercom-text" class="comms-text"></div>
-        </div>
-      </div>
-
-      <div class="control-deck">
-        <button id="ctrl-uv" class="ctrl-btn ctrl-uv" title="UV Lamp & Grid Power [F]">
-          <div class="ctrl-top">
-            <span class="ctrl-icon">✦</span>
-            <span data-i18n="btnUV">ĐÈN UV</span>
-            <span id="uv-pct" class="uv-pct">100%</span>
-            <kbd>F</kbd>
-          </div>
-          <div class="uv-bar"><div id="uv-bar-fill" class="uv-bar-fill"></div></div>
-        </button>
-
-        <button id="ctrl-emp" class="ctrl-btn ctrl-emp" title="Door EMP Shockwave [Q]">
-          <div class="ctrl-top">
-            <span class="ctrl-icon">⚡</span>
-            <span data-i18n="btnEMP">XUNG ĐIỆN</span>
-            <kbd>Q</kbd>
-          </div>
-          <div id="emp-charges" class="ctrl-sub emp-pips">⚡⚡ 2</div>
-        </button>
-
-        <button id="ctrl-zoom" class="ctrl-btn ctrl-zoom" title="Close-up Zoom [V / RMB]">
-          <div class="ctrl-top">
-            <span class="ctrl-icon">◎</span>
-            <span data-i18n="btnZoom">SOI GẦN</span>
-            <kbd>V</kbd>
-          </div>
-          <div class="ctrl-sub">ZOOM / RMB</div>
-        </button>
-
-        <button id="ctrl-intercom" class="ctrl-btn ctrl-intercom" title="Intercom [E]">
-          <div class="ctrl-top">
-            <span class="ctrl-icon">◉</span>
-            <span data-i18n="btnIntercom">LOA INTERCOM</span>
-            <kbd>E</kbd>
-          </div>
-          <div id="intercom-status" class="ctrl-sub">READY</div>
-        </button>
-
-        <!-- Inspection Mode Green ADMIT Button -->
-        <button id="ctrl-admit" class="ctrl-btn ctrl-admit hidden" title="Admit Passenger [A]">
-          <span class="close-main" data-i18n="btnAdmit">CHO VÀO THANG</span>
-          <span class="close-key">A</span>
-        </button>
-
-        <!-- Reflex Close / Inspection Deny Button -->
-        <button id="ctrl-close" class="ctrl-btn ctrl-close" title="Close Doors / Deny [SPACE / D]">
-          <span class="close-main" id="ctrl-close-label" data-i18n="btnClose">ĐÓNG CỬA</span>
-          <span class="close-key" id="ctrl-close-key">SPACE</span>
-        </button>
-
-        <button id="ctrl-cctv" class="ctrl-btn ctrl-cctv" title="Rear Night-Vision CCTV [C]">
-          <div class="ctrl-top">
-            <span class="ctrl-icon">▣</span>
-            <span data-i18n="btnCCTV">CAM SAU</span>
-            <kbd>C</kbd>
-          </div>
-          <div class="ctrl-sub">NIGHT-VIS</div>
-        </button>
-
-        <button id="ctrl-mirror" class="ctrl-btn ctrl-mirror" title="Inspect 3D Mirror [G]">
-          <div class="ctrl-top">
-            <span class="ctrl-icon">◈</span>
-            <span data-i18n="btnMirror">SOI GƯƠNG</span>
-            <kbd>G</kbd>
-          </div>
-          <div class="ctrl-sub">3D CAM</div>
-        </button>
-
-        <button id="ctrl-breaker" class="ctrl-btn ctrl-breaker hidden" title="Hold to Reset Breaker [R]">
-          <div class="ctrl-top">
-            <span class="ctrl-icon">⚡</span>
-            <span data-i18n="btnBreaker">GIỮ SỬA NGUỒN</span>
-            <kbd>R</kbd>
-          </div>
-          <div class="uv-bar"><div id="breaker-bar-fill" class="breaker-bar-fill"></div></div>
-        </button>
-      </div>
+    <div class="arcade-frame-wrap" id="arcade-frame-wrap">
+      <iframe
+        id="game-iframe"
+        title="CHUYẾN THANG CUỐI — THE LAST DESCENT"
+        src="about:blank"
+        allow="fullscreen; autoplay"
+        allowfullscreen
+      ></iframe>
     </div>
   </div>
 
-  <!-- ==================== MODALS ==================== -->
-  <!-- Entity Dossier & Medals Modal -->
-  <div id="dossier-modal" class="modal hidden">
-    <div class="modal-card modal-wide">
-      <div class="modal-head">
-        <div class="modal-tabs">
-          <button id="tab-btn-dossier" class="tab-btn active" data-i18n="tabDossier">HỒ SƠ THỰC THỂ</button>
-          <button id="tab-btn-medals" class="tab-btn" data-i18n="tabMedals">DANH HIỆU</button>
-          <button id="tab-btn-logs" class="tab-btn" data-i18n="tabLogs">NHẬT KÝ SỰ CỐ</button>
-        </div>
-        <button class="modal-close" data-close-modal="dossier-modal">✕</button>
-      </div>
-      <div id="dossier-grid" class="dossier-grid"></div>
-      <div id="medals-grid" class="dossier-grid hidden"></div>
-      <div id="logs-grid" class="dossier-grid hidden"></div>
-    </div>
-  </div>
-
-  <!-- Quick Guide Modal -->
-  <div id="guide-modal" class="modal hidden">
-    <div class="modal-card">
-      <div class="modal-head">
-        <h2 data-i18n="guideTitle">QUY TRÌNH VẬN HÀNH THANG MÁY KHẨN CẤP</h2>
-        <button class="modal-close" data-close-modal="guide-modal">✕</button>
-      </div>
-      <div id="guide-body" class="guide-body"></div>
-      <div class="modal-foot">
-        <button class="btn btn-primary" data-close-modal="guide-modal" data-i18n="close">ĐÓNG</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Settings Modal -->
-  <div id="settings-modal" class="modal hidden">
-    <div class="modal-card modal-narrow">
-      <div class="modal-head">
-        <h2 data-i18n="settingsTitle">CÀI ĐẶT HỆ THỐNG</h2>
-        <button class="modal-close" data-close-modal="settings-modal">✕</button>
-      </div>
-      <div class="settings-list">
-        <label class="setting-row">
-          <span data-i18n="volumeLabel">Âm lượng tổng</span>
-          <input id="setting-volume" type="range" min="0" max="1" step="0.02" value="0.72" />
-        </label>
-        <label class="setting-row">
-          <span data-i18n="crtLabel">Hiệu ứng nhiễu màn hình VHS / Scanline</span>
-          <input id="setting-crt" type="checkbox" checked />
-        </label>
-        <div class="setting-row">
-          <span data-i18n="langLabel">Ngôn ngữ (Language)</span>
-          <button id="setting-lang-btn" class="lang-pill">VI / EN</button>
-        </div>
-        <div class="setting-row danger-row">
-          <button id="setting-reset-btn" class="btn btn-danger-outline" data-i18n="resetSave">XÓA DỮ LIỆU LƯU</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Safe Transfer Floor Tactical Upgrade Modal -->
-  <div id="safe-upgrade-modal" class="modal hidden">
-    <div class="modal-card">
-      <div class="modal-head">
-        <h2 id="safe-modal-title">TẦNG TRUNG CHUYỂN AN TOÀN — CHỌN NÂNG CẤP</h2>
-      </div>
-      <div class="safe-upgrade-body">
-        <p class="safe-modal-sub" data-i18n="safeModalSub">Cư dân trong thang đã sơ tán an toàn &amp; Điện Lưới đã hồi 100%. Chọn 1 nâng cấp từ đội kỹ thuật để tiếp tục:</p>
-        <div class="safe-upgrade-grid">
-          <button class="upgrade-card" data-upgrade="battery">
-            <div class="upg-icon">🔋</div>
-            <h3 data-i18n="upgBatteryTitle">PIN LƯỚI SIÊU TỤ</h3>
-            <p data-i18n="upgBatteryDesc">Giảm 28% điện tiêu thụ của mọi công cụ soi &amp; tăng tốc độ sạc giữa các tầng.</p>
-          </button>
-          <button class="upgrade-card" data-upgrade="emp">
-            <div class="upg-icon">⚡</div>
-            <h3 data-i18n="upgEmpTitle">TỤ XUNG ĐIỆN +1</h3>
-            <p data-i18n="upgEmpDesc">Hồi đầy Xung Điện [Q] và tăng giới hạn tối đa thêm +1 lần bắn!</p>
-          </button>
-          <button class="upgrade-card" data-upgrade="doors">
-            <div class="upg-icon">⚙</div>
-            <h3 data-i18n="upgDoorsTitle">CỬA THỦY LỰC TĂNG ÁP</h3>
-            <p data-i18n="upgDoorsDesc">Tăng +35% tốc độ đóng cửa (bỏ qua chậm do quá tải) &amp; giảm 50% tỷ lệ kẹt cửa.</p>
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Pause Modal -->
-  <div id="pause-modal" class="modal hidden">
-    <div class="modal-card modal-narrow">
-      <div class="modal-head">
-        <h2 data-i18n="btnPause">TẠM DỪNG</h2>
-      </div>
-      <div class="pause-actions">
-        <button id="pause-resume" class="btn btn-primary" data-i18n="continueBtn">TIẾP TỤC</button>
-        <button id="pause-guide" class="btn btn-ghost" data-i18n="howToPlay">HƯỚNG DẪN NHANH</button>
-        <button id="pause-settings" class="btn btn-ghost" data-i18n="settings">CÀI ĐẶT</button>
-        <button id="pause-menu" class="btn btn-danger-outline" data-i18n="backMenu">VỀ MÀN HÌNH CHÍNH</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== ENDING / DEATH SCREEN ==================== -->
-  <div id="ending-screen" class="screen">
-    <div class="ending-card">
-      <div class="ending-top-row">
-        <div id="ending-tag" class="ending-tag">ENDING</div>
-        <div id="ending-rank-badge" class="rank-badge">S</div>
-      </div>
-      <h2 id="ending-title" class="ending-title">...</h2>
-      <p id="ending-desc" class="ending-desc">...</p>
-
-      <!-- Post-Mortem Clue Box (shown when killed by an anomaly) -->
-      <div id="death-clue-box" class="death-clue-box hidden">
-        <div class="death-clue-header">
-          <span data-i18n="deathKilledBy">BỊ HẠ GỤC BỞI</span>:
-          <strong id="death-entity-name"></strong>
-        </div>
-        <div class="death-clue-row">
-          <span data-i18n="deathMissedClue">Dấu hiệu bạn đã bỏ lỡ</span>:
-          <span id="death-entity-clue"></span>
-        </div>
-      </div>
-
-      <div class="ending-stats-grid">
-        <div class="e-stat">
-          <span data-i18n="summaryRescued">Cư dân đã cứu</span>
-          <strong id="end-rescued">0</strong>
-        </div>
-        <div class="e-stat">
-          <span data-i18n="summaryBlocked">Thực thể đã chặn</span>
-          <strong id="end-blocked">0</strong>
-        </div>
-        <div class="e-stat">
-          <span data-i18n="summaryAbandoned">Người thật bị bỏ rơi</span>
-          <strong id="end-abandoned">0</strong>
-        </div>
-        <div class="e-stat">
-          <span data-i18n="summaryFloorReached">Tầng sâu nhất đạt tới</span>
-          <strong id="end-floor">1</strong>
-        </div>
-        <div class="e-stat">
-          <span data-i18n="summaryFinalScore">Tổng điểm</span>
-          <strong id="end-score">0</strong>
-        </div>
-      </div>
-
-      <div class="ending-actions">
-        <button id="end-play-again" class="btn btn-primary" data-i18n="playAgain">CHƠI LẠI</button>
-        <button id="end-open-dossier" class="btn btn-ghost" data-i18n="openDossier">SỔ TAY THỰC THỂ</button>
-        <button id="end-back-menu" class="btn btn-danger-outline" data-i18n="backMenu">VỀ MÀN HÌNH CHÍNH</button>
-      </div>
-    </div>
-  </div>
-
-  <script type="module" src="./src/main.js"></script>
+  <script type="module" src="./src/portal.js"></script>
 </body>
 </html>

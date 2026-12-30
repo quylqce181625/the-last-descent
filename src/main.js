@@ -994,7 +994,23 @@ window.addEventListener('keyup', (e) => {
 
 // Initial UI paint
 applyLocalization();
-showScreen('menu');
+
+// Support direct deep-link launch from the Game Portal Menu (e.g. play.html?mode=inspection&lang=vi)
+const urlParams = new URLSearchParams(window.location.search);
+const paramLang = urlParams.get('lang');
+if (paramLang === 'vi' || paramLang === 'en') {
+  i18n.setLang(paramLang);
+  game.save.lang = paramLang;
+  applyLocalization();
+}
+const paramMode = urlParams.get('mode');
+if (paramMode === 'story' || paramMode === 'inspection' || paramMode === 'endless') {
+  lastModePlayed = paramMode;
+  showScreen('hud');
+  game.startNewRun(paramMode);
+} else {
+  showScreen('menu');
+}
 
 // ==================== ANIMATION LOOP ====================
 let prevTime = performance.now();
