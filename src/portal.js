@@ -1,8 +1,6 @@
 import { GAMES_CATALOG } from './data/gamesCatalog.js';
 
 const DESCENT_SAVE_KEY = 'chuyen_thang_cuoi_save_v1';
-const SHINOBI_BEST_KEY = 'shinobi_wuwa_best';
-const SHINOBI_META_KEY = 'shinobi_wuwa_meta_v2';
 const RECENT_KEY = 'project_t_recent_v1';
 
 const PORTAL_STRINGS = {
@@ -14,10 +12,9 @@ const PORTAL_STRINGS = {
     searchPlaceholder: 'Tìm game...',
     menuEyebrow: 'THƯ VIỆN GAME 3D TRÌNH DUYỆT • MIỄN PHÍ',
     menuTitle: 'MENU GAME',
-    catAll: 'Tất cả (4)',
-    catPlayable: 'Chơi ngay (2)',
+    catAll: 'Tất cả (3)',
+    catPlayable: 'Chơi ngay (1)',
     catHorror: 'Kinh dị',
-    catAction: 'Hành động 3D',
     catUpcoming: 'Sắp ra mắt (2)',
     recentLabel: 'CHƠI GẦN ĐÂY:',
     recentResume: '▶ Tiếp tục ngay',
@@ -35,17 +32,11 @@ const PORTAL_STRINGS = {
     shareBtn: '🔗 Chia sẻ cổng game',
     shareGameBtn: '🔗 Sao chép link game',
     statProgressDescent: 'Tiến độ sưu tập Thang Máy Số 04 (Kết thúc + Thực thể + Danh hiệu + Băng ghi)',
-    statProgressProjectA: 'Tiến độ Chiến Dịch PROJECT A',
     statEndings: 'KẾT THÚC ĐÃ MỞ',
     statDossier: 'HỒ SƠ THỰC THỂ',
     statRank: 'HẠNG KIỂM DUYỆT',
     statEndless: 'KỶ LỤC VÔ TẬN',
     statMedals: 'DANH HIỆU & BĂNG GHI',
-    statShinobiChap: 'CHƯƠNG CHIẾN DỊCH',
-    statShinobiRank: 'ĐIỂM RANK (RP)',
-    statShinobiWins: 'CHIẾN THẮNG / TRẬN',
-    statShinobiCombat: 'ĐÀN ĐAO • TIÊU DIỆT',
-    statShinobiLoot: 'VŨ KHÍ • MAX COMBO',
     detailFeaturesHead: 'TÍNH NĂNG CHÍNH',
     detailControlsHead: 'PHÍM ĐIỀU KHIỂN NHANH',
     detailRoadmapHead: 'LỘ TRÌNH PHÁT TRIỂN',
@@ -53,10 +44,8 @@ const PORTAL_STRINGS = {
     guideEyebrow: 'CẨM NANG & PHÍM TẮT',
     guideTitle: 'HƯỚNG DẪN CHƠI NHANH',
     guideTabDescent: '🏢 Thang Máy Số 04',
-    guideTabProjectA: '⚔ Project A',
     footerNote: 'Cổng game web 3D chạy trực tiếp trên trình duyệt (Three.js + Web Audio API).',
     footerDescent: 'Thang Máy Số 04',
-    footerProjectA: 'Project A',
     backToHub: 'Về Menu Game',
     btnControls: 'Phím tắt',
     btnReload: 'Tải lại',
@@ -103,44 +92,6 @@ const PORTAL_STRINGS = {
           title: 'Hầm Lò B3 — Camera Nhiệt FLIR',
           desc: 'Nhìn xuyên hơi nóng dày đặc: Người thật 36.8°C vàng ấm, Quái lạnh băng tím xanh 13.9°C hoặc sốt đỏ rực 44.6°C!'
         }
-      ],
-      'project-a': [
-        {
-          icon: '⚔',
-          key: 'LMB / J',
-          title: 'Combo Đánh Thường & Trọng Kích Forte',
-          desc: 'Chuỗi đòn liên hoàn mượt mà; giữ chuột trái / phím J khi đầy thanh Forte để tung đòn Trọng Kích phá giáp.'
-        },
-        {
-          icon: '✨',
-          key: 'RMB / SHIFT',
-          title: 'Lướt Né Hoàn Hảo & Đàn Đao Vòng Vàng',
-          desc: 'Lướt né đúng khoảnh khắc hoặc tung đòn khi vòng vàng xuất hiện để kích hoạt Parry phản công chí mạng!'
-        },
-        {
-          icon: '⚡',
-          key: 'Q / E / R',
-          title: 'Bộ 3 Kỹ Năng Cộng Hưởng & Tuyệt Kỹ Vũ Khí',
-          desc: 'Q thi triển Kỹ năng Nhân vật, E dùng Kỹ năng Vũ khí, R bùng nổ Tuyệt kỹ Vũ khí (KN3) dọn chiến trường.'
-        },
-        {
-          icon: '🔥',
-          key: 'G',
-          title: 'Mở Hòm Tiếp Tế, Rèn Vũ Khí +5 & Rút Quân',
-          desc: 'Thu thập trang bị từ Hòm Vàng, cường hóa vũ khí lên +5 và tương tác điểm Rút Quân sau khi diệt Boss.'
-        },
-        {
-          icon: '🎥',
-          key: 'C / V',
-          title: 'Camera 3D Góc Nhìn Thứ 3 & Xoay Chuột',
-          desc: 'Đổi chế độ Camera 3D mượt mà, xoay chuột 360° linh hoạt trong mọi chương chiến dịch.'
-        },
-        {
-          icon: '🏯',
-          key: 'TAB',
-          title: '6 Chiến Binh, 7 Chương & Phòng Tập',
-          desc: 'Tự do chuyển đổi giữa 6 Chiến Binh nguyên tố khác biệt lối đánh, tùy biến Build và thử combo tại Phòng Tập!'
-        }
       ]
     }
   },
@@ -152,10 +103,9 @@ const PORTAL_STRINGS = {
     searchPlaceholder: 'Search games...',
     menuEyebrow: 'BROWSER 3D GAME LIBRARY • FREE TO PLAY',
     menuTitle: 'GAME MENU',
-    catAll: 'All (4)',
-    catPlayable: 'Playable (2)',
+    catAll: 'All (3)',
+    catPlayable: 'Playable (1)',
     catHorror: 'Horror',
-    catAction: '3D Action',
     catUpcoming: 'Coming Soon (2)',
     recentLabel: 'RECENTLY PLAYED:',
     recentResume: '▶ Resume Now',
@@ -173,17 +123,11 @@ const PORTAL_STRINGS = {
     shareBtn: '🔗 Share Portal',
     shareGameBtn: '🔗 Copy Game Link',
     statProgressDescent: 'Lift No. 04 Collection Completion (Endings + Dossier + Medals + Tapes)',
-    statProgressProjectA: 'PROJECT A Campaign Progress',
     statEndings: 'ENDINGS UNLOCKED',
     statDossier: 'ENTITY DOSSIER',
     statRank: 'INSPECTION RANK',
     statEndless: 'ENDLESS HIGH SCORE',
     statMedals: 'MEDALS & TAPES',
-    statShinobiChap: 'CAMPAIGN CHAPTER',
-    statShinobiRank: 'RANK POINTS (RP)',
-    statShinobiWins: 'VICTORIES / RUNS',
-    statShinobiCombat: 'PARRIES • KILLS',
-    statShinobiLoot: 'WEAPONS • MAX COMBO',
     detailFeaturesHead: 'KEY FEATURES',
     detailControlsHead: 'QUICK CONTROLS',
     detailRoadmapHead: 'DEVELOPMENT ROADMAP',
@@ -191,10 +135,8 @@ const PORTAL_STRINGS = {
     guideEyebrow: 'BRIEFING & CONTROLS',
     guideTitle: 'QUICK PLAY GUIDE',
     guideTabDescent: '🏢 Lift No. 04',
-    guideTabProjectA: '⚔ Project A',
     footerNote: 'Browser-native 3D web game hub powered by Three.js & Web Audio API.',
     footerDescent: 'Lift No. 04',
-    footerProjectA: 'Project A',
     backToHub: 'Back to Game Menu',
     btnControls: 'Controls',
     btnReload: 'Restart',
@@ -240,44 +182,6 @@ const PORTAL_STRINGS = {
           key: 'T',
           title: 'Reactor B3 — FLIR Thermal Visor',
           desc: 'Pierces thick reactor steam: Real humans glow 36.8°C amber, anomalies read ice-cold 13.9°C violet or 44.6°C crimson!'
-        }
-      ],
-      'project-a': [
-        {
-          icon: '⚔',
-          key: 'LMB / J',
-          title: 'Combo Strikes & Forte Heavy Attack',
-          desc: 'Chain melee combos and hold LMB / J when your Forte gauge is charged to unleash armor-breaking heavies.'
-        },
-        {
-          icon: '✨',
-          key: 'RMB / SHIFT',
-          title: 'Perfect Dodge & Golden Ring Parry',
-          desc: 'Time dodges or counter-strike golden rings to trigger devastating parries and stagger bosses.'
-        },
-        {
-          icon: '⚡',
-          key: 'Q / E / R',
-          title: 'Resonance Skills & Weapon Ultimate',
-          desc: 'Trigger Character Skill [Q], Weapon Skill [E], and unleash your Weapon Ultimate [R] to clear waves.'
-        },
-        {
-          icon: '🔥',
-          key: 'G',
-          title: 'Supply Crates, +5 Forge & Extraction',
-          desc: 'Open Golden Crates, upgrade weapons up to +5, and interact with Extraction beacons after defeating bosses.'
-        },
-        {
-          icon: '🎥',
-          key: 'C / V',
-          title: 'Third-Person 3D Camera & Mouse Look',
-          desc: 'Switch 3D camera angles smoothly and rotate 360° across every campaign arena.'
-        },
-        {
-          icon: '🏯',
-          key: 'TAB',
-          title: '6 Elemental Fighters, 7 Chapters & Arena',
-          desc: 'Master 6 distinct elemental fighters, customize builds, and practice combos in the Training Arena!'
         }
       ]
     }
@@ -404,54 +308,25 @@ function renderRecentBar() {
   recentResumeBtn.onclick = () => openArcadePlayer(g, rec.overrideUrl, label);
 }
 
-// ==================== DUAL-GAME LIVE SYNCED STATS ====================
+// ==================== LIVE SYNCED STATS ====================
 function renderSyncedStats() {
-  let cards = [];
-  let pct = 0;
-  let fillColor = 'var(--cyan)';
-
-  if (activeStatsGame === 'project-a') {
-    const best = readJsonStorage(SHINOBI_BEST_KEY, {});
-    const meta = readJsonStorage(SHINOBI_META_KEY, {});
-    const career = meta.careerStats || {};
-    const chap = Math.max(1, Math.min(7, Number(meta.campaignUnlockedChapter) || Number(meta.opsStats?.deepestSector) || 1));
-    const rp = Number(meta.rankPoints) || 0;
-    const wins = Number(career.victories) || 0;
-    const runs = Number(career.totalRuns) || 0;
-    const parries = Number(career.totalParries) || 0;
-    const kills = Number(career.totalKills) || 0;
-    const weapons = Array.isArray(meta.unlockedWeapons) ? meta.unlockedWeapons.length : 1;
-    const maxCombo = Number(best.maxCombo) || 0;
-
-    pct = Math.round(((wins > 0 ? chap : Math.max(0, chap - 1)) / 7) * 100);
-    fillColor = 'var(--gold)';
-    progressLabel.textContent = t('statProgressProjectA');
-    cards = [
-      { label: t('statShinobiChap'), val: `${chap} / 7`, cls: 'accent-gold' },
-      { label: t('statShinobiRank'), val: `${rp} RP`, cls: '' },
-      { label: t('statShinobiWins'), val: `${wins} / ${runs}`, cls: 'accent-green' },
-      { label: t('statShinobiCombat'), val: `${parries} • ${kills}`, cls: 'accent-amber' },
-      { label: t('statShinobiLoot'), val: `${weapons} • ${maxCombo}x`, cls: '' }
-    ];
-  } else {
-    const save = readJsonStorage(DESCENT_SAVE_KEY, {});
-    const endings = (save.endings || []).filter((e) => ['true', 'survivor', 'cold', 'secret', 'bad'].includes(e)).length;
-    const dossierCount = Object.keys(save.dossier || {}).length;
-    const medalsCount = (save.medals || []).length;
-    const logsCount = (save.loreLogs || []).length;
-    const totalCollected = endings + dossierCount + medalsCount + logsCount;
-    const totalPossible = 5 + 20 + 11 + 6;
-    pct = Math.min(100, Math.round((totalCollected / totalPossible) * 100));
-    fillColor = 'var(--red)';
-    progressLabel.textContent = t('statProgressDescent');
-    cards = [
-      { label: t('statEndings'), val: `${endings} / 5`, cls: '' },
-      { label: t('statDossier'), val: `${dossierCount} / 20`, cls: '' },
-      { label: t('statRank'), val: save.bestInspectionRank || '-', cls: 'accent-amber' },
-      { label: t('statEndless'), val: String(save.bestEndlessScore || 0), cls: '' },
-      { label: t('statMedals'), val: `${medalsCount}/11 • ${logsCount}/6`, cls: 'accent-green' }
-    ];
-  }
+  const save = readJsonStorage(DESCENT_SAVE_KEY, {});
+  const endings = (save.endings || []).filter((e) => ['true', 'survivor', 'cold', 'secret', 'bad'].includes(e)).length;
+  const dossierCount = Object.keys(save.dossier || {}).length;
+  const medalsCount = (save.medals || []).length;
+  const logsCount = (save.loreLogs || []).length;
+  const totalCollected = endings + dossierCount + medalsCount + logsCount;
+  const totalPossible = 5 + 20 + 11 + 6;
+  const pct = Math.min(100, Math.round((totalCollected / totalPossible) * 100));
+  const fillColor = 'var(--red)';
+  progressLabel.textContent = t('statProgressDescent');
+  const cards = [
+    { label: t('statEndings'), val: `${endings} / 5`, cls: '' },
+    { label: t('statDossier'), val: `${dossierCount} / 20`, cls: '' },
+    { label: t('statRank'), val: save.bestInspectionRank || '-', cls: 'accent-amber' },
+    { label: t('statEndless'), val: String(save.bestEndlessScore || 0), cls: '' },
+    { label: t('statMedals'), val: `${medalsCount}/11 • ${logsCount}/6`, cls: 'accent-green' }
+  ];
 
   progressPct.textContent = `${pct}%`;
   progressFill.style.width = `${pct}%`;
@@ -913,7 +788,7 @@ window.addEventListener('focus', renderSyncedStats);
 // Initial render
 applyPortalLocalization();
 
-// Deep-link auto-launch support (?game=shinobi-wuthering-3d or ?game=the-last-descent or legacy mode IDs)
+// Deep-link auto-launch support (?game=lift-04 or ?game=the-last-descent or mode IDs)
 try {
   const deepGameId = new URLSearchParams(window.location.search).get('game');
   if (deepGameId) {
