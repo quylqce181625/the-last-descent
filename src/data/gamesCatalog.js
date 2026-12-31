@@ -7,11 +7,11 @@ export const GAMES_CATALOG = [
     playable: true,
     featured: true,
     appendLang: true,
-    version: 'v4.0 • 2.5D',
-    engine: 'HD-2D / 2.5D Diorama • Web Audio',
+    version: 'v4.1 • 3D',
+    engine: 'Three.js WebGL 3D • Web Audio',
     launchUrl: './play.html',
     category: ['playable', 'horror'],
-    badge: { vi: '● MỚI v4.0 • ĐỒ HỌA 2.5D', en: '● NEW v4.0 • 2.5D HD-2D' },
+    badge: { vi: '● MỚI v4.1 • ĐỒ HỌA 3D', en: '● NEW v4.1 • POLISHED 3D' },
     badgeTone: 'red',
     cover: './art-last-descent.png',
     accent: '#e63946',
@@ -20,29 +20,29 @@ export const GAMES_CATALOG = [
       en: 'LIFT NO. 04'
     },
     subtitle: {
-      vi: 'Đồ họa 2.5D vẽ tay • 3 Bản đồ • 20 Thực thể • Nhiệm Vụ & Đột Kích Tầng 10',
-      en: '2.5D Hand-Crafted Horror • 3 Maps • 20 Anomalies • Shift Contracts & Boss'
+      vi: 'Đồ họa 3D cải tiến • 3 Bản đồ • 20 Thực thể • HUD 720p & Mobile',
+      en: 'Polished 3D Horror • 3 Maps • 20 Anomalies • Clean 720p & Mobile HUD'
     },
     desc: {
-      vi: 'Game kinh dị tâm lý 2.5D (HD-2D) vận hành Thang Máy Số 04 qua 3 bản đồ: Tháp #04, Bệnh Viện Khu C (☣ Xả Khí [X]) và Hầm Lò B3 (🌡 Nhiệt FLIR [T]). Nhân vật vẽ tay sắc nét có bóng gương & mặt sau riêng đối đầu 20 thực thể!',
-      en: '2.5D HD-2D psychological horror operating Lift No. 04 across 3 maps: Tower #04, Hospital Ward C (☣ Bio-Purge [X]), and Reactor B3 (🌡 FLIR Thermal [T]). Layered illustrated sprites with live mirror & rear CCTV clues against 20 anomalies!'
+      vi: 'Game kinh dị tâm lý 3D vận hành Thang Máy Số 04 qua 3 bản đồ: Tháp #04, Bệnh Viện Khu C (☣ Xả Khí [X]) và Hầm Lò B3 (🌡 Nhiệt FLIR [T]). Nhân vật 3D có biểu cảm hoảng loạn, ánh sáng viền 3D sắc nét, gương & camera sau thực tế cùng giao diện gọn mượt trên cả PC 720p lẫn Mobile!',
+      en: 'Polished 3D psychological horror operating Lift No. 04 across 3 maps: Tower #04, Hospital Ward C (☣ Bio-Purge [X]), and Reactor B3 (🌡 FLIR Thermal [T]). Expressive 3D rigs, rim lighting, live 3D mirror & rear CCTV, and a decluttered HUD built for 720p PC & Mobile!'
     },
     tags: {
-      vi: ['Kinh dị 2.5D', '3 Bản đồ', '20 Thực thể', 'Camera Nhiệt'],
-      en: ['2.5D Horror', '3 Maps', '20 Entities', 'FLIR Thermal']
+      vi: ['Kinh dị 3D', '3 Bản đồ', '20 Thực thể', 'PC & Mobile'],
+      en: ['3D Horror', '3 Maps', '20 Entities', 'PC & Mobile']
     },
     features: {
       vi: [
-        'Đồ họa 2.5D (HD-2D Paper-Noir) hoàn toàn mới: nhân vật & 20 thực thể vẽ tay nhiều lớp có viền mực, bóng đổ, mặt sau riêng cho Camera Nhìn Đêm [C] & bóng quỷ riêng cho Gương [G].',
-        '3 bản đồ 2.5D tách biệt: Tháp Chung Cư #04, Bệnh Viện Cách Ly Khu C (☣ Xả Khí [X]) và Hầm Lò B3 (🌡 Camera Nhiệt FLIR [T]).',
-        '20 thực thể dị thường gồm ENT-18 Bào Tử Biến Dị & ENT-19 Thực Thể Nhiệt Hạch tàng hình, cùng Sự Kiện Đột Kích Tầng 10!',
-        '3 Nhiệm Vụ Ca Trực mỗi lượt, Pin Dự Phòng [H], hơi thở 2.5D người sống, mắt quái khi mất điện, bấm 4 nút vách thang & 5 Kết thúc.'
+        'Đồ họa 3D nâng cấp v4.1: nhân vật 3D khuôn mặt cong sắc nét có biểu cảm hoảng loạn & 3 dáng bước đi, ánh sáng viền hành lang nổi bật, gương 3D [G] và Camera Nhìn Đêm [C].',
+        'Giao diện HUD tối giản thoáng mắt cho màn hình 720p & cảm ứng Mobile: mục tiêu ca trực ẩn gọn vào nút [O], bảng kiểm tra gấp gọn bằng [TAB], điều khiển chạm 2 hàng.',
+        '3 bản đồ 3D tách biệt: Tháp Chung Cư #04, Bệnh Viện Cách Ly Khu C (☣ Xả Khí [X]) và Hầm Lò B3 (🌡 Camera Nhiệt FLIR [T]) đối đầu 20 thực thể + Đột Kích Tầng 10!',
+        '3 Nhiệm Vụ Ca Trực mỗi lượt, Pin Dự Phòng [H], hơi thở sương mịn người sống, mắt quái khi mất điện, bấm 4 nút vách thang 3D & 5 Kết thúc.'
       ],
       en: [
-        'Brand-new 2.5D HD-2D Paper-Noir art style: hand-crafted layered ink-outlined sprites with ground shadows, Rear CCTV back views [C], and Mirror Demon reflections [G].',
-        '3 distinct 2.5D maps: Tower Block #04, Quarantine Hospital Ward C (☣ Bio-Purge [X]), and Reactor Core B3 (🌡 FLIR Thermal [T]).',
-        '20 unique anomalies including ENT-18 Spore Carrier & semi-invisible ENT-19 Thermal Phantom, plus the Floor 10 Apex Breach climax!',
-        '3 live Shift Contracts per run, Reserve Battery [H], living breath mist, blackout eyes, clickable elevator buttons & 5 Endings.'
+        'Polished v4.1 3D visuals: curved 3D faces with live panic expressions & 3 walking gaits, rim-lit corridor depth, live 3D Mirror [G], and Night-Vision Rear CCTV [C].',
+        'Decluttered HUD tuned for 720p PC & Mobile touch: on-demand Shift Contracts popover [O], collapsible Inspection Clipboard [TAB], and thumb-friendly mobile controls.',
+        '3 distinct 3D maps: Tower Block #04, Quarantine Hospital Ward C (☣ Bio-Purge [X]), and Reactor Core B3 (🌡 FLIR Thermal [T]) against 20 anomalies + Floor 10 Apex Breach!',
+        '3 live Shift Contracts per run, Reserve Battery [H], soft breath mist, blackout eyes, clickable 3D elevator wall buttons & 5 Endings.'
       ]
     },
     quickModes: [

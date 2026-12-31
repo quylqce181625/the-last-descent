@@ -2202,6 +2202,289 @@ kbd {
 
 @media (max-width: 960px) {
   .objectives-panel {
+    right: 10px;
+    top: 52px;
+  }
+}
+
+/* ==================== V4.1 CLEAN DECLUTTERED 720p & MOBILE HUD POLISH ==================== */
+.hud-top {
+  padding: 8px 14px 0;
+}
+
+.hud-telemetry {
+  padding: 5px 10px;
+  gap: 10px;
+  background: rgba(8, 11, 16, 0.78);
+}
+
+.led-floor-box {
+  min-width: 50px;
+  padding: 2px 7px;
+}
+
+.led-digits {
+  font-size: 1.32rem;
+}
+
+.telemetry-grid {
+  gap: 11px;
+}
+
+.hud-utility {
+  gap: 5px;
+}
+
+.util-btn {
+  padding: 5px 9px;
+  font-size: 0.74rem;
+}
+
+.util-obj {
+  border-color: rgba(58, 209, 201, 0.45);
+  color: #a4fff9;
+}
+
+.util-obj.all-done {
+  border-color: #52ffa8;
+  color: #9effc9;
+  background: rgba(14, 52, 34, 0.88);
+}
+
+/* On-demand Shift Contracts Popover right under top-right utility strip */
+.objectives-panel {
+  top: 52px;
+  bottom: auto;
+  right: 14px;
+  width: 262px;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.72);
+  z-index: 16;
+}
+
+.obj-head {
+  cursor: default;
+}
+
+.obj-close-x {
+  background: transparent;
+  border: none;
+  color: #9fb2be;
+  font-size: 0.8rem;
+  cursor: pointer;
+  padding: 0 3px;
+}
+
+.obj-close-x:hover {
+  color: #fff;
+}
+
+/* Clean non-overlapping 720p Inspection Clipboard + Collapsible [TAB] support */
+.inspection-panel {
+  top: 78px;
+  left: 14px;
+  width: 248px;
+  padding: 6px 8px;
+  gap: 4px;
+  background: rgba(10, 14, 19, 0.86);
+  max-height: calc(100vh - 154px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(120, 150, 168, 0.45) transparent;
+}
+
+.inspection-panel::-webkit-scrollbar {
+  width: 5px;
+}
+
+.inspection-panel::-webkit-scrollbar-thumb {
+  background: rgba(120, 150, 168, 0.45);
+  border-radius: 999px;
+}
+
+.inspection-panel .insp-card {
+  padding: 5px 7px;
+  gap: 2px;
+}
+
+.inspection-panel .insp-row {
+  font-size: 0.72rem;
+  line-height: 1.24;
+}
+
+.inspection-panel .insp-codeword-strip {
+  padding: 4px 7px;
+  font-size: 0.68rem;
+}
+
+.inspection-panel .insp-biometric-box {
+  padding: 4px 7px;
+  gap: 3px;
+}
+
+.inspection-panel #insp-ecg-canvas {
+  height: 24px;
+}
+
+.inspection-panel .insp-actions {
+  gap: 4px;
+}
+
+.inspection-panel .insp-act-btn {
+  padding: 5px 6px;
+  font-size: 0.69rem;
+  line-height: 1.2;
+}
+
+.insp-head-right {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.insp-collapse-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #dce8ee;
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  font-size: 0.72rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.insp-collapse-btn:hover {
+  background: rgba(58, 209, 201, 0.24);
+  border-color: var(--accent-cyan);
+}
+
+.insp-body-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.inspection-panel.collapsed {
+  width: 206px;
+}
+
+.inspection-panel.collapsed .insp-body-wrap {
+  display: none;
+}
+
+.manifest-panel {
+  top: 80px;
+  left: 14px;
+  width: 190px;
+  background: rgba(10, 14, 19, 0.76);
+}
+
+/* Slimmer cinematic subtitle strip so doorway stays completely open! */
+.hud-bottom {
+  gap: 6px;
+  padding-bottom: 8px;
+}
+
+.comms-row {
+  width: min(620px, 92vw);
+  grid-template-columns: 1fr;
+  gap: 5px;
+}
+
+.comms-box {
+  padding: 6px 11px;
+  background: rgba(8, 11, 15, 0.78);
+}
+
+.comms-label {
+  font-size: 0.6rem;
+  margin-bottom: 2px;
+}
+
+.comms-text {
+  font-size: 0.8rem;
+  line-height: 1.32;
+}
+
+.control-deck {
+  gap: 5px;
+}
+
+.ctrl-btn {
+  min-width: 82px;
+  padding: 5px 8px;
+}
+
+.ctrl-admit,
+.ctrl-close {
+  min-width: 132px;
+  padding: 6px 11px;
+}
+
+/* ==================== MOBILE TOUCH RESPONSIVE LAYOUT (<= 768px) ==================== */
+@media (max-width: 768px) {
+  .hud-top {
+    padding: 6px 8px 0;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .hud-telemetry {
+    padding: 4px 8px;
+    gap: 7px;
+  }
+  .telemetry-grid {
+    gap: 8px;
+  }
+  .tiny-label {
+    font-size: 0.54rem;
+  }
+  .hud-utility .util-btn kbd {
     display: none;
+  }
+  .objectives-panel {
+    top: 108px;
+    right: 8px;
+    width: min(260px, 92vw);
+  }
+  .inspection-panel {
+    top: 112px;
+    left: 8px;
+    width: min(260px, 90vw);
+    max-height: calc(100vh - 266px);
+  }
+  .comms-row {
+    width: 96vw;
+  }
+  .comms-text {
+    font-size: 0.75rem;
+  }
+  .control-deck {
+    flex-wrap: wrap;
+    max-width: 98vw;
+    gap: 4px;
+    padding: 0 4px;
+  }
+  .ctrl-btn {
+    min-width: calc(25% - 5px);
+    flex: 1 1 auto;
+    padding: 7px 5px;
+  }
+  .ctrl-btn kbd,
+  .ctrl-sub {
+    display: none;
+  }
+  .ctrl-admit,
+  .ctrl-close {
+    min-width: calc(48% - 4px);
+    order: -1;
+    padding: 9px 10px;
+  }
+  .close-key {
+    display: none;
+  }
+  .map-selector {
+    grid-template-columns: 1fr;
   }
 }

@@ -36,11 +36,13 @@ const hudDistItem = document.getElementById('hud-dist-item');
 const hudDistVal = document.getElementById('hud-dist-val');
 const crewPerksStrip = document.getElementById('crew-perks-strip');
 const hudBatteryBtn = document.getElementById('hud-battery-btn');
+const hudObjBtn = document.getElementById('hud-obj-btn');
 const hudMuteBtn = document.getElementById('hud-mute-btn');
 const objectivesPanel = document.getElementById('objectives-panel');
-const objectivesToggle = document.getElementById('objectives-toggle');
+const objectivesClose = document.getElementById('objectives-close');
 const objectivesList = document.getElementById('objectives-list');
 const objCountEl = document.getElementById('obj-count');
+const inspCollapseBtn = document.getElementById('insp-collapse-btn');
 
 const alertBanner = document.getElementById('alert-banner');
 const alertText = document.getElementById('alert-text');
@@ -279,13 +281,14 @@ const game = new GameController(scene3D, audio, i18n, {
     hudRescued.textContent = String(hud.rescuedTotal);
     hudCabinCap.textContent = `${hud.cabinPassengers.length}/${MAX_CABIN_CAPACITY}`;
     hudCabinWeight.textContent = `${hud.cabinWeight} kg`;
+    hudCabinWeight.classList.toggle('hidden', hud.cabinPassengers.length < 4);
     hudCabinWeight.className =
       'weight-tag' +
-      (hud.cabinPassengers.length >= MAX_CABIN_CAPACITY
+      (hud.cabinPassengers.length < 4
+        ? ' hidden'
+        : hud.cabinPassengers.length >= MAX_CABIN_CAPACITY
         ? ' danger'
-        : hud.cabinPassengers.length >= 4
-        ? ' warn'
-        : '');
+        : ' warn');
     hudScore.textContent = String(hud.score);
     if (hud.streak >= 2) {
       hudStreak.classList.remove('hidden');
@@ -638,7 +641,7 @@ function applyLocalization() {
 
   const langLabel = i18n.getLang() === 'vi' ? 'VI ▸ EN' : 'EN ▸ VI';
   document.getElementById('menu-lang-btn').textContent = langLabel;
-  document.getElementById('hud-lang-btn').textContent = langLabel;
+  document.getElementById('hud-lang-btn').textContent = i18n.getLang().toUpperCase();
   document.getElementById('setting-lang-btn').textContent = langLabel;
 
   lastManifestKey = '';
@@ -706,14 +709,16 @@ function refreshMenuStats() {
 }
 
 function renderObjectives(objs) {
-  if (!objectivesPanel || !objectivesList) return;
+  if (!objectivesList || !objCountEl) return;
   if (!objs || objs.length === 0) {
-    objectivesPanel.classList.add('hidden');
+    hudObjBtn?.classList.add('hidden');
+    objectivesPanel?.classList.add('hidden');
     return;
   }
-  objectivesPanel.classList.remove('hidden');
+  hudObjBtn?.classList.remove('hidden');
   const doneCount = objs.filter((o) => o.done).length;
   objCountEl.textContent = `${doneCount}/${objs.length}`;
+  hudObjBtn?.classList.toggle('all-done', doneCount === objs.length);
   objectivesList.innerHTML = objs
     .map(
       (o) => `
@@ -882,14 +887,21 @@ document.getElementById('setting-lang-btn').addEventListener('click', toggleLang
 
 function toggleMuteAudio() {
   audio.setMuted(!audio.muted);
-  hudMuteBtn.innerHTML = `${audio.muted ? '🔇' : '🔊'} <kbd>M</kbd>`;
+  hudMuteBtn.textContent = audio.muted ? '🔇' : '🔊';
   showToast(i18n.t(audio.muted ? 'toastMuted' : 'toastUnmuted'), 'info');
 }
 
 hudMuteBtn.addEventListener('click', toggleMuteAudio);
 hudBatteryBtn.addEventListener('click', () => game.useReserveBattery());
-objectivesToggle.addEventListener('click', () => {
-  objectivesPanel.classList.toggle('collapsed');
+hudObjBtn.addEventListener('click', () => {
+  objectivesPanel.classList.toggle('hidden');
+});
+objectivesClose.addEventListener('click', () => {
+  objectivesPanel.classList.add('hidden');
+});
+inspCollapseBtn.addEventListener('click', () => {
+  const collapsed = inspectionPanel.classList.toggle('collapsed');
+  inspCollapseBtn.textContent = collapsed ? '▸' : '▾';
 });
 
 // Clickable Suspicion Highlighter on Inspection Clipboard rows
@@ -1145,6 +1157,14 @@ window.addEventListener('keydown', (e) => {
     if (!e.repeat) game.toggleThermal();
   } else if (e.code === 'KeyH') {
     if (!e.repeat) game.useReserveBattery();
+  } else if (e.code === 'KeyO') {
+    if (!e.repeat) objectivesPanel.classList.toggle('hidden');
+  } else if (e.code === 'Tab' && game.mode === 'inspection') {
+    e.preventDefault();
+    if (!e.repeat) {
+      const collapsed = inspectionPanel.classList.toggle('collapsed');
+      inspCollapseBtn.textContent = collapsed ? '▸' : '▾';
+    }
   } else if (e.code === 'KeyM') {
     if (!e.repeat) toggleMuteAudio();
   } else if (e.code === 'KeyR') {

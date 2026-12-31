@@ -9,9 +9,9 @@
 
 ---
 
-## 🏢 1. THANG MÁY SỐ 04 (*Lift No. 04*) — v4.0 (2.5D HD-2D)
+## 🏢 1. THANG MÁY SỐ 04 (*Lift No. 04*) — v4.1 (Polished 3D)
 
-Game **kinh dị tâm lý 2.5D (HD-2D Paper-Noir)** với nhân vật & thực thể vẽ tay nhiều lớp trong không gian diorama có ánh sáng động, **3 bản đồ**, **3 chế độ chơi** và **20 thực thể dị thường**:
+Game **kinh dị tâm lý 3D** với nhân vật 3D có biểu cảm hoảng loạn, ánh sáng viền 3D sắc nét, giao diện tối giản cho cả PC `720p` lẫn cảm ứng Mobile, **3 bản đồ**, **3 chế độ chơi** và **20 thực thể dị thường**:
 
 - **3 Bản đồ 3D & Cơ chế riêng:**
   - **🏢 Tháp Chung Cư #04 (`x1.0`):** Cốt truyện kinh dị cổ điển từ Tầng 50 xuống Tầng Trệt.

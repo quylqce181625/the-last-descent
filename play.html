@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>THANG MÁY SỐ 04 — Lift No. 04 | K Games 2.5D Horror</title>
-  <meta name="description" content="Chơi miễn phí Thang Máy Số 04 (Lift No. 04) đồ họa 2.5D HD-2D trên K Games — 3 bản đồ 2.5D, 20 thực thể vẽ tay, Gương soi, Camera Nhìn Đêm, Đèn UV &amp; Camera Nhiệt FLIR!" />
+  <title>THANG MÁY SỐ 04 — Lift No. 04 | K Games 3D Horror</title>
+  <meta name="description" content="Chơi miễn phí Thang Máy Số 04 (Lift No. 04) đồ họa 3D trên K Games — 3 bản đồ 3D, 20 thực thể, Gương 3D, Camera Nhìn Đêm, Đèn UV &amp; Camera Nhiệt FLIR, hỗ trợ cả PC &amp; Mobile!" />
   <meta name="keywords" content="Thang Máy Số 04, Lift No. 04, K Games, game kinh dị 3D, game kinh dị web, The Last Elevator, Three.js horror game" />
   <meta name="theme-color" content="#07080a" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
@@ -80,7 +80,7 @@
     </div>
 
     <div class="menu-panel">
-      <div class="menu-eyebrow" data-i18n="gameSubtitle">TẦNG 50 → TẦNG TRỆT • K GAMES 2.5D HORROR</div>
+      <div class="menu-eyebrow" data-i18n="gameSubtitle">TẦNG 50 → TẦNG TRỆT • K GAMES 3D HORROR</div>
       <h1 class="menu-title" data-i18n="gameTitle">THANG MÁY SỐ 04</h1>
       <p class="menu-tagline" data-i18n="tagline">Đón người sống sót. Ngăn dị thường. Sống sót xuống tầng trệt.</p>
 
@@ -193,25 +193,26 @@
         </div>
       </div>
 
-      <!-- Top-Right Slim Utility Strip (kept compact so 3D Mirror stays unobstructed) -->
+      <!-- Top-Right Slim Icon Utility Strip (uncluttered, clear of 3D Mirror!) -->
       <div class="hud-utility">
-        <button id="hud-battery-btn" class="util-btn util-battery" title="Emergency Reserve Cell (+50% Power) [H]">🔋 <span data-i18n="btnBattery">PIN DỰ PHÒNG</span> <kbd>H</kbd></button>
-        <button id="hud-mute-btn" class="util-btn" title="Mute / Unmute [M]">🔊 <kbd>M</kbd></button>
-        <button id="hud-lang-btn" class="util-btn">VI / EN</button>
-        <button id="hud-dossier-btn" class="util-btn"><span data-i18n="btnDossier">SỔ TAY</span> <kbd>B</kbd></button>
-        <button id="hud-pause-btn" class="util-btn"><span data-i18n="btnPause">TẠM DỪNG</span> <kbd>ESC</kbd></button>
+        <button id="hud-battery-btn" class="util-btn util-battery" title="Pin Dự Phòng (+50% Điện) [H]">🔋 <kbd>H</kbd></button>
+        <button id="hud-obj-btn" class="util-btn util-obj" title="Nhiệm Vụ Ca Trực [O]">🎯 <span id="obj-count">0/3</span></button>
+        <button id="hud-mute-btn" class="util-btn" title="Tắt / Bật tiếng [M]">🔊</button>
+        <button id="hud-lang-btn" class="util-btn">VI</button>
+        <button id="hud-dossier-btn" class="util-btn" title="Sổ Tay Thực Thể [B]">📖 <kbd>B</kbd></button>
+        <button id="hud-pause-btn" class="util-btn" title="Tạm Dừng [ESC]">⏸</button>
       </div>
     </div>
 
-    <!-- Active Rescued Crew Perks Strip (shows live buffs from passengers aboard!) -->
+    <!-- Active Rescued Crew Perks Strip (only shown when passengers are aboard) -->
     <div id="crew-perks-strip" class="crew-perks-strip hidden"></div>
 
-    <!-- Compact Shift Contracts Panel (bottom-right above control deck, collapsible) -->
+    <!-- On-Demand Shift Contracts Popover (hidden by default so gameplay stays crystal clear!) -->
     <aside id="objectives-panel" class="objectives-panel hidden">
-      <button id="objectives-toggle" class="obj-head">
+      <div class="obj-head">
         <span>🎯 <span data-i18n="objectivesHeader">NHIỆM VỤ CA TRỰC</span></span>
-        <span id="obj-count" class="obj-count">0/3</span>
-      </button>
+        <button id="objectives-close" class="obj-close-x" aria-label="Close">✕</button>
+      </div>
       <div id="objectives-list" class="obj-list"></div>
     </aside>
 
@@ -229,12 +230,16 @@
       <div id="manifest-list" class="manifest-list"></div>
     </aside>
 
-    <!-- Left Side Security Checkpoint Clipboard (Inspection Mode ONLY — NO timer bar!) -->
+    <!-- Left Side Security Checkpoint Clipboard (Clean, Collapsible [TAB], NO timer bar!) -->
     <aside id="inspection-panel" class="inspection-panel hidden">
       <div class="insp-head">
-        <span class="insp-title" data-i18n="inspPanelTitle">TRẠM KIỂM DUYỆT CƯ DÂN</span>
-        <span id="insp-case-badge" class="insp-case-badge">HỒ SƠ #1/13</span>
+        <span class="insp-title" data-i18n="inspPanelTitle">HỒ SƠ KIỂM DUYỆT</span>
+        <div class="insp-head-right">
+          <span id="insp-case-badge" class="insp-case-badge">#1/13</span>
+          <button id="insp-collapse-btn" class="insp-collapse-btn" title="Thu gọn / Mở Hồ sơ [TAB]">▾</button>
+        </div>
       </div>
+      <div id="insp-body-wrap" class="insp-body-wrap">
 
       <div class="insp-codeword-strip">
         <div class="insp-meta-pair">
@@ -286,6 +291,7 @@
         <button id="insp-ask-code" class="insp-btn"><kbd>2</kbd> <span data-i18n="inspBtnAskCode">Hỏi Mật Khẩu</span> <em class="pwr-cost">-10%</em></button>
         <button id="insp-bio-scan" class="insp-btn insp-btn-bio"><kbd>3</kbd> <span data-i18n="inspBtnBioScan">Quét Sinh Trắc</span> <em class="pwr-cost">-20%</em></button>
         <button id="insp-call-room" class="insp-btn insp-btn-phone"><kbd>4</kbd> <span data-i18n="inspBtnCallRoom">Gọi Xác Nhận Phòng</span> <em class="pwr-cost">-20%</em></button>
+      </div>
       </div>
     </aside>
 

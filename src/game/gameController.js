@@ -19,9 +19,9 @@ import {
 } from '../engine/characterFactory.js';
 
 const DIFFICULTY_CFG = {
-  normal: { speed: 1.05, waitTime: 26, powerCost: 0.75, crisisRate: 0.75, scoreMult: 1.0 },
-  hard: { speed: 1.32, waitTime: 21, powerCost: 1.0, crisisRate: 1.25, scoreMult: 1.35 },
-  nightmare: { speed: 1.56, waitTime: 16, powerCost: 1.25, crisisRate: 1.75, scoreMult: 2.0 }
+  normal: { speed: 0.90, waitTime: 28, powerCost: 0.62, crisisRate: 0.55, scoreMult: 1.0 },
+  hard: { speed: 1.25, waitTime: 21, powerCost: 1.0, crisisRate: 1.2, scoreMult: 1.35 },
+  nightmare: { speed: 1.52, waitTime: 16, powerCost: 1.25, crisisRate: 1.7, scoreMult: 2.0 }
 };
 
 const SAVE_KEY = 'chuyen_thang_cuoi_save_v1';
@@ -1392,7 +1392,7 @@ export class GameController {
       Math.random() < (this.difficulty === 'nightmare' ? 0.36 : 0.22);
 
     if (anomalyType === 'pursuer' || rollDouble) {
-      const victimRig = createHumanoidRig(archetype, null);
+      const victimRig = createHumanoidRig(archetype, null, { panicked: true });
       victimRig.root.position.set(0, 0, SPAWN_Z + 1.8);
       this.scene3D.entityGroup.add(victimRig.root);
 
@@ -1451,7 +1451,9 @@ export class GameController {
       };
     }
 
-    const rig = createHumanoidRig(archetype, anomalyType);
+    const rig = createHumanoidRig(archetype, anomalyType, {
+      panicked: !anomalyType && floor <= 24
+    });
     rig.root.position.set(0, 0, SPAWN_Z + 1.2);
     this.scene3D.entityGroup.add(rig.root);
 
@@ -1630,7 +1632,8 @@ export class GameController {
     const rig = createHumanoidRig(physicalArchetype, visualAnomaly, {
       holdingIdCard: true,
       injured: specialTrait === 'injured',
-      vip: specialTrait === 'vip'
+      vip: specialTrait === 'vip',
+      panicked: !isAnomaly && floor <= 16
     });
     rig.root.position.set(0, 0, INSPECT_SPAWN_Z);
     this.scene3D.entityGroup.add(rig.root);
@@ -2440,7 +2443,11 @@ export class GameController {
   emitHUD() {
     const totalWeight = this.cabinPassengers.reduce((sum, p) => sum + p.weightKg, 0);
     let distanceMeters = null;
-    if ((this.state === 'ENCOUNTER' || this.state === 'DOOR_OPENING' || this.state === 'DOOR_CLOSING') && this.encounter) {
+    const showProximity =
+      (this.state === 'ENCOUNTER' || this.state === 'DOOR_OPENING' || this.state === 'DOOR_CLOSING') &&
+      this.encounter &&
+      (this.mode !== 'inspection' || !this.encounter.rig.waitingAtLine || this.inspExpiredLunging);
+    if (showProximity) {
       const activeZ = this.encounter.stalkerRig && this.encounter.victimSafe ? this.encounter.stalkerZ : this.encounter.z;
       distanceMeters = Math.max(0, Number((-activeZ - 1.15).toFixed(1)));
     }

@@ -22,7 +22,6 @@ import {
   createReactorCeilingTexture,
   createReactorSignTexture
 } from './textures.js';
-import { create25DHumanoidTexture } from './spriteFactory25D.js';
 
 export const LAYER_SHARED = 0;
 export const LAYER_MAIN_ONLY = 1;
@@ -431,32 +430,18 @@ export class ElevatorScene {
     mirrorLed.position.set(0.22, 0.24, 0.026);
     mirrorGroup.add(mirrorLed);
 
-    // Sliding Elevator Doors + Crisp 2.5D Comic-Noir Ink Edge Outlines!
-    const inkEdgeMat = new THREE.LineBasicMaterial({ color: 0x050608, transparent: true, opacity: 0.78 });
-    const addInkOutline = (mesh) => {
-      const edges = new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry), inkEdgeMat);
-      mesh.add(edges);
-    };
-
+    // ================= SLIDING ELEVATOR DOORS =================
     this.leftDoor = new THREE.Mesh(new THREE.BoxGeometry(0.68, 2.22, 0.06), doorMat);
     this.leftDoor.position.set(-0.34, 1.11, -1.02);
     this.leftDoor.castShadow = true;
     this.leftDoor.receiveShadow = true;
-    addInkOutline(this.leftDoor);
     cabinGroup.add(this.leftDoor);
 
     this.rightDoor = new THREE.Mesh(new THREE.BoxGeometry(0.68, 2.22, 0.06), doorMat);
     this.rightDoor.position.set(0.34, 1.11, -1.02);
     this.rightDoor.castShadow = true;
     this.rightDoor.receiveShadow = true;
-    addInkOutline(this.rightDoor);
     cabinGroup.add(this.rightDoor);
-
-    addInkOutline(frontLeft);
-    addInkOutline(frontRight);
-    addInkOutline(frontTop);
-    addInkOutline(cctvFrame);
-    addInkOutline(mirrorFrame);
 
     // Kinetic Shaft Light Strip visible through center seam while descending!
     this.shaftLightMat = new THREE.MeshBasicMaterial({
@@ -825,11 +810,16 @@ export class ElevatorScene {
     });
 
     // Player Mouse-Tracked Emergency Flashlight! Sweep across floor & ceiling to spot Ceiling Crawlers!
-    this.flashlight = new THREE.SpotLight(0xfff1d6, 3.8, 16.5, Math.PI / 6.2, 0.52, 1.35);
+    this.flashlight = new THREE.SpotLight(0xfff1d6, 4.2, 17.5, Math.PI / 5.8, 0.54, 1.3);
     this.flashlight.position.set(-0.22, 1.45, 0.55);
     this.flashlight.target.position.set(0, 1.35, -7.0);
     this.scene.add(this.flashlight);
     this.scene.add(this.flashlight.target);
+
+    // Polished 3D Doorway Rim/Key Fill Light (makes 3D character contours & faces pop crisply off the dark corridor!)
+    this.visitorRimLight = new THREE.PointLight(0x9ec8ff, 1.25, 6.2, 1.5);
+    this.visitorRimLight.position.set(0.62, 2.15, -1.85);
+    this.scene.add(this.visitorRimLight);
 
     // EMP Door Shockwave Electric Blue Light!
     this.empLight = new THREE.PointLight(0x2ad4ff, 0, 10, 1.2);
@@ -966,6 +956,9 @@ export class ElevatorScene {
     this.cabinWallMat.color.setHex(theme.cabinTint);
 
     this.exitGlow.color.setHex(theme.exitColor);
+    if (this.visitorRimLight) {
+      this.visitorRimLight.color.setHex(id === 'reactor' ? 0xffa658 : id === 'hospital' ? 0x72f0ff : 0xa4d0ff);
+    }
     if (!this.thermalOn) {
       this.scene.background.setHex(theme.fogColor);
       this.scene.fog.color.setHex(theme.fogColor);
@@ -1078,7 +1071,7 @@ export class ElevatorScene {
     while (this.cabinPassengerGroup.children.length > 0) {
       this.cabinPassengerGroup.remove(this.cabinPassengerGroup.children[0]);
     }
-    // Place stylized 2.5D illustrated passenger cutout cards along cabin periphery!
+    // Place polished 3D rescued passenger silhouettes along the back-side cabin periphery
     const slots = [
       [-0.82, 0.52, 0.45],
       [0.82, 0.52, -0.45],
@@ -1089,17 +1082,16 @@ export class ElevatorScene {
     ];
     passengers.slice(0, slots.length).forEach((p, idx) => {
       const [sx, sz, rotY] = slots[idx];
-      const tex = create25DHumanoidTexture(p, null, { variant: 'front' });
-      const mat = new THREE.MeshStandardMaterial({
-        map: tex,
-        transparent: true,
-        alphaTest: 0.16,
-        roughness: 0.8,
-        side: THREE.DoubleSide
-      });
-      const fig = new THREE.Mesh(new THREE.PlaneGeometry(0.95, 1.68), mat);
-      fig.position.set(sx, 0.84, sz);
+      const fig = new THREE.Group();
+      fig.position.set(sx, 0, sz);
       fig.rotation.y = rotY;
+      const coatMat = new THREE.MeshStandardMaterial({ color: p.coatColor, roughness: 0.8 });
+      const skinMat = new THREE.MeshStandardMaterial({ color: p.skinTone, roughness: 0.65 });
+      const body = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.2, 1.24, 12), coatMat);
+      body.position.y = 0.85;
+      const head = new THREE.Mesh(new THREE.SphereGeometry(0.115, 12, 12), skinMat);
+      head.position.y = 1.60;
+      fig.add(body, head);
       this.cabinPassengerGroup.add(fig);
     });
   }
@@ -1147,6 +1139,12 @@ export class ElevatorScene {
       this.mouseX = (e.clientX / window.innerWidth) * 2 - 1;
       this.mouseY = (e.clientY / window.innerHeight) * 2 - 1;
     };
+    this._onTouchMove = (e) => {
+      if (!e.touches || e.touches.length === 0) return;
+      const t = e.touches[0];
+      this.mouseX = THREE.MathUtils.clamp((t.clientX / window.innerWidth) * 2 - 1, -1, 1);
+      this.mouseY = THREE.MathUtils.clamp((t.clientY / window.innerHeight) * 2 - 1, -1, 1);
+    };
     this._onCanvasClick = (e) => {
       if (e.button !== 0 || !this.onWorldClick) return;
       const rect = this.canvas.getBoundingClientRect();
@@ -1191,6 +1189,8 @@ export class ElevatorScene {
     };
     window.addEventListener('resize', this._onResize);
     window.addEventListener('mousemove', this._onMouseMove);
+    this.canvas.addEventListener('touchstart', this._onTouchMove, { passive: true });
+    this.canvas.addEventListener('touchmove', this._onTouchMove, { passive: true });
     this.canvas.addEventListener('click', this._onCanvasClick);
   }
 
@@ -1431,10 +1431,13 @@ export class ElevatorScene {
       }
     }
 
-    // Subtle breathing on 2.5D cabin passenger cutouts, swaying ceiling wires, and spinning cabin fan!
+    // Subtle breathing on 3D cabin passengers, swaying ceiling wires, and spinning cabin fan!
     this.cabinPassengerGroup.children.forEach((fig, idx) => {
-      fig.position.y = 0.84 + Math.sin(this.elapsed * 2.1 + idx * 1.3) * 0.015;
+      fig.position.y = Math.sin(this.elapsed * 2.1 + idx * 1.3) * 0.012;
     });
+    if (this.visitorRimLight) {
+      this.visitorRimLight.intensity = this.powerOut || this.thermalOn ? 0.15 : 1.25 * Math.max(0.75, this.darknessLevel);
+    }
     if (this.ceilingFan && !this.powerOut) {
       this.ceilingFan.rotation.y += dt * 1.85;
     }
@@ -1569,9 +1572,9 @@ export class ElevatorScene {
       this.camera.fov = 52;
       this.camera.updateProjectionMatrix();
     } else {
-      // Enhanced 2.5D Layered Diorama Parallax + Inspect Zoom + Mirror Glance + Rear CCTV Focus
-      let targetPosX = this.baseCamPos.x + this.mouseX * (0.11 * (1 - this.inspectZoom * 0.55));
-      let targetPosY = this.baseCamPos.y + breatheY - this.mouseY * 0.045;
+      // Smooth 3D First-Person Parallax + Inspect Zoom + Mirror Glance + Rear CCTV Focus
+      let targetPosX = this.baseCamPos.x + this.mouseX * (0.07 * (1 - this.inspectZoom * 0.5));
+      let targetPosY = this.baseCamPos.y + breatheY - this.mouseY * 0.032;
       let targetPosZ = THREE.MathUtils.lerp(this.baseCamPos.z, 0.28, this.inspectZoom);
 
       targetPosX = THREE.MathUtils.lerp(targetPosX, 0.24, this.mirrorFocus);

@@ -476,60 +476,96 @@ export function createFaceTexture(style = 'human', skinTone = '#d4b29a', seed = 
     }
     ctx.shadowBlur = 0;
   } else {
-    // Normal human face (slightly frightened/stressed survivor look)
-    // Eyebrows (worried)
-    ctx.strokeStyle = '#241a14';
-    ctx.lineWidth = 6;
+    // Expressive 3D Human Face (supports 'human' calm/tense AND 'panicked' terrified expressions!)
+    const isPanicked = style === 'panicked';
+
+    // Subtle cheekbone & jawline contour shading for richer 3D facial depth
+    ctx.fillStyle = 'rgba(35, 20, 15, 0.14)';
+    ctx.beginPath();
+    ctx.ellipse(62, 162, 24, 34, 0.25, 0, Math.PI * 2);
+    ctx.ellipse(194, 162, 24, 34, -0.25, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Eyebrows (raised steeply & furrowed when panicked!)
+    ctx.strokeStyle = '#211711';
+    ctx.lineWidth = isPanicked ? 6.5 : 6;
     ctx.lineCap = 'round';
     ctx.beginPath();
-    ctx.moveTo(72, 92);
-    ctx.lineTo(106, 86);
-    ctx.moveTo(184, 92);
-    ctx.lineTo(150, 86);
+    if (isPanicked) {
+      ctx.moveTo(68, 94); ctx.lineTo(106, 76);
+      ctx.moveTo(188, 94); ctx.lineTo(150, 76);
+    } else {
+      ctx.moveTo(72, 92); ctx.lineTo(106, 86);
+      ctx.moveTo(184, 92); ctx.lineTo(150, 86);
+    }
     ctx.stroke();
 
-    // Eyes (whites + irises + pupils)
-    ctx.fillStyle = '#ece9e4';
+    // Eyes (wider whites & shrunk anxious pupils when panicked!)
+    const eyeH = isPanicked ? 14 : 10.5;
+    ctx.fillStyle = '#f2efea';
     ctx.beginPath();
-    ctx.ellipse(90, 112, 16, 10, 0, 0, Math.PI * 2);
-    ctx.ellipse(166, 112, 16, 10, 0, 0, Math.PI * 2);
+    ctx.ellipse(90, 112, 17, eyeH, 0, 0, Math.PI * 2);
+    ctx.ellipse(166, 112, 17, eyeH, 0, 0, Math.PI * 2);
     ctx.fill();
+    ctx.strokeStyle = 'rgba(30, 18, 14, 0.55)';
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
 
     ctx.fillStyle = seed % 2 === 0 ? '#2b2019' : '#1d2730';
     ctx.beginPath();
-    ctx.arc(91, 112, 6.5, 0, Math.PI * 2);
-    ctx.arc(165, 112, 6.5, 0, Math.PI * 2);
+    ctx.arc(91, 112, isPanicked ? 5.2 : 6.5, 0, Math.PI * 2);
+    ctx.arc(165, 112, isPanicked ? 5.2 : 6.5, 0, Math.PI * 2);
     ctx.fill();
 
     ctx.fillStyle = '#090909';
     ctx.beginPath();
-    ctx.arc(91, 112, 3.2, 0, Math.PI * 2);
-    ctx.arc(165, 112, 3.2, 0, Math.PI * 2);
+    ctx.arc(91, 112, isPanicked ? 2.4 : 3.2, 0, Math.PI * 2);
+    ctx.arc(165, 112, isPanicked ? 2.4 : 3.2, 0, Math.PI * 2);
     ctx.fill();
 
-    // Eye glint
+    // Crisp eye glint
     ctx.fillStyle = '#ffffff';
     ctx.beginPath();
-    ctx.arc(93, 110, 1.5, 0, Math.PI * 2);
-    ctx.arc(167, 110, 1.5, 0, Math.PI * 2);
+    ctx.arc(93, 109, 1.8, 0, Math.PI * 2);
+    ctx.arc(167, 109, 1.8, 0, Math.PI * 2);
     ctx.fill();
 
-    // Nose shadow
-    ctx.strokeStyle = 'rgba(70,45,35,0.45)';
+    // Sweat drop on temple when panicked!
+    if (isPanicked) {
+      ctx.fillStyle = 'rgba(180, 232, 255, 0.78)';
+      ctx.beginPath();
+      ctx.moveTo(202, 74);
+      ctx.quadraticCurveTo(212, 92, 202, 98);
+      ctx.quadraticCurveTo(192, 92, 202, 74);
+      ctx.fill();
+    }
+
+    // Nose bridge shadow
+    ctx.strokeStyle = 'rgba(70,45,35,0.48)';
     ctx.lineWidth = 4;
     ctx.beginPath();
-    ctx.moveTo(128, 112);
-    ctx.lineTo(124, 146);
-    ctx.lineTo(134, 148);
+    ctx.moveTo(128, 110);
+    ctx.lineTo(123, 146);
+    ctx.lineTo(135, 148);
     ctx.stroke();
 
-    // Worried mouth
-    ctx.strokeStyle = '#5a322c';
-    ctx.lineWidth = 5;
-    ctx.beginPath();
-    ctx.moveTo(106, 178);
-    ctx.quadraticCurveTo(128, 169, 150, 178);
-    ctx.stroke();
+    // Mouth (parted gasping O when panicked vs tense worried line)
+    if (isPanicked) {
+      ctx.fillStyle = '#381518';
+      ctx.beginPath();
+      ctx.ellipse(128, 182, 16, 11, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#6b3730';
+      ctx.lineWidth = 3;
+      ctx.stroke();
+    } else {
+      ctx.strokeStyle = '#5a322c';
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.moveTo(106, 178);
+      ctx.quadraticCurveTo(128, 169, 150, 178);
+      ctx.stroke();
+    }
 
     // Glasses for some variants
     if (seed === 2 || seed === 5) {
