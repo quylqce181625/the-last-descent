@@ -1,14 +1,54 @@
 import { GAMES_CATALOG } from './data/gamesCatalog.js';
+import { CHANGELOG_ENTRIES } from './data/changelog.js';
 
 const DESCENT_SAVE_KEY = 'chuyen_thang_cuoi_save_v1';
 const RECENT_KEY = 'project_t_recent_v1';
+const THEME_KEY = 'k_games_theme_v2';
+
+const LIFT_MAPS = [
+  {
+    id: 'tower',
+    icon: '🏢',
+    mult: 'x1.0',
+    accent: 'var(--red)',
+    clearMedal: null,
+    url: './play.html?mode=story&map=tower',
+    name: { vi: 'Tháp Chung Cư #04', en: 'Tower Block #04' },
+    mechanic: { vi: 'Cốt truyện cổ điển • 50 Tầng', en: 'Classic Descent • 50 Floors' }
+  },
+  {
+    id: 'hospital',
+    icon: '🏥',
+    mult: 'x1.25',
+    accent: 'var(--cyan)',
+    clearMedal: 'hospital_clear',
+    url: './play.html?mode=story&map=hospital',
+    name: { vi: 'Bệnh Viện Khu C', en: 'Hospital Ward C' },
+    mechanic: { vi: '☣ Rò rỉ O₂ & Quạt Xả Khí [X]', en: '☣ Bio-Spore O₂ & Purge [X]' }
+  },
+  {
+    id: 'reactor',
+    icon: '☢',
+    mult: 'x1.40',
+    accent: 'var(--amber)',
+    clearMedal: 'reactor_clear',
+    url: './play.html?mode=story&map=reactor',
+    name: { vi: 'Hầm Lò Phản Ứng B3', en: 'Reactor Core B3' },
+    mechanic: { vi: '🌡 Hơi nóng & Nhiệt FLIR [T]', en: '🌡 Dense Steam & FLIR [T]' }
+  }
+];
 
 const PORTAL_STRINGS = {
   vi: {
     brandSub: 'CỔNG GAME WEB 3D',
     navMenu: 'Menu Game',
     navStats: 'Thành tích',
+    navChangelog: 'Nhật ký',
     navGuide: 'Hướng dẫn',
+    themeDark: '🌙 Tối',
+    themeContrast: '◐ Tương phản',
+    toastThemeDark: 'Đã chuyển sang giao diện Tối (Dark).',
+    toastThemeContrast: 'Đã bật giao diện Tương phản cao (High Contrast).',
     searchPlaceholder: 'Tìm game...',
     menuEyebrow: 'THƯ VIỆN GAME 3D TRÌNH DUYỆT • MIỄN PHÍ',
     menuTitle: 'MENU GAME',
@@ -37,6 +77,22 @@ const PORTAL_STRINGS = {
     statRank: 'HẠNG KIỂM DUYỆT',
     statEndless: 'KỶ LỤC VÔ TẬN',
     statMedals: 'DANH HIỆU & BĂNG GHI',
+    mapStatsHead: 'THỐNG KÊ THEO BẢN ĐỒ — THANG MÁY SỐ 04',
+    mapStatsHint: 'Theo dõi kỷ lục & tỷ lệ qua màn riêng từng khu vực',
+    mapCleared: '✓ ĐÃ QUA MÀN',
+    mapUnlockedLegacy: '✓ ĐÃ CHINH PHỤC',
+    mapNotCleared: 'CHƯA PHÁ ĐẢO',
+    mapClearRate: 'TỶ LỆ QUA MÀN',
+    mapRunsUnit: 'lượt',
+    mapBestScore: 'KỶ LỤC ĐIỂM',
+    mapBestRank: 'HẠNG CAO NHẤT',
+    mapBestFloor: 'TẦNG SÂU NHẤT',
+    mapPlayBtn: '▶ Chơi bản đồ này',
+    changelogEyebrow: 'LỊCH SỬ PHIÊN BẢN & NÂNG CẤP',
+    changelogTitle: 'NHẬT KÝ CẬP NHẬT (CHANGELOG)',
+    clAll: 'Tất cả',
+    clPlatform: 'Cổng K Games',
+    clGame: 'Thang Máy Số 04',
     detailFeaturesHead: 'TÍNH NĂNG CHÍNH',
     detailControlsHead: 'PHÍM ĐIỀU KHIỂN NHANH',
     detailRoadmapHead: 'LỘ TRÌNH PHÁT TRIỂN',
@@ -99,7 +155,12 @@ const PORTAL_STRINGS = {
     brandSub: '3D WEB GAME PORTAL',
     navMenu: 'Game Menu',
     navStats: 'Progress',
+    navChangelog: 'Changelog',
     navGuide: 'Guide',
+    themeDark: '🌙 Dark',
+    themeContrast: '◐ Contrast',
+    toastThemeDark: 'Switched to Dark theme.',
+    toastThemeContrast: 'High Contrast theme enabled.',
     searchPlaceholder: 'Search games...',
     menuEyebrow: 'BROWSER 3D GAME LIBRARY • FREE TO PLAY',
     menuTitle: 'GAME MENU',
@@ -128,6 +189,22 @@ const PORTAL_STRINGS = {
     statRank: 'INSPECTION RANK',
     statEndless: 'ENDLESS HIGH SCORE',
     statMedals: 'MEDALS & TAPES',
+    mapStatsHead: 'PER-MAP RECORDS — LIFT NO. 04',
+    mapStatsHint: 'Individual best scores & clear rates for each sector',
+    mapCleared: '✓ CLEARED',
+    mapUnlockedLegacy: '✓ CONQUERED',
+    mapNotCleared: 'NOT CLEARED',
+    mapClearRate: 'CLEAR RATE',
+    mapRunsUnit: 'runs',
+    mapBestScore: 'BEST SCORE',
+    mapBestRank: 'BEST RANK',
+    mapBestFloor: 'DEEPEST FLOOR',
+    mapPlayBtn: '▶ Play This Map',
+    changelogEyebrow: 'RELEASE HISTORY & PLATFORM UPDATES',
+    changelogTitle: 'CHANGELOG',
+    clAll: 'All',
+    clPlatform: 'K Games Portal',
+    clGame: 'Lift No. 04',
     detailFeaturesHead: 'KEY FEATURES',
     detailControlsHead: 'QUICK CONTROLS',
     detailRoadmapHead: 'DEVELOPMENT ROADMAP',
@@ -189,8 +266,9 @@ const PORTAL_STRINGS = {
 };
 
 let lang = 'vi';
+let theme = 'dark';
 let activeCat = 'all';
-let activeStatsGame = 'lift-04';
+let activeChangelogScope = 'all';
 let activeGuide = 'lift-04';
 let searchQuery = '';
 let currentGame = null;
@@ -199,6 +277,15 @@ let playerOpen = false;
 let detailOpenGame = null;
 let sessionSeconds = 0;
 let sessionInterval = null;
+
+try {
+  const savedTheme = localStorage.getItem(THEME_KEY);
+  if (savedTheme === 'high-contrast' || savedTheme === 'dark') {
+    theme = savedTheme;
+  }
+} catch {
+  // ignore
+}
 
 function readJsonStorage(key, fallback = {}) {
   try {
@@ -225,11 +312,14 @@ const recentBar = document.getElementById('recent-bar');
 const recentTitle = document.getElementById('recent-title');
 const recentResumeBtn = document.getElementById('recent-resume-btn');
 const statsStrip = document.getElementById('stats-strip');
+const mapStatsGrid = document.getElementById('map-stats-grid');
+const changelogList = document.getElementById('changelog-list');
 const progressLabel = document.getElementById('profile-progress-label');
 const progressPct = document.getElementById('profile-progress-pct');
 const progressFill = document.getElementById('profile-progress-fill');
 const toolkitGrid = document.getElementById('toolkit-grid');
 const searchInput = document.getElementById('game-search');
+const themeBtn = document.getElementById('portal-theme-btn');
 const langBtn = document.getElementById('portal-lang-btn');
 const toastEl = document.getElementById('portal-toast');
 
@@ -341,6 +431,130 @@ function renderSyncedStats() {
       </div>`
     )
     .join('');
+
+  renderMapStats(save);
+}
+
+// ==================== v2.0 PER-MAP RECORDS & CLEAR RATES ====================
+function renderMapStats(save) {
+  if (!mapStatsGrid) return;
+  const mapStats = save.mapStats && typeof save.mapStats === 'object' ? save.mapStats : {};
+  const medals = Array.isArray(save.medals) ? save.medals : [];
+  const endings = Array.isArray(save.endings) ? save.endings : [];
+  const liftGame = GAMES_CATALOG.find((g) => g.id === 'lift-04');
+
+  mapStatsGrid.innerHTML = '';
+  LIFT_MAPS.forEach((m) => {
+    const raw = mapStats[m.id] || {};
+    const runs = Number(raw.runs) || 0;
+    const clears = Number(raw.clears) || 0;
+    const bestScore = Number(raw.bestScore) || 0;
+    const bestRank = raw.bestRank || '-';
+    const bestFloor = runs > 0 && Number.isFinite(Number(raw.bestFloor)) ? `F${raw.bestFloor}` : '-';
+    const clearRate = runs > 0 ? Math.round((clears / runs) * 100) : 0;
+
+    const legacyCleared =
+      (m.clearMedal && medals.includes(m.clearMedal)) ||
+      (m.id === 'tower' && endings.some((e) => ['true', 'survivor', 'cold', 'secret'].includes(e)));
+    const isCleared = clears > 0 || legacyCleared;
+    const statusLabel =
+      clears > 0 ? t('mapCleared') : legacyCleared ? t('mapUnlockedLegacy') : t('mapNotCleared');
+
+    const card = document.createElement('article');
+    card.className = `map-stat-card ${isCleared ? 'is-cleared' : ''}`;
+    card.style.setProperty('--map-accent', m.accent);
+    card.innerHTML = `
+      <div class="map-stat-top">
+        <div class="map-stat-title-wrap">
+          <span class="map-stat-icon" aria-hidden="true">${m.icon}</span>
+          <div>
+            <h4 class="map-stat-name">${pick(m.name)}</h4>
+            <div class="map-stat-mech">${pick(m.mechanic)}</div>
+          </div>
+        </div>
+        <span class="map-mult-pill">${m.mult}</span>
+      </div>
+
+      <div class="map-status-row">
+        <span class="map-status-badge ${isCleared ? 'cleared' : ''}">${statusLabel}</span>
+        <span class="map-rate-text">${t('mapClearRate')}: <strong>${clearRate}%</strong> <em>(${clears}/${runs} ${t('mapRunsUnit')})</em></span>
+      </div>
+
+      <div class="progress-track map-rate-track">
+        <div class="progress-fill" style="width:${runs > 0 ? clearRate : isCleared ? 100 : 0}%; background:${m.accent}"></div>
+      </div>
+
+      <div class="map-metrics-grid">
+        <div class="map-metric">
+          <span>${t('mapBestScore')}</span>
+          <strong>${bestScore.toLocaleString()}</strong>
+        </div>
+        <div class="map-metric">
+          <span>${t('mapBestRank')}</span>
+          <strong class="accent-amber">${bestRank}</strong>
+        </div>
+        <div class="map-metric">
+          <span>${t('mapBestFloor')}</span>
+          <strong>${bestFloor}</strong>
+        </div>
+      </div>
+
+      <button class="map-play-btn" type="button">${t('mapPlayBtn')}</button>
+    `;
+
+    card.querySelector('.map-play-btn').addEventListener('click', () => {
+      if (liftGame) {
+        openArcadePlayer(liftGame, m.url, `${pick(liftGame.title)} — ${pick(m.name)}`);
+      }
+    });
+    mapStatsGrid.appendChild(card);
+  });
+}
+
+// ==================== v2.0 PLATFORM & GAME CHANGELOG ====================
+function renderChangelog() {
+  if (!changelogList) return;
+  const items = CHANGELOG_ENTRIES.filter(
+    (entry) => activeChangelogScope === 'all' || entry.scope === activeChangelogScope
+  );
+  changelogList.innerHTML = items
+    .map((entry) => {
+      const bullets = (pick(entry.highlights) || []).map((b) => `<li>${b}</li>`).join('');
+      return `
+        <article class="changelog-card">
+          <div class="cl-head">
+            <div class="cl-meta">
+              <span class="cl-ver tone-${entry.tone}">${entry.version}</span>
+              <span class="cl-scope-badge">${pick(entry.badge)}</span>
+            </div>
+            <time class="cl-date" datetime="${entry.date}">${entry.date}</time>
+          </div>
+          <h3 class="cl-title">${pick(entry.title)}</h3>
+          <ul class="cl-bullets">${bullets}</ul>
+        </article>
+      `;
+    })
+    .join('');
+}
+
+// ==================== v2.0 DARK / HIGH-CONTRAST THEME ====================
+function applyTheme(nextTheme, announce = false) {
+  theme = nextTheme === 'high-contrast' ? 'high-contrast' : 'dark';
+  document.documentElement.setAttribute('data-theme', theme);
+  try {
+    localStorage.setItem(THEME_KEY, theme);
+  } catch {
+    // ignore
+  }
+  if (themeBtn) {
+    const isHC = theme === 'high-contrast';
+    themeBtn.textContent = isHC ? t('themeContrast') : t('themeDark');
+    themeBtn.setAttribute('aria-pressed', String(isHC));
+    themeBtn.classList.toggle('is-contrast', isHC);
+  }
+  if (announce) {
+    showPortalToast(theme === 'high-contrast' ? t('toastThemeContrast') : t('toastThemeDark'));
+  }
 }
 
 // ==================== TOOLKIT / QUICK GUIDE ====================
@@ -601,11 +815,13 @@ function applyPortalLocalization() {
     el.setAttribute('placeholder', t(el.getAttribute('data-p-placeholder')));
   });
   langBtn.textContent = lang === 'vi' ? 'VI ▸ EN' : 'EN ▸ VI';
+  applyTheme(theme, false);
   populateArcadeSwitcher();
   renderRecentBar();
   renderGamesMenu();
   renderToolkit();
   renderSyncedStats();
+  renderChangelog();
   if (detailOpenGame) openDetailModal(detailOpenGame);
   if (playerOpen && currentGame) {
     renderArcadeControls(currentGame);
@@ -703,6 +919,12 @@ langBtn.addEventListener('click', () => {
   applyPortalLocalization();
 });
 
+if (themeBtn) {
+  themeBtn.addEventListener('click', () => {
+    applyTheme(theme === 'high-contrast' ? 'dark' : 'high-contrast', true);
+  });
+}
+
 document.querySelectorAll('#filter-bar .filter-pill').forEach((btn) => {
   btn.addEventListener('click', () => {
     activeCat = btn.getAttribute('data-cat');
@@ -711,19 +933,11 @@ document.querySelectorAll('#filter-bar .filter-pill').forEach((btn) => {
   });
 });
 
-document.querySelectorAll('#stats-tabs .filter-pill').forEach((btn) => {
+document.querySelectorAll('#changelog-filter-bar .filter-pill').forEach((btn) => {
   btn.addEventListener('click', () => {
-    activeStatsGame = btn.getAttribute('data-stat-game');
-    document.querySelectorAll('#stats-tabs .filter-pill').forEach((b) => b.classList.toggle('active', b === btn));
-    renderSyncedStats();
-  });
-});
-
-document.querySelectorAll('#guide-tabs .filter-pill').forEach((btn) => {
-  btn.addEventListener('click', () => {
-    activeGuide = btn.getAttribute('data-guide');
-    document.querySelectorAll('#guide-tabs .filter-pill').forEach((b) => b.classList.toggle('active', b === btn));
-    renderToolkit();
+    activeChangelogScope = btn.getAttribute('data-cl-scope');
+    document.querySelectorAll('#changelog-filter-bar .filter-pill').forEach((b) => b.classList.toggle('active', b === btn));
+    renderChangelog();
   });
 });
 
@@ -784,6 +998,23 @@ window.addEventListener('keydown', (e) => {
 });
 
 window.addEventListener('focus', renderSyncedStats);
+window.addEventListener('storage', (e) => {
+  if (e.key === DESCENT_SAVE_KEY) renderSyncedStats();
+  if (e.key === THEME_KEY && (e.newValue === 'dark' || e.newValue === 'high-contrast')) {
+    applyTheme(e.newValue, false);
+  }
+});
+
+// Support ?q=<query> SEO SearchAction parameter
+try {
+  const qParam = new URLSearchParams(window.location.search).get('q');
+  if (qParam) {
+    searchQuery = qParam;
+    if (searchInput) searchInput.value = qParam;
+  }
+} catch {
+  // ignore
+}
 
 // Initial render
 applyPortalLocalization();

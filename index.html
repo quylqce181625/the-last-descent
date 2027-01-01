@@ -1,67 +1,137 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="vi" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>K Games — Cổng Game Web 3D | Thang Máy Số 04 (Lift No. 04)</title>
-  <meta name="description" content="K Games — Cổng game web 3D miễn phí chạy trực tiếp trên trình duyệt! Chơi ngay Thang Máy Số 04 (Lift No. 04) đồ họa 3D không cần cài đặt." />
-  <meta name="keywords" content="K Games, Thang Máy Số 04, Lift No. 04, game web 3D miễn phí, game kinh dị 3D, Three.js horror games" />
+  <title>K Games — Cổng Game Web 3D Miễn Phí | Thang Máy Số 04 (Lift No. 04)</title>
+  <meta name="application-name" content="K Games" />
+  <meta name="author" content="K Games" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="description" content="K Games (Web v2.0) — Cổng game web 3D miễn phí chạy trực tiếp trên trình duyệt! Chơi ngay Thang Máy Số 04 (Lift No. 04) 3D v4.1 với 3 bản đồ, thống kê kỷ lục theo Map và nhật ký cập nhật không cần cài đặt." />
+  <meta name="keywords" content="K Games, K Games web, cổng game K Games, K Games 3D, Thang Máy Số 04, Lift No. 04, game web 3D miễn phí, game kinh dị 3D trình duyệt, Three.js horror games, HTML5 3D games" />
   <meta name="theme-color" content="#06080b" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="canonical" href="https://quylqce181625.github.io/the-last-descent/" />
 
+  <!-- Open Graph / Social Search Discovery -->
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="K Games" />
+  <meta property="og:locale" content="vi_VN" />
+  <meta property="og:locale:alternate" content="en_US" />
   <meta property="og:url" content="https://quylqce181625.github.io/the-last-descent/" />
-  <meta property="og:title" content="K Games — Cổng Game Web 3D Miễn Phí" />
-  <meta property="og:description" content="Chơi ngay Thang Máy Số 04 (Kinh dị 3D v4.1) trực tiếp trên trình duyệt tại K Games!" />
+  <meta property="og:title" content="K Games — Cổng Game Web 3D Miễn Phí (Web v2.0)" />
+  <meta property="og:description" content="Chơi ngay Thang Máy Số 04 (Kinh dị 3D v4.1) trực tiếp trên trình duyệt tại K Games — 3 bản đồ 3D, 20 thực thể, hồ sơ thành tích theo Map & Changelog trực tuyến!" />
   <meta property="og:image" content="https://quylqce181625.github.io/the-last-descent/og-cover.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="K Games — Cổng Game Web 3D Miễn Phí | Thang Máy Số 04 v4.1" />
 
+  <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="K Games — Free 3D Browser Game Portal" />
-  <meta name="twitter:description" content="Play Lift No. 04 (Polished 3D Horror v4.1) free right in your browser on K Games!" />
+  <meta name="twitter:title" content="K Games — Free 3D Browser Game Portal (Web v2.0)" />
+  <meta name="twitter:description" content="Play Lift No. 04 (Polished 3D Horror v4.1) free right in your browser on K Games — 3 maps, per-map stats, high-contrast theme & zero install!" />
   <meta name="twitter:image" content="https://quylqce181625.github.io/the-last-descent/og-cover.png" />
 
+  <!-- Standardized Rich Structured Data for Google Search ("K Games") -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "CollectionPage",
-    "name": "K Games — Cổng Game Web 3D",
-    "description": "Free 3D browser games built with Three.js — featuring Thang Máy Số 04 (Lift No. 04).",
-    "url": "https://quylqce181625.github.io/the-last-descent/",
-    "inLanguage": ["vi", "en"]
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://quylqce181625.github.io/the-last-descent/#website",
+        "name": "K Games",
+        "alternateName": ["K Games Portal", "K Games Web", "Cổng Game K Games", "K Games 3D"],
+        "url": "https://quylqce181625.github.io/the-last-descent/",
+        "description": "Free 3D browser game portal powered by Three.js & Web Audio API — featuring Thang Máy Số 04 (Lift No. 04).",
+        "inLanguage": ["vi", "en"],
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": "https://quylqce181625.github.io/the-last-descent/?q={search_term_string}",
+          "query-input": "required name=search_term_string"
+        }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://quylqce181625.github.io/the-last-descent/#organization",
+        "name": "K Games",
+        "url": "https://quylqce181625.github.io/the-last-descent/",
+        "logo": "https://quylqce181625.github.io/the-last-descent/favicon.svg",
+        "sameAs": [
+          "https://quylqce181625.itch.io/lift-no-04",
+          "https://github.com/quylqce181625/the-last-descent"
+        ]
+      },
+      {
+        "@type": "VideoGame",
+        "@id": "https://quylqce181625.github.io/the-last-descent/play.html#game",
+        "name": "THANG MÁY SỐ 04 — Lift No. 04",
+        "alternateName": ["Thang Máy Số 04", "Lift No. 04", "K Games Lift No. 04"],
+        "url": "https://quylqce181625.github.io/the-last-descent/play.html",
+        "image": "https://quylqce181625.github.io/the-last-descent/og-cover.png",
+        "genre": ["Horror", "Psychological Horror", "Indie", "Observation"],
+        "gamePlatform": ["Web Browser", "PC", "Mobile"],
+        "applicationCategory": "Game",
+        "operatingSystem": "Any",
+        "softwareVersion": "4.1",
+        "inLanguage": ["vi", "en"],
+        "publisher": { "@id": "https://quylqce181625.github.io/the-last-descent/#organization" },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock"
+        }
+      }
+    ]
   }
+  </script>
+
+  <!-- Zero-flash saved theme initialization (dark | high-contrast) -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('k_games_theme_v2');
+        if (saved === 'high-contrast' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+    })();
   </script>
 
   <link rel="stylesheet" href="./src/portal.css" />
 </head>
 <body>
   <div class="portal-bg-glow"></div>
-  <div id="portal-toast" class="portal-toast hidden"></div>
+  <div id="portal-toast" class="portal-toast hidden" role="status" aria-live="polite"></div>
 
   <!-- ==================== CLEAN SINGLE-ROW NAVIGATION ==================== -->
   <header class="portal-nav">
     <div class="nav-inner">
-      <a href="#menu" class="brand">
-        <span class="brand-icon">K</span>
+      <a href="#menu" class="brand" aria-label="K Games Home">
+        <span class="brand-icon" aria-hidden="true">K</span>
         <div class="brand-text">
-          <strong>K GAMES</strong>
+          <strong>K GAMES <span class="brand-ver">v2.0</span></strong>
           <span data-p="brandSub">CỔNG GAME WEB 3D</span>
         </div>
       </a>
 
       <div class="search-wrap">
-        <span class="search-icon">⌕</span>
-        <input id="game-search" type="search" placeholder="Tìm game..." data-p-placeholder="searchPlaceholder" />
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input id="game-search" type="search" placeholder="Tìm game..." data-p-placeholder="searchPlaceholder" aria-label="Search games" />
         <kbd class="search-kbd">/</kbd>
       </div>
 
       <div class="nav-right">
-        <nav class="nav-links">
+        <nav class="nav-links" aria-label="Main navigation">
           <a href="#menu" data-p="navMenu">Menu Game</a>
           <a href="#progress" data-p="navStats">Thành tích</a>
+          <a href="#changelog" data-p="navChangelog">Nhật ký</a>
           <a href="#toolkit" data-p="navGuide">Hướng dẫn</a>
         </nav>
-        <button id="portal-lang-btn" class="lang-btn">VI ▸ EN</button>
+        <button id="portal-theme-btn" class="theme-btn" type="button" aria-pressed="false" title="Chuyển giao diện Tối / Tương phản cao">🌙 Tối</button>
+        <button id="portal-lang-btn" class="lang-btn" type="button">VI ▸ EN</button>
       </div>
     </div>
   </header>
@@ -93,7 +163,7 @@
         <button id="recent-resume-btn" class="recent-btn" data-p="recentResume">▶ Tiếp tục ngay</button>
       </div>
 
-      <!-- Playable Flagship Games Grid (2 equal side-by-side 3D games) -->
+      <!-- Playable Flagship Games Grid -->
       <div id="playable-group" class="menu-group">
         <div id="playable-grid" class="playable-grid"></div>
       </div>
@@ -110,7 +180,7 @@
       <div id="games-empty" class="games-empty hidden" data-p="noGamesFound">Không tìm thấy game phù hợp với từ khóa của bạn.</div>
     </section>
 
-    <!-- ==================== DUAL-GAME LIVE PLAYER STATS ==================== -->
+    <!-- ==================== LIVE PLAYER STATS & PER-MAP RECORDS ==================== -->
     <section id="progress" class="portal-section">
       <div class="section-head">
         <div>
@@ -123,7 +193,7 @@
         </div>
       </div>
 
-      <!-- Dynamic Completion / Progress Bar for Selected Game -->
+      <!-- Overall Completion Bar -->
       <div class="profile-progress-card">
         <div class="progress-meta">
           <span id="profile-progress-label">Tiến độ hoàn thành</span>
@@ -134,10 +204,39 @@
         </div>
       </div>
 
+      <!-- Overall 5 Summary Stats -->
       <div id="stats-strip" class="stats-strip"></div>
+
+      <!-- v2.0 Per-Map Records & Clear-Rate Breakdown for Lift No. 04 -->
+      <div class="map-stats-wrap">
+        <div class="sub-section-head map-stats-head">
+          <span class="sub-dot sub-dot-cyan"></span>
+          <h3 class="sub-section-title" data-p="mapStatsHead">THỐNG KÊ THEO BẢN ĐỒ — THANG MÁY SỐ 04</h3>
+          <span class="map-stats-hint" data-p="mapStatsHint">Theo dõi kỷ lục &amp; tỷ lệ qua màn riêng từng khu vực</span>
+        </div>
+        <div id="map-stats-grid" class="map-stats-grid"></div>
+      </div>
     </section>
 
-    <!-- ==================== GUIDE & CONTROLS SHOWCASE (DUAL-GAME TABS) ==================== -->
+    <!-- ==================== v2.0 PLATFORM & GAME CHANGELOG ==================== -->
+    <section id="changelog" class="portal-section">
+      <div class="section-head">
+        <div>
+          <span class="section-eyebrow" data-p="changelogEyebrow">LỊCH SỬ PHIÊN BẢN &amp; NÂNG CẤP</span>
+          <h2 class="section-title" data-p="changelogTitle">NHẬT KÝ CẬP NHẬT (CHANGELOG)</h2>
+        </div>
+
+        <div class="filter-bar" id="changelog-filter-bar">
+          <button class="filter-pill active" data-cl-scope="all" data-p="clAll">Tất cả</button>
+          <button class="filter-pill" data-cl-scope="platform" data-p="clPlatform">Cổng K Games</button>
+          <button class="filter-pill" data-cl-scope="game" data-p="clGame">Thang Máy Số 04</button>
+        </div>
+      </div>
+
+      <div id="changelog-list" class="changelog-list"></div>
+    </section>
+
+    <!-- ==================== GUIDE & CONTROLS SHOWCASE ==================== -->
     <section id="toolkit" class="portal-section">
       <div class="section-head">
         <div>
@@ -153,10 +252,11 @@
   <footer class="portal-footer">
     <div class="footer-inner">
       <div>
-        <strong>K GAMES</strong> — <span data-p="footerNote">Cổng game web 3D chạy trực tiếp trên trình duyệt (Three.js + Web Audio API).</span>
+        <strong>K GAMES <span class="footer-ver">Web v2.0</span></strong> — <span data-p="footerNote">Cổng game web 3D chạy trực tiếp trên trình duyệt (Three.js + Web Audio API).</span>
       </div>
       <div class="footer-links">
         <a href="./play.html" data-p="footerDescent">Thang Máy Số 04</a>
+        <a href="#changelog" data-p="navChangelog">Nhật ký</a>
         <a href="https://quylqce181625.itch.io/lift-no-04" target="_blank" rel="noopener">itch.io</a>
         <a href="https://github.com/quylqce181625/the-last-descent" target="_blank" rel="noopener">GitHub Repo</a>
       </div>

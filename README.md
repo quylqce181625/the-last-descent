@@ -1,12 +1,12 @@
-# 🎮 K GAMES — Cổng Game Web 3D
+# 🎮 K GAMES (Web v2.0) — Cổng Game Web 3D
 
 ![K Games Cover](./public/og-cover.png)
 
 > **▶ CHƠI NGAY TRÊN TRÌNH DUYỆT / PLAY NOW IN BROWSER:**  
-> - **Cổng K Games:** https://quylqce181625.github.io/the-last-descent/  
+> - **Cổng K Games (Web v2.0):** https://quylqce181625.github.io/the-last-descent/  
 > - **itch.io:** https://quylqce181625.itch.io/lift-no-04
 
-**K Games** là cổng game web 3D miễn phí chạy trực tiếp trên trình duyệt (Three.js + Web Audio API) không cần cài đặt:
+**K Games (Web v2.0)** là cổng game web 3D miễn phí chạy trực tiếp trên trình duyệt (Three.js + Web Audio API) không cần cài đặt — hỗ trợ **Nhật ký cập nhật (Changelog)**, **Hồ sơ Thành tích theo từng Bản đồ**, chuyển nhanh giao diện **Tối / Tương phản cao (High Contrast)** và chuẩn hóa **SEO**:
 
 ---
 

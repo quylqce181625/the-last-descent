@@ -32,6 +32,36 @@ const CHECKPOINT_STOP_Z = -2.48; // Where visitors halt in Inspection Mode!
 const SPAWN_Z = -14.8;
 const INSPECT_SPAWN_Z = -8.6;
 
+function createEmptyMapStat() {
+  return {
+    runs: 0,
+    clears: 0,
+    bestScore: 0,
+    bestRank: '-',
+    bestEndlessScore: 0,
+    bestFloor: 99,
+    lastPlayed: null
+  };
+}
+
+function normalizeMapStats(raw) {
+  const src = raw && typeof raw === 'object' ? raw : {};
+  const result = {};
+  for (const id of ['tower', 'hospital', 'reactor']) {
+    const m = src[id] && typeof src[id] === 'object' ? src[id] : {};
+    result[id] = {
+      runs: Number(m.runs) || 0,
+      clears: Number(m.clears) || 0,
+      bestScore: Number(m.bestScore) || 0,
+      bestRank: m.bestRank || '-',
+      bestEndlessScore: Number(m.bestEndlessScore) || 0,
+      bestFloor: Number.isFinite(Number(m.bestFloor)) ? Number(m.bestFloor) : 99,
+      lastPlayed: m.lastPlayed || null
+    };
+  }
+  return result;
+}
+
 export function loadSaveData() {
   try {
     const raw = localStorage.getItem(SAVE_KEY);
@@ -50,7 +80,8 @@ export function loadSaveData() {
         medals: parsed.medals || [],
         loreLogs: parsed.loreLogs || [],
         difficulty: parsed.difficulty || 'hard',
-        mapId: parsed.mapId || 'tower'
+        mapId: parsed.mapId || 'tower',
+        mapStats: normalizeMapStats(parsed.mapStats)
       };
     }
   } catch {
@@ -69,7 +100,8 @@ export function loadSaveData() {
     medals: [],
     loreLogs: [],
     difficulty: 'hard',
-    mapId: 'tower'
+    mapId: 'tower',
+    mapStats: normalizeMapStats(null)
   };
 }
 
@@ -431,16 +463,46 @@ export class GameController {
     if (!this.save.endings.includes(endingId)) {
       this.save.endings.push(endingId);
     }
+    const rankOrder = { '-': 0, F: 1, C: 2, B: 3, A: 4, S: 5 };
     if (this.mode === 'endless') {
       if (this.score > this.save.bestEndlessScore) this.save.bestEndlessScore = this.score;
       if (this.floor < this.save.bestEndlessFloor) this.save.bestEndlessFloor = this.floor;
     } else if (this.mode === 'inspection') {
       if (this.score > this.save.bestInspectionScore) this.save.bestInspectionScore = this.score;
-      const rankOrder = { '-': 0, F: 1, C: 2, B: 3, A: 4, S: 5 };
       if (rank && (rankOrder[rank] || 0) > (rankOrder[this.save.bestInspectionRank] || 0)) {
         this.save.bestInspectionRank = rank;
       }
     }
+
+    // Track per-map runs, clear rate, best score, best rank & endless depth for K Games v2.0 Profile!
+    if (!this.save.mapStats || typeof this.save.mapStats !== 'object') {
+      this.save.mapStats = normalizeMapStats(null);
+    }
+    const mid = MAPS_CONFIG[this.mapId] ? this.mapId : 'tower';
+    const ms = this.save.mapStats[mid] || (this.save.mapStats[mid] = createEmptyMapStat());
+    ms.runs = (Number(ms.runs) || 0) + 1;
+    const isClear = endingId !== 'bad' && rank !== 'F';
+    if (isClear) {
+      ms.clears = (Number(ms.clears) || 0) + 1;
+    }
+    if ((this.score || 0) > (Number(ms.bestScore) || 0)) {
+      ms.bestScore = this.score || 0;
+    }
+    if (rank && (rankOrder[rank] || 0) > (rankOrder[ms.bestRank] || 0)) {
+      ms.bestRank = rank;
+    }
+    if (this.mode === 'endless') {
+      if ((this.score || 0) > (Number(ms.bestEndlessScore) || 0)) {
+        ms.bestEndlessScore = this.score || 0;
+      }
+      if (this.floor < (Number(ms.bestFloor) || 99)) {
+        ms.bestFloor = this.floor;
+      }
+    } else if (this.floor < (Number(ms.bestFloor) || 99)) {
+      ms.bestFloor = this.floor;
+    }
+    ms.lastPlayed = Date.now();
+
     writeSaveData(this.save);
   }
 
