@@ -106,46 +106,94 @@ export const GAMES_CATALOG = [
   },
   {
     id: 'sector-b1',
-    aliases: ['coming-sector-b1'],
-    playable: false,
-    featured: false,
+    aliases: ['coming-sector-b1', 'sub-basement-b1'],
+    playable: true,
+    featured: true,
     appendLang: true,
-    version: 'Concept • 35%',
-    engine: 'Three.js First-Person',
-    launchUrl: '',
-    category: ['upcoming', 'horror'],
-    badge: { vi: 'SẮP RA MẮT', en: 'COMING SOON' },
+    version: 'Alpha v0.1 • 65%',
+    engine: 'Three.js First-Person 3D • Web Audio',
+    launchUrl: './games/sector-b1/index.html',
+    category: ['playable', 'horror'],
+    badge: { vi: '● ALPHA v0.1 • 65% • CHƠI NGAY', en: '● ALPHA v0.1 • 65% • PLAYABLE' },
     badgeTone: 'amber',
     cover: './art-sector-b1.png',
     accent: '#f4a261',
     title: {
-      vi: 'Hành Lang Tầng B1',
-      en: 'Sub-Basement B1'
+      vi: 'HÀNH LANG TẦNG B1',
+      en: 'SUB-BASEMENT B1'
     },
     subtitle: {
-      vi: 'Kinh dị tìm dị thường 3D • Ngoại truyện Thang Máy Số 04',
-      en: '3D Anomaly Corridor Horror • Lift No. 04 Spin-Off'
+      vi: 'Alpha v0.1 (65%) • Vòng lặp B1-8 → B1-0 • WASD + UV & 10 Dị Thường',
+      en: 'Alpha v0.1 (65%) • B1-8 → B1-0 Loop • WASD + UV Lamp & 10 Anomalies'
     },
     desc: {
-      vi: 'Lấy bối cảnh ngay sau Kết thúc Bí mật Tầng B1 — bước ra khỏi Thang Máy Số 04 và tìm lối thoát khỏi dãy hành lang hầm ngầm lặp vô tận.',
-      en: 'Set directly after the Secret Floor B1 Ending — step out of Lift No. 04 and escape an endless looping subterranean containment corridor.'
+      vi: 'Bản chơi thử Alpha v0.1 ngoại truyện trực tiếp sau Kết thúc Bí mật Tầng B1 của Thang Máy Số 04! Bước qua vòng lặp 8 hành lang hầm ngầm (B1-8 → B1-0), soi Đèn Pin UV [F] phát hiện 10 dị thường môi trường và thoát lên mặt đất.',
+      en: 'Playable Alpha v0.1 direct sequel to Lift No. 04\'s Secret Floor B1 Ending! Navigate the 8-corridor subterranean containment loop (B1-8 → B1-0), sweep your UV Lamp [F] to spot 10 environmental anomalies, and reach the surface exit.'
     },
     tags: {
-      vi: ['Kinh dị 3D', 'Dị thường', 'Ngoại truyện'],
-      en: ['3D Horror', 'Anomaly', 'Spin-Off']
+      vi: ['Alpha v0.1', 'Kinh dị 3D', '10 Dị thường', 'Đèn Pin UV'],
+      en: ['Alpha v0.1', '3D Horror', '10 Anomalies', 'UV Lamp']
+    },
+    features: {
+      vi: [
+        'Không gian hầm ngầm 3D đồng bộ phong cách với Thang Máy Số 04: bê tông ẩm, đèn natri nhấp nháy, cửa thép Thang #04 phía sau & cửa phong tỏa cuối hành lang.',
+        'Vòng lặp 8 hành lang B1-8 → B1-0 kiểu Exit 8: đi thẳng nếu an toàn, quay ngay về Thang #04 nếu phát hiện dị thường — sai 1 nhịp kéo về B1-8!',
+        '10 dị thường môi trường đầu tiên (biển tầng B1-666 ngược, chữ máu & dấu chân UV [F], đèn đỏ máu, Kẻ Đứng Cuối Hành Lang, CCTV theo dõi, bàn tay đập kính, rò rỉ bào tử xanh...).',
+        'Hỗ trợ xoay chuột FPS, kéo chuột, phím Q-E & nút cảm ứng Mobile + Hồ sơ Dị thường 0/10 đồng bộ tiến độ trên K Games (35% → 65%).'
+      ],
+      en: [
+        '3D subterranean corridor matching Lift No. 04\'s visual DNA: wet concrete, flickering sodium-vapor lamps, Lift #04 steel doors behind & far containment bulkhead ahead.',
+        'Exit-8 style 8-corridor loop (B1-8 → B1-0): proceed when clean, turn back to Lift #04 on any anomaly — one mistake resets you to B1-8.',
+        '10 crafted environmental anomalies (upside-down B1-666 sign, UV wall graffiti & footprints, crimson flood, Hallway Watcher, stalking CCTV, window hands, bio-spore leak, strobe shadow).',
+        'Supports FPS pointer lock, click-drag, Q/E turning & Mobile touch controls + 0/10 Anomaly Log synced to K Games (35% → 65%).'
+      ]
+    },
+    quickModes: [
+      {
+        id: 'sector-b1-play',
+        url: './games/sector-b1/index.html',
+        icon: '🚪',
+        label: { vi: 'Vào B1-8', en: 'Enter B1-8' }
+      },
+      {
+        id: 'sector-b1-log',
+        url: './games/sector-b1/index.html?openLog=1',
+        icon: '📖',
+        label: { vi: 'Sổ Dị Thường (10)', en: 'Anomaly Log (10)' }
+      }
+    ],
+    controls: {
+      vi: [
+        ['W A S D', 'Di chuyển trong hành lang'],
+        ['Shift', 'Chạy nhanh'],
+        ['Chuột / Q E', 'Xoay góc nhìn 3D'],
+        ['F', 'Bật/Tắt Đèn Pin UV soi dấu vết ẩn'],
+        ['L', 'Bật/Tắt Đèn Pin thường'],
+        ['H', 'Mở Hồ Sơ Dị Thường (0/10)'],
+        ['M / ESC', 'Tắt tiếng / Tạm dừng']
+      ],
+      en: [
+        ['W A S D', 'Walk down the corridor'],
+        ['Shift', 'Sprint'],
+        ['Mouse / Q E', 'Look around 3D'],
+        ['F', 'Toggle UV Lamp for hidden clues'],
+        ['L', 'Toggle Flashlight'],
+        ['H', 'Open Anomaly Dossier (0/10)'],
+        ['M / ESC', 'Mute / Pause']
+      ]
     },
     roadmap: {
-      progress: 35,
+      progress: 65,
       milestones: {
         vi: [
-          'Thiết kế hành lang hầm ngầm B1 dạng vòng lặp kiểu Exit 8 với đèn natri & cửa thép phong tỏa.',
-          'Hơn 30 dị thường môi trường & thực thể theo dõi tương tác trực tiếp bằng đèn pin UV.',
-          'Kết nối cốt truyện trực tiếp với hồ sơ Băng Ghi Âm TAPE-06 từ Thang Máy Số 04.'
+          '✓ ĐÃ XONG: Hành lang hầm ngầm B1 3D, vòng lặp B1-8 → B1-0, di chuyển WASD + Đèn Pin UV [F].',
+          '✓ ĐÃ XONG: 10 dị thường môi trường đầu tiên, âm thanh Web Audio & Hồ sơ 0/10.',
+          '⏳ SẮP TỚI: Mở rộng lên 25+ dị thường, sự kiện truy đuổi & kết thúc ẩn TAPE-06.'
         ],
         en: [
-          'Exit-8 inspired subterranean B1 containment corridor loop with sodium-vapor lighting.',
-          '30+ subtle environmental anomalies and stalking entities reactive to your UV beam.',
-          'Direct narrative sequel tied to Incident Tape TAPE-06 from Lift No. 04.'
+          '✓ DONE: 3D subterranean B1 corridor, B1-8 → B1-0 loop, WASD movement & UV Lamp [F].',
+          '✓ DONE: First 10 environmental anomalies, Web Audio cues & 0/10 Anomaly Log.',
+          '⏳ NEXT: Expand to 25+ anomalies, chase encounters & secret TAPE-06 ending.'
         ]
       }
     }

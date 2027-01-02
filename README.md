@@ -23,6 +23,16 @@ Game **kinh dị tâm lý 3D** với nhân vật 3D có biểu cảm hoảng lo�
 
 ---
 
+## 🚪 HÀNH LANG TẦNG B1 (*Sub-Basement B1*) — Alpha v0.1 (65%)
+
+Game **kinh dị tìm dị thường 3D góc nhìn thứ nhất**, ngoại truyện trực tiếp sau Kết thúc Bí mật Tầng B1 của **Thang Máy Số 04** (`public/games/sector-b1/`):
+
+- **Vòng lặp 8 hành lang hầm ngầm (`B1-8 → B1-0`):** Đi thẳng qua cửa thép cuối nếu hành lang bình thường; quay ngay về cửa Thang Máy #04 phía sau nếu phát hiện bất kỳ dị thường nào.
+- **Điều khiển mượt cả PC & Mobile:** Di chuyển `WASD`, xoay chuột FPS / kéo chuột / `Q-E` / phím cảm ứng Mobile, **Đèn Pin `[L]`** & **Đèn Pin UV `[F]`** soi chữ máu và dấu chân ẩn.
+- **10 Dị thường môi trường đầu tiên** (`B1-A01` → `B1-A10`) kèm Hồ sơ Dị thường `0/10`, bộ đếm thời gian thoát hiểm và lưu tiến độ tự động trên cổng K Games.
+
+---
+
 ## 🛠️ Chạy cục bộ / Local Development
 
 ```bash

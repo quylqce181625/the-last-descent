@@ -7,8 +7,8 @@
   <meta name="application-name" content="K Games" />
   <meta name="author" content="K Games" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
-  <meta name="description" content="K Games (Web v2.0) — Cổng game web 3D miễn phí chạy trực tiếp trên trình duyệt! Chơi ngay Thang Máy Số 04 (Lift No. 04) 3D v4.1 với 3 bản đồ, thống kê kỷ lục theo Map và nhật ký cập nhật không cần cài đặt." />
-  <meta name="keywords" content="K Games, K Games web, cổng game K Games, K Games 3D, Thang Máy Số 04, Lift No. 04, game web 3D miễn phí, game kinh dị 3D trình duyệt, Three.js horror games, HTML5 3D games" />
+  <meta name="description" content="K Games (Web v2.0) — Cổng game web 3D miễn phí chạy trực tiếp trên trình duyệt! Chơi ngay Thang Máy Số 04 (Lift No. 04) 3D v4.1 và Hành Lang Tầng B1 (Alpha v0.1) với thống kê theo Map & Changelog." />
+  <meta name="keywords" content="K Games, K Games web, cổng game K Games, K Games 3D, Thang Máy Số 04, Lift No. 04, Hành Lang Tầng B1, Sub-Basement B1, game web 3D miễn phí, game kinh dị 3D trình duyệt, Three.js horror games" />
   <meta name="theme-color" content="#06080b" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="manifest" href="./manifest.webmanifest" />
@@ -83,6 +83,27 @@
           "priceCurrency": "USD",
           "availability": "https://schema.org/InStock"
         }
+      },
+      {
+        "@type": "VideoGame",
+        "@id": "https://quylqce181625.github.io/the-last-descent/games/sector-b1/#game",
+        "name": "HÀNH LANG TẦNG B1 — Sub-Basement B1 (Alpha v0.1)",
+        "alternateName": ["Hành Lang Tầng B1", "Sub-Basement B1", "Sector B1"],
+        "url": "https://quylqce181625.github.io/the-last-descent/games/sector-b1/index.html",
+        "image": "https://quylqce181625.github.io/the-last-descent/art-sector-b1.png",
+        "genre": ["Horror", "Anomaly", "First-Person", "Indie"],
+        "gamePlatform": ["Web Browser", "PC", "Mobile"],
+        "applicationCategory": "Game",
+        "operatingSystem": "Any",
+        "softwareVersion": "0.1-alpha",
+        "inLanguage": ["vi", "en"],
+        "publisher": { "@id": "https://quylqce181625.github.io/the-last-descent/#organization" },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock"
+        }
       }
     ]
   }
@@ -147,9 +168,9 @@
 
         <div class="filter-bar" id="filter-bar">
           <button class="filter-pill active" data-cat="all" data-p="catAll">Tất cả (3)</button>
-          <button class="filter-pill" data-cat="playable" data-p="catPlayable">Chơi ngay (1)</button>
+          <button class="filter-pill" data-cat="playable" data-p="catPlayable">Chơi ngay (2)</button>
           <button class="filter-pill" data-cat="horror" data-p="catHorror">Kinh dị</button>
-          <button class="filter-pill" data-cat="upcoming" data-p="catUpcoming">Sắp ra mắt (2)</button>
+          <button class="filter-pill" data-cat="upcoming" data-p="catUpcoming">Sắp ra mắt (1)</button>
         </div>
       </div>
 
@@ -216,6 +237,9 @@
         </div>
         <div id="map-stats-grid" class="map-stats-grid"></div>
       </div>
+
+      <!-- Sector B1 Alpha Live Synced Stats Strip -->
+      <div id="b1-stats-card" class="b1-stats-card"></div>
     </section>
 
     <!-- ==================== v2.0 PLATFORM & GAME CHANGELOG ==================== -->
@@ -243,6 +267,11 @@
           <span class="section-eyebrow" data-p="guideEyebrow">CẨM NANG &amp; PHÍM TẮT</span>
           <h2 class="section-title" data-p="guideTitle">HƯỚNG DẪN CHƠI NHANH</h2>
         </div>
+
+        <div class="filter-bar" id="guide-tabs">
+          <button class="filter-pill active" data-guide="lift-04" data-p="guideTabDescent">🏢 Thang Máy Số 04</button>
+          <button class="filter-pill" data-guide="sector-b1" data-p="guideTabB1">🚪 Hành Lang Tầng B1</button>
+        </div>
       </div>
 
       <div class="toolkit-grid" id="toolkit-grid"></div>
@@ -256,6 +285,7 @@
       </div>
       <div class="footer-links">
         <a href="./play.html" data-p="footerDescent">Thang Máy Số 04</a>
+        <a href="./games/sector-b1/index.html" data-p="footerB1">Hành Lang Tầng B1</a>
         <a href="#changelog" data-p="navChangelog">Nhật ký</a>
         <a href="https://quylqce181625.itch.io/lift-no-04" target="_blank" rel="noopener">itch.io</a>
         <a href="https://github.com/quylqce181625/the-last-descent" target="_blank" rel="noopener">GitHub Repo</a>

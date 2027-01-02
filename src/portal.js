@@ -2,6 +2,7 @@ import { GAMES_CATALOG } from './data/gamesCatalog.js';
 import { CHANGELOG_ENTRIES } from './data/changelog.js';
 
 const DESCENT_SAVE_KEY = 'chuyen_thang_cuoi_save_v1';
+const B1_SAVE_KEY = 'k_games_sector_b1_v1';
 const RECENT_KEY = 'project_t_recent_v1';
 const THEME_KEY = 'k_games_theme_v2';
 
@@ -53,9 +54,9 @@ const PORTAL_STRINGS = {
     menuEyebrow: 'THƯ VIỆN GAME 3D TRÌNH DUYỆT • MIỄN PHÍ',
     menuTitle: 'MENU GAME',
     catAll: 'Tất cả (3)',
-    catPlayable: 'Chơi ngay (1)',
+    catPlayable: 'Chơi ngay (2)',
     catHorror: 'Kinh dị',
-    catUpcoming: 'Sắp ra mắt (2)',
+    catUpcoming: 'Sắp ra mắt (1)',
     recentLabel: 'CHƠI GẦN ĐÂY:',
     recentResume: '▶ Tiếp tục ngay',
     upcomingHead: 'DỰ ÁN SẮP RA MẮT',
@@ -92,7 +93,14 @@ const PORTAL_STRINGS = {
     changelogTitle: 'NHẬT KÝ CẬP NHẬT (CHANGELOG)',
     clAll: 'Tất cả',
     clPlatform: 'Cổng K Games',
-    clGame: 'Thang Máy Số 04',
+    clGame: 'Game 3D',
+    b1StatsTitle: '🚪 HÀNH LANG TẦNG B1 (ALPHA v0.1 • 65%)',
+    b1StatsSub: 'Tiến độ vòng lặp B1-8 → B1-0 đồng bộ trực tiếp từ bản chơi thử Alpha',
+    b1Clears: 'LẦN THOÁT B1-0',
+    b1BestTime: 'KỶ LỤC NHANH NHẤT',
+    b1Anoms: 'DỊ THƯỜNG ĐÃ GHI',
+    b1Deepest: 'TẦNG SÂU NHẤT',
+    b1PlayNow: '▶ Chơi Alpha B1',
     detailFeaturesHead: 'TÍNH NĂNG CHÍNH',
     detailControlsHead: 'PHÍM ĐIỀU KHIỂN NHANH',
     detailRoadmapHead: 'LỘ TRÌNH PHÁT TRIỂN',
@@ -100,8 +108,10 @@ const PORTAL_STRINGS = {
     guideEyebrow: 'CẨM NANG & PHÍM TẮT',
     guideTitle: 'HƯỚNG DẪN CHƠI NHANH',
     guideTabDescent: '🏢 Thang Máy Số 04',
+    guideTabB1: '🚪 Hành Lang Tầng B1',
     footerNote: 'Cổng game web 3D chạy trực tiếp trên trình duyệt (Three.js + Web Audio API).',
     footerDescent: 'Thang Máy Số 04',
+    footerB1: 'Hành Lang Tầng B1',
     backToHub: 'Về Menu Game',
     btnControls: 'Phím tắt',
     btnReload: 'Tải lại',
@@ -148,6 +158,44 @@ const PORTAL_STRINGS = {
           title: 'Hầm Lò B3 — Camera Nhiệt FLIR',
           desc: 'Nhìn xuyên hơi nóng dày đặc: Người thật 36.8°C vàng ấm, Quái lạnh băng tím xanh 13.9°C hoặc sốt đỏ rực 44.6°C!'
         }
+      ],
+      'sector-b1': [
+        {
+          icon: '🚶',
+          key: 'W A S D',
+          title: 'Di Chuyển & Xoay Góc Nhìn 3D',
+          desc: 'Dùng W A S D (Shift chạy nhanh), bấm vào màn hình xoay chuột FPS hoặc dùng Q-E / nút chạm Mobile để quan sát toàn cảnh hành lang.'
+        },
+        {
+          icon: '✦',
+          key: 'F',
+          title: 'Đèn Pin UV Soi Dấu Vết Ẩn',
+          desc: 'Bật [F] quét dọc tường bê tông bên trái & mặt sàn ẩm ướt để phát hiện chữ máu "ĐỪNG QUAY LẠI" và dấu chân phát quang!'
+        },
+        {
+          icon: '🚪',
+          key: 'B1-8 → B1-0',
+          title: 'Luật Vòng Lặp 8 Hành Lang',
+          desc: 'Hành lang bình thường → đi thẳng qua cửa thép cuối. Có bất kỳ dị thường nào → quay ngay về cửa Thang Máy #04 phía sau!'
+        },
+        {
+          icon: '👁',
+          key: '10 LOẠI',
+          title: '10 Dị Thường Môi Trường Alpha',
+          desc: 'Biển tầng B1-666 lộn ngược, đèn natri đỏ máu, Kẻ Đứng Cuối Hành Lang, CCTV đỏ tự xoay, bàn tay đập kính, rò rỉ bào tử xanh...'
+        },
+        {
+          icon: '🔦',
+          key: 'L',
+          title: 'Đèn Pin Thường & Âm Thanh Cảnh Báo',
+          desc: 'Lắng nghe tiếng gõ kính, đèn chớp tắt hoặc tắt đèn pin [L] để quan sát ánh sáng bất thường dọc đường hầm B1.'
+        },
+        {
+          icon: '📖',
+          key: 'H',
+          title: 'Hồ Sơ Dị Thường (0 / 10)',
+          desc: 'Bấm [H] xem danh sách 10 dị thường đã khám phá — tự động lưu kỷ lục thoát hiểm B1-0 đồng bộ lên cổng K Games.'
+        }
       ]
     }
   },
@@ -165,9 +213,9 @@ const PORTAL_STRINGS = {
     menuEyebrow: 'BROWSER 3D GAME LIBRARY • FREE TO PLAY',
     menuTitle: 'GAME MENU',
     catAll: 'All (3)',
-    catPlayable: 'Playable (1)',
+    catPlayable: 'Playable (2)',
     catHorror: 'Horror',
-    catUpcoming: 'Coming Soon (2)',
+    catUpcoming: 'Coming Soon (1)',
     recentLabel: 'RECENTLY PLAYED:',
     recentResume: '▶ Resume Now',
     upcomingHead: 'UPCOMING PROJECTS',
@@ -204,7 +252,14 @@ const PORTAL_STRINGS = {
     changelogTitle: 'CHANGELOG',
     clAll: 'All',
     clPlatform: 'K Games Portal',
-    clGame: 'Lift No. 04',
+    clGame: '3D Games',
+    b1StatsTitle: '🚪 SUB-BASEMENT B1 (ALPHA v0.1 • 65%)',
+    b1StatsSub: 'Live B1-8 → B1-0 loop progress synced from the Alpha build',
+    b1Clears: 'B1-0 ESCAPES',
+    b1BestTime: 'BEST TIME',
+    b1Anoms: 'ANOMALIES LOGGED',
+    b1Deepest: 'BEST SECTOR',
+    b1PlayNow: '▶ Play Alpha B1',
     detailFeaturesHead: 'KEY FEATURES',
     detailControlsHead: 'QUICK CONTROLS',
     detailRoadmapHead: 'DEVELOPMENT ROADMAP',
@@ -212,8 +267,10 @@ const PORTAL_STRINGS = {
     guideEyebrow: 'BRIEFING & CONTROLS',
     guideTitle: 'QUICK PLAY GUIDE',
     guideTabDescent: '🏢 Lift No. 04',
+    guideTabB1: '🚪 Sub-Basement B1',
     footerNote: 'Browser-native 3D web game hub powered by Three.js & Web Audio API.',
     footerDescent: 'Lift No. 04',
+    footerB1: 'Sub-Basement B1',
     backToHub: 'Back to Game Menu',
     btnControls: 'Controls',
     btnReload: 'Restart',
@@ -259,6 +316,44 @@ const PORTAL_STRINGS = {
           key: 'T',
           title: 'Reactor B3 — FLIR Thermal Visor',
           desc: 'Pierces thick reactor steam: Real humans glow 36.8°C amber, anomalies read ice-cold 13.9°C violet or 44.6°C crimson!'
+        }
+      ],
+      'sector-b1': [
+        {
+          icon: '🚶',
+          key: 'W A S D',
+          title: '3D Movement & Camera Look',
+          desc: 'Use W A S D (Shift to sprint), click for FPS mouse look, or drag / use Q-E / Mobile touch pad to scan the hallway.'
+        },
+        {
+          icon: '✦',
+          key: 'F',
+          title: 'UV Lamp for Hidden Clues',
+          desc: 'Toggle [F] and sweep the left concrete wall & wet floor to reveal bioluminescent graffiti and glowing footprints!'
+        },
+        {
+          icon: '🚪',
+          key: 'B1-8 → B1-0',
+          title: '8-Corridor Loop Rules',
+          desc: 'Clean corridor → walk through the far bulkhead door. Spot ANY anomaly → immediately turn back to Lift #04 behind you!'
+        },
+        {
+          icon: '👁',
+          key: '10 TYPES',
+          title: '10 Alpha Environmental Anomalies',
+          desc: 'Upside-down B1-666 sign, crimson floodlights, Hallway Watcher, stalking red CCTV, window hands, bio-spore pipe leak & more.'
+        },
+        {
+          icon: '🔦',
+          key: 'L',
+          title: 'Flashlight & Audio Cues',
+          desc: 'Listen for hollow glass knocks, strobe zaps, or toggle Flashlight [L] to spot subtle lighting anomalies in the tunnel.'
+        },
+        {
+          icon: '📖',
+          key: 'H',
+          title: 'Anomaly Dossier (0 / 10)',
+          desc: 'Press [H] anytime to inspect discovered anomalies — escape records sync live with K Games Player Profile.'
         }
       ]
     }
@@ -313,6 +408,7 @@ const recentTitle = document.getElementById('recent-title');
 const recentResumeBtn = document.getElementById('recent-resume-btn');
 const statsStrip = document.getElementById('stats-strip');
 const mapStatsGrid = document.getElementById('map-stats-grid');
+const b1StatsCard = document.getElementById('b1-stats-card');
 const changelogList = document.getElementById('changelog-list');
 const progressLabel = document.getElementById('profile-progress-label');
 const progressPct = document.getElementById('profile-progress-pct');
@@ -433,6 +529,40 @@ function renderSyncedStats() {
     .join('');
 
   renderMapStats(save);
+  renderB1AlphaStats();
+}
+
+function formatSecShort(sec) {
+  if (!Number.isFinite(Number(sec)) || Number(sec) <= 0) return '--:--';
+  const s = Math.floor(Number(sec));
+  return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+}
+
+function renderB1AlphaStats() {
+  if (!b1StatsCard) return;
+  const b1 = readJsonStorage(B1_SAVE_KEY, {});
+  const clears = Number(b1.clears) || 0;
+  const discovered = Array.isArray(b1.discovered) ? b1.discovered.length : 0;
+  const bestLoop = Number.isFinite(Number(b1.bestLoopReached)) ? `B1-${b1.bestLoopReached}` : 'B1-8';
+  const bestTime = formatSecShort(b1.bestTimeSec);
+  const b1Game = GAMES_CATALOG.find((g) => g.id === 'sector-b1');
+
+  b1StatsCard.innerHTML = `
+    <div class="b1-stats-left">
+      <div class="b1-stats-title">${t('b1StatsTitle')}</div>
+      <div class="b1-stats-sub">${t('b1StatsSub')}</div>
+    </div>
+    <div class="b1-stats-metrics">
+      <div class="b1-m"><span>${t('b1Clears')}</span><strong class="accent-green">${clears}</strong></div>
+      <div class="b1-m"><span>${t('b1BestTime')}</span><strong>${bestTime}</strong></div>
+      <div class="b1-m"><span>${t('b1Anoms')}</span><strong class="accent-amber">${discovered} / 10</strong></div>
+      <div class="b1-m"><span>${t('b1Deepest')}</span><strong>${bestLoop}</strong></div>
+    </div>
+    <button class="b1-play-btn" type="button">${t('b1PlayNow')}</button>
+  `;
+  b1StatsCard.querySelector('.b1-play-btn').addEventListener('click', () => {
+    if (b1Game) openArcadePlayer(b1Game);
+  });
 }
 
 // ==================== v2.0 PER-MAP RECORDS & CLEAR RATES ====================
@@ -941,6 +1071,14 @@ document.querySelectorAll('#changelog-filter-bar .filter-pill').forEach((btn) =>
   });
 });
 
+document.querySelectorAll('#guide-tabs .filter-pill').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    activeGuide = btn.getAttribute('data-guide');
+    document.querySelectorAll('#guide-tabs .filter-pill').forEach((b) => b.classList.toggle('active', b === btn));
+    renderToolkit();
+  });
+});
+
 searchInput.addEventListener('input', (e) => {
   searchQuery = e.target.value;
   renderGamesMenu();
@@ -999,7 +1137,7 @@ window.addEventListener('keydown', (e) => {
 
 window.addEventListener('focus', renderSyncedStats);
 window.addEventListener('storage', (e) => {
-  if (e.key === DESCENT_SAVE_KEY) renderSyncedStats();
+  if (e.key === DESCENT_SAVE_KEY || e.key === B1_SAVE_KEY) renderSyncedStats();
   if (e.key === THEME_KEY && (e.newValue === 'dark' || e.newValue === 'high-contrast')) {
     applyTheme(e.newValue, false);
   }

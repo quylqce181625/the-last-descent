@@ -2,6 +2,32 @@
 
 export const CHANGELOG_ENTRIES = [
   {
+    id: 'b1-alpha-v0.1',
+    version: 'Alpha v0.1',
+    date: '2027-01-02',
+    scope: 'game',
+    tone: 'amber',
+    badge: { vi: 'HÀNH LANG TẦNG B1 • 65%', en: 'SUB-BASEMENT B1 • 65%' },
+    title: {
+      vi: 'Ra mắt chơi thử Hành Lang Tầng B1 (Alpha v0.1) ngay trên K Games!',
+      en: 'Sub-Basement B1 (Alpha v0.1) Playable Now on K Games!'
+    },
+    highlights: {
+      vi: [
+        'Khởi tạo bản chơi thử 3D đồng bộ phong cách với Thang Máy Số 04 tại public/games/sector-b1/ (tiến độ 35% → 65%).',
+        'Hoàn thiện vòng lặp 8 hành lang hầm ngầm (B1-8 → B1-0): đi thẳng qua cửa cuối nếu an toàn, quay lại Thang Máy #04 nếu thấy dị thường!',
+        'Hỗ trợ di chuyển góc nhìn thứ nhất WASD, xoay chuột FPS / Q-E / cảm ứng Mobile, Đèn Pin [L] và Đèn Pin UV [F] soi dấu vết ẩn.',
+        'Tích hợp 10 dị thường môi trường đầu tiên (biển tầng ngược B1-666, chữ máu UV, dấu chân UV, đèn đỏ máu, Kẻ Đứng Cuối Hành Lang, CCTV theo dõi, bàn tay đập kính, rò rỉ bào tử xanh...) kèm Hồ sơ 0/10 & lưu kỷ lục thoát hiểm.'
+      ],
+      en: [
+        'Launched the playable 3D Alpha v0.1 spin-off matching Lift No. 04 visuals at public/games/sector-b1/ (progress 35% → 65%).',
+        'Completed the 8-corridor containment loop (B1-8 → B1-0): proceed through the far bulkhead when clean, or turn back to Lift #04 if any anomaly appears.',
+        'Added first-person WASD movement, FPS mouse look / Q-E / Mobile touch controls, Flashlight [L], and rechargeable UV Lamp [F].',
+        'Includes 10 distinct 3D environmental anomalies (inverted B1-666 sign, UV graffiti & footprints, crimson flood, Hallway Watcher, stalking CCTV, window hands, bio-spore leak, flickering shadow) with a 0/10 Anomaly Log & escape timer.'
+      ]
+    }
+  },
+  {
     id: 'web-v2.0',
     version: 'Web v2.0',
     date: '2027-01-02',

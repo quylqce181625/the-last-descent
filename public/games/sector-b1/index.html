@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>HÀNH LANG TẦNG B1 — Sub-Basement B1 (Alpha v0.1) | K Games 3D</title>
+  <meta name="description" content="Hành Lang Tầng B1 (Sub-Basement B1 Alpha v0.1) — Game kinh dị tìm dị thường 3D góc nhìn thứ nhất, ngoại truyện trực tiếp của Thang Máy Số 04 trên K Games!" />
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div id="canvas-wrap"></div>
+  <div id="crt-overlay" class="crt-overlay"></div>
+  <div id="uv-vignette" class="uv-vignette"></div>
+  <div id="flash-overlay" class="flash-overlay"></div>
+  <div id="transition-curtain" class="transition-curtain"></div>
+
+  <!-- Center FPS Crosshair -->
+  <div id="crosshair" class="crosshair hidden" aria-hidden="true"></div>
+
+  <!-- ==================== IN-GAME HUD ==================== -->
+  <div id="hud" class="hud hidden">
+    <div class="hud-top">
+      <div class="hud-telemetry">
+        <div class="sector-led">
+          <span class="tiny-label" data-i18n="sectorLabel">KHU VỰC</span>
+          <strong id="hud-sector" class="led-digits">B1-8</strong>
+        </div>
+        <div class="telemetry-stats">
+          <div class="t-cell">
+            <span class="tiny-label" data-i18n="progressLabel">TIẾN ĐỘ THOÁT</span>
+            <div class="loop-pips" id="hud-pips"></div>
+          </div>
+          <div class="t-cell">
+            <span class="tiny-label" data-i18n="logLabel">DỊ THƯỜNG</span>
+            <strong id="hud-discovered" class="mono-val">0 / 10</strong>
+          </div>
+          <div class="t-cell">
+            <span class="tiny-label" data-i18n="timeLabel">THỜI GIAN</span>
+            <strong id="hud-timer" class="mono-val">00:00</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-utility">
+        <button id="btn-uv-hud" class="util-btn uv-pill" type="button" title="Đèn Pin UV [F]">
+          ✦ <span data-i18n="uvShort">UV</span> <span id="hud-uv-pct">100%</span> <kbd>F</kbd>
+        </button>
+        <button id="btn-flash-hud" class="util-btn active" type="button" title="Đèn Pin [L]">
+          🔦 <kbd>L</kbd>
+        </button>
+        <button id="btn-log-hud" class="util-btn" type="button" title="Hồ Sơ Dị Thường [H]">
+          📖 <kbd>H</kbd>
+        </button>
+        <button id="btn-mute-hud" class="util-btn" type="button" title="Âm thanh [M]">🔊</button>
+        <button id="btn-lang-hud" class="util-btn" type="button">VI</button>
+        <button id="btn-pause-hud" class="util-btn" type="button" title="Tạm dừng [ESC]">⏸</button>
+      </div>
+    </div>
+
+    <!-- Compact Pointer-Lock / Controls Hint -->
+    <div id="look-banner" class="look-banner hidden" data-i18n="lookHint">
+      Bấm vào màn hình để xoay chuột FPS (hoặc kéo chuột / phím Q-E) • W A S D di chuyển • [F] soi Đèn UV
+    </div>
+
+    <!-- Bottom Subtle Comms + Rule Bar -->
+    <div class="hud-bottom">
+      <div id="comms-box" class="comms-box">
+        <span class="comms-tag" data-i18n="commsTag">NHẬT KÝ B1 // TAPE-06</span>
+        <p id="comms-text" class="comms-text">...</p>
+      </div>
+
+      <div class="rule-strip">
+        <span class="rule-chip rule-ok" data-i18n="ruleProceed">▲ BÌNH THƯỜNG → ĐI THẲNG QUA CỬA CUỐI</span>
+        <span class="rule-chip rule-warn" data-i18n="ruleBack">▼ CÓ DỊ THƯỜNG → QUAY LẠI THANG #04</span>
+      </div>
+    </div>
+
+    <!-- Mobile Touch Controls (auto-shown on coarse pointer / narrow screens) -->
+    <div id="mobile-controls" class="mobile-controls">
+      <div class="dpad">
+        <button class="dpad-btn d-up" data-move="forward" type="button" aria-label="Forward">▲</button>
+        <div class="dpad-mid">
+          <button class="dpad-btn d-left" data-move="left" type="button" aria-label="Left">◀</button>
+          <button class="dpad-btn d-down" data-move="backward" type="button" aria-label="Back">▼</button>
+          <button class="dpad-btn d-right" data-move="right" type="button" aria-label="Right">▶</button>
+        </div>
+      </div>
+      <div class="touch-actions">
+        <button id="touch-turn-l" class="t-act-btn" type="button">↺</button>
+        <button id="touch-turn-r" class="t-act-btn" type="button">↻</button>
+        <button id="touch-uv" class="t-act-btn t-uv" type="button">✦ UV</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- ==================== TITLE SCREEN ==================== -->
+  <div id="title-screen" class="overlay-screen">
+    <div class="title-card">
+      <div class="title-badges">
+        <span class="pill-alpha">ALPHA v0.1 • 3D HORROR</span>
+        <span class="pill-lore">TAPE-06 SEQUEL • K GAMES</span>
+      </div>
+
+      <h1 class="game-title" data-i18n="gameTitle">HÀNH LANG TẦNG B1</h1>
+      <p class="game-sub" data-i18n="gameSub">SUB-BASEMENT B1 — THOÁT KHỎI VÒNG LẶP 8 HÀNH LANG HẦM NGẦM</p>
+
+      <div class="briefing-box">
+        <p data-i18n="briefLine1">Bạn vừa bước ra khỏi <strong>Thang Máy Số 04</strong> tại Tầng B1. Hành lang hầm ngầm phía trước lặp lại vô tận từ <strong>B1-8 → B1-0</strong>.</p>
+        <ul>
+          <li data-i18n="briefRule1"><strong>Không có dị thường:</strong> Đi thẳng tới cửa thép cuối hành lang (<strong>TIẾP TỤC</strong>).</li>
+          <li data-i18n="briefRule2"><strong>Phát hiện bất kỳ dị thường nào:</strong> Lập tức <strong>QUAY LẠI</strong> cửa Thang Máy #04 phía sau lưng.</li>
+          <li data-i18n="briefRule3">Bật <strong>Đèn Pin UV [F]</strong> để soi chữ máu &amp; dấu chân ẩn trên tường/sàn! Sai 1 nhịp sẽ bị kéo về <strong>B1-8</strong>.</li>
+        </ul>
+      </div>
+
+      <div class="title-stats-row">
+        <div class="ts-item">
+          <span data-i18n="statClears">LẦN THOÁT</span>
+          <strong id="title-clears">0</strong>
+        </div>
+        <div class="ts-item">
+          <span data-i18n="statBestTime">KỶ LỤC NHANH NHẤT</span>
+          <strong id="title-best-time">--:--</strong>
+        </div>
+        <div class="ts-item">
+          <span data-i18n="statAnoms">DỊ THƯỜNG ĐÃ GHI</span>
+          <strong id="title-anoms">0 / 10</strong>
+        </div>
+      </div>
+
+      <div class="title-actions">
+        <button id="btn-start" class="btn-primary" type="button" data-i18n="btnStart">▶ BƯỚC VÀO HÀNH LANG (B1-8)</button>
+        <div class="title-sub-actions">
+          <button id="btn-title-log" class="btn-ghost" type="button" data-i18n="btnLog">📖 Sổ Dị Thường (0/10)</button>
+          <button id="btn-title-lang" class="btn-ghost" type="button">🌐 VI ▸ EN</button>
+        </div>
+      </div>
+
+      <div class="controls-legend" data-i18n="controlsLegend">
+        <span><kbd>W A S D</kbd> Di chuyển</span>
+        <span><kbd>Chuột / Q E</kbd> Xoay nhìn</span>
+        <span><kbd>F</kbd> Đèn Pin UV</span>
+        <span><kbd>L</kbd> Đèn Pin</span>
+        <span><kbd>H</kbd> Sổ Dị Thường</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ANOMALY LOG MODAL ==================== -->
+  <div id="log-modal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 data-i18n="logModalTitle">HỒ SƠ DỊ THƯỜNG TẦNG B1 (ALPHA)</h2>
+        <button id="btn-close-log" class="modal-close" type="button">✕</button>
+      </div>
+      <div id="log-grid" class="log-grid"></div>
+    </div>
+  </div>
+
+  <!-- ==================== PAUSE MODAL ==================== -->
+  <div id="pause-modal" class="modal hidden">
+    <div class="modal-card modal-narrow">
+      <div class="modal-head">
+        <h2 data-i18n="pauseTitle">TẠM DỪNG — TẦNG B1</h2>
+        <button id="btn-resume-x" class="modal-close" type="button">✕</button>
+      </div>
+      <div class="pause-body">
+        <button id="btn-resume" class="btn-primary" type="button" data-i18n="btnResume">▶ Tiếp tục khám phá</button>
+        <button id="btn-restart-pause" class="btn-ghost" type="button" data-i18n="btnRestart">↻ Bắt đầu lại từ B1-8</button>
+        <button id="btn-menu-pause" class="btn-ghost" type="button" data-i18n="btnBackMenu">← Về màn hình chính</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== VICTORY / ESCAPE B1-0 SCREEN ==================== -->
+  <div id="victory-screen" class="overlay-screen hidden">
+    <div class="title-card victory-card">
+      <span class="pill-escape" data-i18n="escapeTag">THOÁT KHỎI TẦNG B1 • B1-0 CLEAR</span>
+      <h2 class="game-title" data-i18n="escapeTitle">CỬA THOÁT HIỂM ĐÃ MỞ!</h2>
+      <p class="escape-desc" data-i18n="escapeDesc">
+        Ánh sáng mặt đất ùa vào hầm ngầm B1. Bạn đã vượt qua trọn vẹn vòng lặp 8 hành lang cách ly mà không bị kẹt lại cùng Thang Máy Số 04!
+      </p>
+
+      <div class="title-stats-row">
+        <div class="ts-item">
+          <span data-i18n="winTime">THỜI GIAN THOÁT</span>
+          <strong id="win-time">00:00</strong>
+        </div>
+        <div class="ts-item">
+          <span data-i18n="winMistakes">SỐ LẦN SAI NHỊP</span>
+          <strong id="win-mistakes">0</strong>
+        </div>
+        <div class="ts-item">
+          <span data-i18n="statAnoms">DỊ THƯỜNG ĐÃ GHI</span>
+          <strong id="win-anoms">0 / 10</strong>
+        </div>
+      </div>
+
+      <div class="title-actions">
+        <button id="btn-play-again" class="btn-primary" type="button" data-i18n="btnPlayAgain">↻ Chơi lại săn đủ 10/10 Dị Thường</button>
+        <button id="btn-win-menu" class="btn-ghost" type="button" data-i18n="btnBackMenu">← Về màn hình chính</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

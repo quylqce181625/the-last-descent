@@ -1084,6 +1084,81 @@ body.player-open {
   transform: translateY(-1px);
 }
 
+/* Sector B1 Alpha Live Synced Stats Strip */
+.b1-stats-card {
+  margin-top: 16px;
+  background: var(--surface);
+  border: 1px solid rgba(244, 162, 97, 0.36);
+  border-left: 4px solid var(--amber);
+  border-radius: 12px;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.b1-stats-title {
+  font-size: 0.94rem;
+  font-weight: 900;
+  color: #ffd7a6;
+}
+
+.b1-stats-sub {
+  font-size: 0.76rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.b1-stats-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.b1-m {
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 7px;
+  padding: 6px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 96px;
+}
+
+.b1-m span {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  color: var(--muted);
+}
+
+.b1-m strong {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  color: var(--cyan);
+}
+
+.b1-play-btn {
+  background: var(--amber);
+  border: 1px solid #ffe2b8;
+  color: #090b0f;
+  font-family: var(--font-ui);
+  font-weight: 900;
+  font-size: 0.8rem;
+  padding: 9px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: filter 0.14s ease, transform 0.12s ease;
+}
+
+.b1-play-btn:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
 /* ==================== v2.0 CHANGELOG TIMELINE ==================== */
 .changelog-list {
   display: flex;
@@ -1189,6 +1264,7 @@ html[data-theme="high-contrast"] .flagship-card,
 html[data-theme="high-contrast"] .upcoming-card,
 html[data-theme="high-contrast"] .p-stat-card,
 html[data-theme="high-contrast"] .map-stat-card,
+html[data-theme="high-contrast"] .b1-stats-card,
 html[data-theme="high-contrast"] .changelog-card,
 html[data-theme="high-contrast"] .tool-card,
 html[data-theme="high-contrast"] .profile-progress-card,
